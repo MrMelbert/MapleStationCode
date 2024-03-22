@@ -126,6 +126,7 @@ GLOBAL_LIST_EMPTY_TYPED(air_alarms, /obj/machinery/airalarm)
 
 	GLOB.air_alarms += src
 	find_and_hang_on_wall()
+	register_context()
 	check_enviroment()
 
 /obj/machinery/airalarm/process()
