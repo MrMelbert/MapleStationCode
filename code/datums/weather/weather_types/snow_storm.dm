@@ -13,6 +13,7 @@
 	weather_overlay = "snow_storm"
 	weather_duration_lower = 600
 	weather_duration_upper = 1500
+	use_glow = FALSE
 
 	end_duration = 10 SECONDS
 	end_message = span_bolddanger("The snowfall dies down, it should be safe to go outside again.")
