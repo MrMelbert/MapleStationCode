@@ -1,5 +1,6 @@
 /obj/effect/decal/cleanable
 	gender = PLURAL
+	plane = GAME_PLANE
 	layer = FLOOR_CLEAN_LAYER
 	abstract_type = /obj/effect/decal/cleanable
 	var/list/random_icon_states = null
