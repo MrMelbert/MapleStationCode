@@ -4,11 +4,11 @@
 	var/mob/living/silicon/ai/ai
 	var/mutable_appearance/highlighted_background
 	var/highlighted = FALSE
-	var/mob/eye/ai_eye/pic_in_pic/aiEye
+	var/mob/eye/camera/ai/pic_in_pic/aiEye
 
 /atom/movable/screen/movable/pic_in_pic/ai/Initialize(mapload, datum/hud/hud_owner)
 	. = ..()
-	aiEye = new /mob/eye/ai_eye/pic_in_pic()
+	aiEye = new /mob/eye/camera/ai/pic_in_pic()
 	aiEye.screen = src
 
 /atom/movable/screen/movable/pic_in_pic/ai/Destroy()
@@ -125,32 +125,33 @@ GLOBAL_DATUM(ai_camera_room_landmark, /obj/effect/landmark/ai_multicam_room)
 
 //Dummy camera eyes
 
-/mob/eye/ai_eye/pic_in_pic
+/mob/eye/camera/ai/pic_in_pic
 	name = "Secondary AI Eye"
+	icon_state = "ai_pip_camera"
 	invisibility = INVISIBILITY_OBSERVER
 	mouse_opacity = MOUSE_OPACITY_ICON
-	icon_state = "ai_pip_camera"
-	var/atom/movable/screen/movable/pic_in_pic/ai/screen
-	var/list/cameras_telegraphed = list()
 	ai_detector_color = COLOR_ORANGE
 
-/mob/eye/ai_eye/pic_in_pic/GetViewerClient()
+	var/atom/movable/screen/movable/pic_in_pic/ai/screen
+	var/list/cameras_telegraphed = list()
+
+/mob/eye/camera/ai/pic_in_pic/GetViewerClient()
 	if(screen?.ai)
 		return screen.ai.client
 
-/mob/eye/ai_eye/pic_in_pic/setLoc(turf/destination, force_update = FALSE)
-	if (destination)
-		abstract_move(destination)
-	else
-		moveToNullspace()
+/mob/eye/camera/ai/pic_in_pic/update_visibility()
 	if(screen?.ai)
 		screen.ai.camera_visibility(src)
 	else
-		GLOB.cameranet.visibility(src)
+		..()
+
+/mob/eye/camera/ai/pic_in_pic/setLoc(turf/destination, force_update = FALSE)
+	. = ..()
 	update_cameras()
 	update_ai_detect_hud()
 
-/mob/eye/ai_eye/pic_in_pic/get_visible_turfs()
+/mob/eye/camera/ai/pic_in_pic/get_visible_turfs()
+	SHOULD_CALL_PARENT(FALSE) //we do our own thing here
 	return screen ? screen.get_visible_turfs() : list()
 
 //AI procs

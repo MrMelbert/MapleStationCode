@@ -1,4 +1,4 @@
-// Eye mob, used by cameras and overminds such as blobs.
+/// Eye mob, used by cameras and overminds such as blobs.
 /mob/eye
 	name = "eye mob"
 	density = FALSE
@@ -9,7 +9,7 @@
 	invisibility = INVISIBILITY_ABSTRACT // No one can see us
 	sight = SEE_SELF
 	move_on_shuttle = FALSE
-	/// Toggles if the camera can use emotes
+	/// Toggles if the eye can use emotes
 	var/has_emotes = FALSE
 
 /mob/eye/Initialize(mapload)
