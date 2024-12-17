@@ -255,6 +255,7 @@
 	plane = GAME_PLANE
 	vis_flags = VIS_INHERIT_PLANE
 	alpha = 180
+	is_mopped = FALSE
 
 /obj/effect/decal/cleanable/blood/splatter/over_window/NeverShouldHaveComeHere(turf/here_turf)
 	return isgroundlessturf(here_turf)
@@ -390,7 +391,7 @@
 	desc = "They look bloody and gruesome."
 	icon = 'icons/effects/blood.dmi'
 	icon_state = "gib1"
-	layer = BELOW_OBJ_LAYER
+	layer = GIB_LAYER
 	plane = GAME_PLANE
 	random_icon_states = list("gib1", "gib2", "gib3", "gib4", "gib5", "gib6")
 	mergeable_decal = FALSE
@@ -402,6 +403,8 @@
 	reagent_amount = 5
 	///Information about the diseases our streaking spawns
 	var/list/streak_diseases
+
+	is_mopped = TRUE // probably shouldn't be, but janitor powercreep
 
 /obj/effect/decal/cleanable/blood/gibs/Initialize(mapload, list/datum/disease/diseases, list/starting_dna)
 	. = ..()
@@ -643,6 +646,7 @@
 	random_icon_states = list("hitsplatter1", "hitsplatter2", "hitsplatter3")
 	plane = GAME_PLANE
 	layer = ABOVE_WINDOW_LAYER
+	is_mopped = FALSE
 
 	base_name = ""
 	can_dry = FALSE // No point
