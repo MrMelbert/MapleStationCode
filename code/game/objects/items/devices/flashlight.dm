@@ -306,6 +306,16 @@
 	COOLDOWN_START(src, disabled_time, disrupt_duration)
 	return TRUE
 
+/obj/item/flashlight/update_atom_colour()
+	. = ..()
+	if (ignore_base_color)
+		return
+	var/list/applied_matrix = cached_color_filter
+	if (!applied_matrix)
+		applied_matrix = color_transition_filter(color, SATURATION_OVERRIDE)
+	var/new_light_color = apply_matrix_to_color(initial(light_color), applied_matrix["color"], applied_matrix["space"] || COLORSPACE_RGB)
+	set_light_color(new_light_color)
+
 /obj/item/flashlight/pen
 	name = "penlight"
 	desc = "A pen-sized light, used by medical staff. It can also be used to create a hologram to alert people of incoming medical assistance."
@@ -841,6 +851,7 @@
 	grind_results = list(/datum/reagent/phenol = 15, /datum/reagent/hydrogen = 10, /datum/reagent/oxygen = 5) //Meth-in-a-stick
 	sound_on = 'sound/effects/wounds/crack2.ogg' // the cracking sound isn't just for wounds silly
 	toggle_context = FALSE
+	ignore_base_color = TRUE
 	drop_sound = null
 	pickup_sound = null
 	/// How many seconds of fuel we have left
