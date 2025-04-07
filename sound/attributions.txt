@@ -207,3 +207,6 @@ sound/effect/plasticflaps.ogg -- door_plastic_tapes.wav by estupe -- https://fre
 sound/effect/droplet.ogg -- "Drop - Water" By mattfinarelli -- https://freesound.org/people/mattfinarelli/sounds/533146/ -- License: Creative Commons 0
 
 gun_mode_switch1.ogg made by grungussuss, license: CC-BY-SA
+
+
+sound/effects/siren.ogg -- siren.wav by IFartInUrGeneralDirection -- https://freesound.org/s/46092/ -- License: Attribution 4.0
