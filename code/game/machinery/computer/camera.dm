@@ -7,6 +7,7 @@
 	icon_keyboard = "security_key"
 	circuit = /obj/item/circuitboard/computer/security
 	light_color = COLOR_SOFT_RED
+	interaction_flags_machine = INTERACT_MACHINE_ALLOW_SILICON|INTERACT_MACHINE_REQUIRES_SIGHT
 
 	var/list/network = list(CAMERANET_NETWORK_SS13)
 	var/obj/machinery/camera/active_camera
@@ -17,8 +18,6 @@
 	var/telegraph_cameras = TRUE
 	// Stuff needed to render the map
 	var/atom/movable/screen/map_view/camera/cam_screen
-
-	interaction_flags_machine = INTERACT_MACHINE_ALLOW_SILICON|INTERACT_MACHINE_REQUIRES_SIGHT
 
 /obj/machinery/computer/security/Initialize(mapload)
 	. = ..()
@@ -100,6 +99,7 @@
 		return
 
 	if(action == "switch_camera")
+		active_camera?.on_stop_watching(src)
 		var/obj/machinery/camera/selected_camera = locate(params["camera"]) in GLOB.cameranet.cameras
 		set_active_camera(selected_camera)
 
@@ -145,7 +145,7 @@
 	// Living creature or not, we remove you anyway.
 	concurrent_users -= user_ref
 	// Unregister map objects
-	cam_screen.hide_from(user)
+	cam_screen?.hide_from(user)
 	// Turn off the console
 	if(length(concurrent_users) == 0 && is_living)
 		clear_active_camera()
@@ -162,6 +162,7 @@
 	if(telegraph_cameras)
 		active_camera.in_use_lights++
 		active_camera.update_appearance()
+		active_camera.on_start_watching(src)
 	RegisterSignal(new_cam, COMSIG_QDELETING, PROC_REF(clear_active_camera))
 	update_active_camera_screen()
 
@@ -172,6 +173,7 @@
 	if(telegraph_cameras)
 		active_camera.in_use_lights--
 		active_camera.update_appearance()
+		active_camera?.on_stop_watching(src)
 	active_camera = null
 	last_camera_turf = null
 	if(QDELING(src))
