@@ -192,9 +192,8 @@
 	if (has_molten)
 		for (var/obj/item/mecha_parts/mecha_equipment/weapon/energy/thermal/thegun in themech.flat_equipment)
 			if (istype(thegun, /obj/item/mecha_parts/mecha_equipment/weapon/energy/thermal/inferno))
-				thegun.equip_cooldown = 0.8 SECONDS
-		equip_cooldown = 0.8 SECONDS
-	return ..()
+				thegun.equip_cooldown = 8
+		equip_cooldown = 8
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/thermal/inferno/try_attach_part(mob/user, obj/vehicle/sealed/mecha/themech, attach_right)
 	var/has_cryo = FALSE
