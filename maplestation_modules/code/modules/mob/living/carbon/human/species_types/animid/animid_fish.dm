@@ -68,7 +68,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/fish
-	// dna_block = /datum/dna_block/feature/tail_fish
+	dna_block = /datum/dna_block/feature/tail_fish
 	wag_flags = NONE
 	//  organ_traits = list(TRAIT_FLOPPING, TRAIT_SWIMMER)
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
@@ -129,7 +129,7 @@
 	multiplicative_slowdown = -/turf/open/water::slowdown
 
 /datum/bodypart_overlay/mutant/tail/fish
-	feature_key = "fish_tail"
+	feature_key = FEATURE_TAIL_FISH
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE
 	mesh_in_suits = TRUE
 
@@ -153,7 +153,7 @@
 	should_generate_icons = TRUE
 
 /datum/preference/choiced/fish_tail/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["fish_tail"] = value
+	target.dna.features[FEATURE_TAIL_FISH] = value
 
 /datum/preference/choiced/fish_tail/create_default_value()
 	return /datum/sprite_accessory/tails/fish/simple::name

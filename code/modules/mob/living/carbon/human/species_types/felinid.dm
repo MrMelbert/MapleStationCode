@@ -18,13 +18,13 @@
 	family_heirlooms = list(/obj/item/toy/cattoy)
 
 /datum/species/human/felinid/on_species_gain(mob/living/carbon/carbon_being, datum/species/old_species, pref_load)
-	if(carbon_being.dna.features["ears"] == "None")
+	if(carbon_being.dna.features[FEATURE_EARS] == /datum/sprite_accessory/blank::name)
 		mutantears = /obj/item/organ/ears
 	return ..()
 
 /datum/species/human/felinid/randomize_features(mob/living/carbon/human/human_mob)
 	var/list/features = ..()
-	features["ears"] = pick("None", "Cat")
+	features[FEATURE_EARS] = pick("None", "Cat")
 	return features
 
 /datum/species/human/felinid/prepare_human_for_preview(mob/living/carbon/human/human_for_preview)
