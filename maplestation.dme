@@ -1395,6 +1395,7 @@
 #include "code\datums\diseases\advance\symptoms\weight.dm"
 #include "code\datums\diseases\advance\symptoms\youth.dm"
 #include "code\datums\elements\_element.dm"
+#include "code\datums\elements\above_mob_drop.dm"
 #include "code\datums\elements\ai_control_examine.dm"
 #include "code\datums\elements\ai_flee_while_injured.dm"
 #include "code\datums\elements\ai_held_item.dm"
