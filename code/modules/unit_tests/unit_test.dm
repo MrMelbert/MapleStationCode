@@ -261,8 +261,10 @@ GLOBAL_VAR_INIT(focused_tests, focused_tests())
 		/obj/machinery/launchpad/briefcase,
 		// an abstract type meant to scream bloody murder if spawned in raw
 		/obj/item/organ/wings,
-		///Single use case holder atom requiring a user
+		//Single use case holder atom requiring a user
 		/atom/movable/looking_holder,
+		//Should not exist outside of holders
+		/obj/effect/decal/cleanable/blood/trail,
 		// Abstract type, controlled by turfs
 		// Literally errors on creation/deletion
 		/atom/movable/lighting_object,
