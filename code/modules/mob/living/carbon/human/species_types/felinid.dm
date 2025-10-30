@@ -17,8 +17,8 @@
 	payday_modifier = 1.0
 	family_heirlooms = list(/obj/item/toy/cattoy)
 
-/datum/species/human/felinid/on_species_gain(mob/living/carbon/carbon_being, datum/species/old_species, pref_load)
-	if(carbon_being.dna.features[FEATURE_EARS] == /datum/sprite_accessory/blank::name)
+/datum/species/human/felinid/on_species_gain(mob/living/carbon/human/human_who_gained_species, datum/species/old_species, pref_load, regenerate_icons = TRUE, replace_missing = TRUE)
+	if(human_who_gained_species.dna.features[FEATURE_EARS] == SPRITE_ACCESSORY_NONE)
 		mutantears = /obj/item/organ/ears
 	return ..()
 

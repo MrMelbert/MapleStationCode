@@ -141,26 +141,17 @@
 /datum/bodypart_overlay/mutant/wings/functional
 	///Are our wings currently open? Change through open_wings or close_wings()
 	VAR_PRIVATE/wings_open = FALSE
-	///Feature render key for opened wings
-	var/open_feature_key = "wingsopen"
 
-/datum/bodypart_overlay/mutant/wings/functional/get_global_feature_list()
-	if(wings_open)
-		return SSaccessories.wings_open_list
-	else
-		return SSaccessories.wings_list
+/datum/bodypart_overlay/mutant/wings/functional/get_feature_key()
+	return wings_open ? "[..()]open" : ..()
 
 ///Update our wingsprite to the open wings variant
 /datum/bodypart_overlay/mutant/wings/functional/proc/open_wings()
 	wings_open = TRUE
-	feature_key = open_feature_key
-	set_appearance_from_name(sprite_datum.name) //It'll look for the same name again, but this time from the open wings list
 
 ///Update our wingsprite to the closed wings variant
 /datum/bodypart_overlay/mutant/wings/functional/proc/close_wings()
 	wings_open = FALSE
-	feature_key = initial(feature_key)
-	set_appearance_from_name(sprite_datum.name)
 
 /datum/bodypart_overlay/mutant/wings/functional/generate_icon_cache(obj/item/bodypart/limb)
 	. = ..()
@@ -170,7 +161,7 @@
 /obj/item/organ/wings/functional/angel
 	name = "angel wings"
 	desc = "Holier-than-thou attitude not included."
-	sprite_accessory_override = /datum/sprite_accessory/wings_open/angel
+	sprite_accessory_override = /datum/sprite_accessory/wings/angel
 
 	organ_traits = list(TRAIT_HOLY)
 

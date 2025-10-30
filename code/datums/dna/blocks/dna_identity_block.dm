@@ -48,7 +48,9 @@
 /datum/dna_block/identity/eye_colors/apply_to_mob(mob/living/carbon/human/target, dna_hash)
 	var/colors = get_block(dna_hash)
 	var/right_color_begin = DNA_BLOCK_SIZE_COLOR + 1
-	target.set_eye_color(sanitize_hexcolor(copytext(colors, 1, right_color_begin)), sanitize_hexcolor(copytext(colors, right_color_begin, length(colors) + 1)))
+	// target.set_eye_color(sanitize_hexcolor(copytext(colors, 1, right_color_begin)), sanitize_hexcolor(copytext(colors, right_color_begin, length(colors) + 1)))
+	target.eye_color_left = sanitize_hexcolor(copytext(colors, 1, right_color_begin))
+	target.eye_color_right = sanitize_hexcolor(copytext(colors, right_color_begin, length(colors) + 1))
 
 /datum/dna_block/identity/hair_style
 

@@ -89,7 +89,7 @@
 	// snowflakes
 	switch(species_id)
 		if(SPECIES_ANIMALID)
-			apply_animid_features(gained_species, gained_species.dna?.features["animid_type"] || pick(GLOB.animid_singletons), list(ORGAN_SLOT_EARS, MUTANT_ORGANS, BODY_MARKINGS))
+			apply_animid_features(gained_species, gained_species.dna?.features[FEATURE_ANIMID_TYPE] || pick(GLOB.animid_singletons), list(ORGAN_SLOT_EARS, MUTANT_ORGANS, BODY_MARKINGS))
 		if(SPECIES_MOTH)
 			set_mutant_organ(ORGAN_SLOT_EYES, /obj/item/organ/eyes/robotic/basic/moth, gained_species)
 		if(SPECIES_FELINE)

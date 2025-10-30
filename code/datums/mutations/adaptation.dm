@@ -12,7 +12,7 @@
 
 /datum/mutation/human/adaptation/New(datum/mutation/copymut)
 	. = ..()
-	conflicts = typesof(/datum/mutation/adaptation)
+	conflicts = typesof(/datum/mutation/human/adaptation)
 
 /datum/mutation/human/adaptation/cold
 	name = "Cold Adaptation"

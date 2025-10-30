@@ -37,7 +37,7 @@
 
 /// Checks if the passed preference datum is applicable to this animid type.
 /datum/animid_type/proc/is_applicable_to_preference(datum/preference/preference)
-	if(preference.relevant_external_organ && (preference.relevant_external_organ in get_organs()))
+	if(preference.relevant_organ && (preference.relevant_organ in get_organs()))
 		return TRUE
 	if(preference.relevant_head_flag)
 		// if there's no animid specific head, use whatever is set by default, so we still have something to check for head flags

@@ -8,13 +8,13 @@
 	zone = BODY_ZONE_PRECISE_GROIN
 	slot = ORGAN_SLOT_EXTERNAL_TAIL
 
-	dna_block = /datum/dna_block/feature/tail
+	associated_sprite_accessory = /datum/sprite_accessory/tails/cat_tail
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
 
 	// defaults to cat, but the parent type shouldn't be created regardless
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/cat
 
-	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL
+	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL | ORGAN_HAS_DNA | ORGAN_OPTIONAL
 
 	///Does this tail have a wagging sprite, and is it currently wagging?
 	var/wag_flags = NONE
@@ -165,58 +165,46 @@
 
 /obj/item/organ/tail/cat
 	name = "cat tail"
-	preference = "feature_human_tail"
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/cat
-
+	associated_sprite_accessory = /datum/sprite_accessory/tails/cat
 	wag_flags = WAG_ABLE
 
 /obj/item/organ/tail/cat/get_butt_sprite()
 	return BUTT_SPRITE_CAT
 
-/datum/bodypart_overlay/mutant/tail/get_global_feature_list()
-	return SSaccessories.tails_list_human
-
 ///Cat tail bodypart overlay
 /datum/bodypart_overlay/mutant/tail/cat
-	feature_key = FEATURE_TAIL
+	feature_key = FEATURE_TAIL_CAT
 	color_source = ORGAN_COLOR_HAIR
 
 /obj/item/organ/tail/monkey
 	name = "monkey tail"
-	preference = "feature_monkey_tail"
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/monkey
-
-	dna_block = null
+	associated_sprite_accessory = /datum/sprite_accessory/tails/monkey
+	organ_flags = (parent_type::organ_flags | ORGAN_EXTERNAL) & ~ORGAN_HAS_DNA
 
 ///Monkey tail bodypart overlay
 /datum/bodypart_overlay/mutant/tail/monkey
 	color_source = NONE
 	feature_key = FEATURE_TAIL_MONKEY
 
-/datum/bodypart_overlay/mutant/tail/monkey/get_global_feature_list()
-	return SSaccessories.tails_list_monkey
-
 /obj/item/organ/tail/lizard
 	name = "lizard tail"
 	desc = "A severed lizard tail. Somewhere, no doubt, a lizard hater is very pleased with themselves."
-	preference = "feature_lizard_tail"
 	w_class = WEIGHT_CLASS_BULKY
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/lizard
+	associated_sprite_accessory = /datum/sprite_accessory/tails/lizard
 
 	wag_flags = WAG_ABLE
-	dna_block = /datum/dna_block/feature/tail_lizard
 
 ///Lizard tail bodypart overlay datum
 /datum/bodypart_overlay/mutant/tail/lizard
 	feature_key = FEATURE_TAIL_LIZARD
 	mesh_in_suits = TRUE
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
-
-/datum/bodypart_overlay/mutant/tail/lizard/get_global_feature_list()
-	return SSaccessories.tails_list_lizard
 
 /obj/item/organ/tail/lizard/fake
 	name = "fabricated lizard tail"
@@ -231,9 +219,6 @@
 	/// Key for tail spine states, depends on the shape of the tail. Defined in the tail sprite datum.
 	var/tail_spine_key = NONE
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
-
-/datum/bodypart_overlay/mutant/tail_spines/get_global_feature_list()
-	return SSaccessories.tail_spines_list
 
 /datum/bodypart_overlay/mutant/tail_spines/get_base_icon_state()
 	return (!isnull(tail_spine_key) ? "[tail_spine_key]_" : "") + (wagging ? "wagging_" : "") + sprite_datum.icon_state // Select the wagging state if appropriate

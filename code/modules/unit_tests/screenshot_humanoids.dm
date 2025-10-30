@@ -42,7 +42,7 @@
 	testable_species -= /datum/species/human/animid
 	for(var/datum/animid_type/animid_type as anything in subtypesof(/datum/animid_type))
 		var/mob/living/carbon/human/animid = allocate(/mob/living/carbon/human/dummy/consistent)
-		animid.dna.features["animid_type"] = animid_type::id
+		animid.dna.features[FEATURE_ANIMID_TYPE] = animid_type::id
 		animid.set_species(/datum/species/human/animid)
 		animid.equipOutfit(/datum/outfit/job/cook/consistent)
 		test_screenshot("[/datum/species/human/animid]_[animid_type::id]", get_flat_icon_for_all_directions(animid))

@@ -8,14 +8,12 @@
 	zone = BODY_ZONE_CHEST
 	slot = ORGAN_SLOT_EXTERNAL_SPINES
 
-	preference = "feature_lizard_spines"
-
-	dna_block = /datum/dna_block/feature/spine
+	associated_sprite_accessory = /datum/sprite_accessory/spines
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/spines
 
-	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL
+	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL | ORGAN_HAS_DNA | ORGAN_OPTIONAL
 
 /obj/item/organ/spines/on_mob_insert(mob/living/carbon/receiver, special, movement_flags)
 	// If we have a tail, attempt to add a tail spines overlay
@@ -35,9 +33,6 @@
 	feature_key = FEATURE_SPINES
 	dyable = TRUE
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
-
-/datum/bodypart_overlay/mutant/spines/get_global_feature_list()
-	return SSaccessories.spines_list
 
 /datum/bodypart_overlay/mutant/spines/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
 	return !(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT)

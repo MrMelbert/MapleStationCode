@@ -18,7 +18,7 @@ GLOBAL_LIST_INIT_TYPED(animid_singletons, /datum/animid_type, init_animid_single
 	species_language_holder = /datum/language_holder/kuiperian
 
 /datum/species/human/animid/on_species_gain(mob/living/carbon/human/gained_species, datum/species/old_species, pref_load)
-	apply_animid_features(gained_species, gained_species.dna?.features["animid_type"] || pick(GLOB.animid_singletons))
+	apply_animid_features(gained_species, gained_species.dna?.features[FEATURE_ANIMID_TYPE] || pick(GLOB.animid_singletons))
 	. = ..()
 	// replace body is not called when going from same species to same species, but we need it for swapping animid types
 	if(old_species.type == type)
@@ -100,7 +100,7 @@ GLOBAL_LIST_INIT_TYPED(animid_singletons, /datum/animid_type, init_animid_single
 
 /datum/species/human/animid/randomize_features()
 	var/list/features = ..()
-	features["animid_type"] = pick(GLOB.animid_singletons)
+	features[FEATURE_ANIMID_TYPE] = pick(GLOB.animid_singletons)
 	return features
 
 // Gets all features from all animid types

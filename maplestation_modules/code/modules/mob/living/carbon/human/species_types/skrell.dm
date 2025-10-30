@@ -69,7 +69,7 @@
 	return perks
 
 /datum/species/skrell/prepare_human_for_preview(mob/living/carbon/human/human)
-	human.dna.features["mcolor"] = COLOR_BLUE_GRAY
+	human.dna.features[FEATURE_MUTANT_COLOR] = COLOR_BLUE_GRAY
 	human.update_body(is_creating = TRUE)
 
 // Preset Skrell species
@@ -80,21 +80,17 @@
 /obj/item/organ/head_tentacles
 	zone = BODY_ZONE_HEAD
 	slot = ORGAN_SLOT_EXTERNAL_HEAD_TENTACLES
-	dna_block = DNA_HEAD_TENTACLES_BLOCK
-	preference = "feature_head_tentacles"
 	bodypart_overlay = /datum/bodypart_overlay/mutant/head_tentacles
-	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL
+	associated_sprite_accessory = /datum/sprite_accessory/head_tentacles
+	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL | ORGAN_HAS_DNA
 
 /datum/bodypart_overlay/mutant/head_tentacles
 	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
-	feature_key = "head_tentacles"
+	feature_key = FEATURE_HEAD_TENTACLES
 	dyable = TRUE
 
 /datum/bodypart_overlay/mutant/head_tentacles/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
 	return IS_ORGANIC_LIMB(bodypart_owner) && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
-
-/datum/bodypart_overlay/mutant/head_tentacles/get_global_feature_list()
-	return SSaccessories.head_tentacles_list
 
 /obj/item/bodypart/arm/left/skrell
 	limb_id = SPECIES_SKRELL

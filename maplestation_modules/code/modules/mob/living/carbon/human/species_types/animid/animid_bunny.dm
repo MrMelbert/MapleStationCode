@@ -55,6 +55,7 @@
 	damage_multiplier = 1.5
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/ears/bunny
+	associated_sprite_accessory = /datum/sprite_accessory/ears_bunny
 
 	eavesdrop_bonus = 3
 
@@ -62,9 +63,6 @@
 /datum/bodypart_overlay/mutant/ears/bunny
 	feature_key = "bunny_ears"
 	color_source = ORGAN_COLOR_HAIR
-
-/datum/bodypart_overlay/mutant/ears/bunny/get_global_feature_list()
-	return SSaccessories.bunny_ears_list
 
 // Bunny ears sprite accessory - sprites ported from Effigy
 /datum/sprite_accessory/ears_bunny
@@ -93,24 +91,15 @@
 	icon_state = "rounded"
 
 // Bunny ears preference
-/datum/preference/choiced/bunny_ears
+/datum/preference/choiced/species_feature/bunny_ears
 	savefile_key = "feature_bunny_ears"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/ears/bunny
+	relevant_organ = /obj/item/organ/ears/bunny
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/bunny_ears/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["bunny_ears"] = value
-
-/datum/preference/choiced/bunny_ears/create_default_value()
-	return /datum/sprite_accessory/ears_bunny/tall::name
-
-/datum/preference/choiced/bunny_ears/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.bunny_ears_list)
-
-/datum/preference/choiced/bunny_ears/icon_for(value)
-	return GENERATE_HEAD_ICON(value, SSaccessories.bunny_ears_list)
+/datum/preference/choiced/species_feature/bunny_ears/icon_for(value)
+	return GENERATE_HEAD_ICON(value)
 
 // Bunny tail organ
 /obj/item/organ/tail/bunny
@@ -119,15 +108,13 @@
 	visual = TRUE
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/bunny
+	associated_sprite_accessory = /datum/sprite_accessory/tail_bunny
 	wag_flags = WAG_ABLE
 
 // Bunny tail bodypart overlay
 /datum/bodypart_overlay/mutant/tail/bunny
 	feature_key = "bunny_tail"
 	color_source = ORGAN_COLOR_HAIR
-
-/datum/bodypart_overlay/mutant/tail/bunny/get_global_feature_list()
-	return SSaccessories.bunny_tail_list
 
 // Bunny tail sprite accessory - sprites ported from Effigy
 /datum/sprite_accessory/tail_bunny
@@ -143,24 +130,15 @@
 	icon_state = "tall"
 
 // Bunny tail preference
-/datum/preference/choiced/bunny_tail
+/datum/preference/choiced/species_feature/bunny_tail
 	savefile_key = "feature_bunny_tail"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/tail/bunny
+	relevant_organ = /obj/item/organ/tail/bunny
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/bunny_tail/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["bunny_tail"] = value
-
-/datum/preference/choiced/bunny_tail/create_default_value()
-	return /datum/sprite_accessory/tail_bunny/tall::name
-
-/datum/preference/choiced/bunny_tail/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.bunny_tail_list)
-
-/datum/preference/choiced/bunny_tail/icon_for(value)
-	return GENERATE_TAIL_ICON(value, SSaccessories.bunny_tail_list)
+/datum/preference/choiced/species_feature/bunny_tail/icon_for(value)
+	return GENERATE_TAIL_ICON(value)
 
 // Bunny bodyparts
 /obj/item/bodypart/leg/left/bunny

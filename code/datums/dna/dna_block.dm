@@ -9,6 +9,12 @@
 /datum/dna_block
 	/// The length of this block when converted to ascii
 	var/block_length = DNA_BLOCK_SIZE
+	/// Key used to identify this DNA block uniquely
+	var/key
+
+/datum/dna_block/New()
+	. = ..()
+	key ||= type
 
 /// Returns the unique block created from target. To be used for external calls.
 ///
@@ -56,14 +62,18 @@
 
 /// Blocks for unique identities (skin tones, hair style, and gender)
 /datum/dna_block/identity
+	abstract_type = /datum/dna_block/identity
 
 /datum/dna_block/identity/position_in_hash()
-	return GLOB.total_ui_len_by_block[type]
+	return GLOB.total_ui_len_by_block[key]
 
 /// Blocks for unique features (mutant color, mutant bodyparts)
 /datum/dna_block/feature
+	abstract_type = /datum/dna_block/feature
 	/// The feature key this block ties in to.
 	var/feature_key = null
+	/// Determines if this feature is optional for the mob
+	var/is_optional = FALSE
 
 /datum/dna_block/feature/position_in_hash()
-	return GLOB.total_uf_len_by_block[type]
+	return GLOB.total_uf_len_by_block[key]

@@ -167,13 +167,13 @@
 	if(mutation_traits)
 		owner.remove_traits(mutation_traits, GENETIC_MUTATION)
 
-/datum/mutation/proc/on_species_change(datum/source, datum/species/new_species)
+/datum/mutation/human/proc/on_species_change(datum/source, datum/species/new_species)
 	SIGNAL_HANDLER
 
 	if(!LAZYFIND(species_allowed, new_species.id))
 		dna.remove_mutation(src) // shouldn't have this mutation at all
 
-/datum/mutation/proc/on_update_overlay(datum/source, list/overlay_list)
+/datum/mutation/human/proc/on_update_overlay(datum/source, list/overlay_list)
 	SIGNAL_HANDLER
 
 	var/mutable_appearance/mutation_appearance = mutable_appearance(mutation_icon, mutation_icon_state, -layer_used)

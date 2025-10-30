@@ -197,15 +197,45 @@ GLOBAL_LIST_INIT(dna_identity_blocks, init_identity_block_types())
 
 /proc/init_identity_block_types()
 	. = list()
-	for(var/datum/dna_block/identity/block_path as anything in subtypesof(/datum/dna_block/identity))
+	for(var/datum/dna_block/identity/block_path as anything in valid_subtypesof(/datum/dna_block/identity))
 		var/datum/dna_block/identity/new_block = new block_path()
-		.[block_path] = new_block
+		if(.[new_block.key])
+			stack_trace("Duplicate identity block key: [new_block.key]")
+			continue
+		.[new_block.key] = new_block
 
 /// A keyed list of feature block singletons, in a key:value group of typepath:block
 GLOBAL_LIST_INIT(dna_feature_blocks, init_feature_block_types())
 
 /proc/init_feature_block_types()
 	. = list()
-	for(var/datum/dna_block/feature/block_path as anything in subtypesof(/datum/dna_block/feature))
+	for(var/datum/dna_block/feature/block_path as anything in valid_subtypesof(/datum/dna_block/feature))
 		var/datum/dna_block/feature/new_block = new block_path()
-		.[block_path] = new_block
+		if(.[new_block.key])
+			stack_trace("Duplicate feature block key: [new_block.key]")
+			continue
+		.[new_block.key] = new_block
+
+	var/list/found_sprite_accessories = list()
+	for(var/obj/item/organ/some_organ as anything in valid_subtypesof(/obj/item/organ))
+		if(!(some_organ::organ_flags & ORGAN_HAS_DNA))
+			continue
+		if(!some_organ::associated_sprite_accessory || (some_organ::associated_sprite_accessory in found_sprite_accessories))
+			continue
+		if(!some_organ::bodypart_overlay)
+			stack_trace("Missing bodypart overlay for organ: [some_organ]")
+			continue
+
+		var/feature_key = some_organ::bodypart_overlay::feature_key
+		var/block_type = /datum/dna_block/feature/accessory
+		// snowflake cases... need to find a better way to do this later
+		switch(feature_key)
+			if(FEATURE_MOTH_WINGS, FEATURE_MOTH_ANTENNAE, FEATURE_MOTH_MARKINGS)
+				block_type = /datum/dna_block/feature/accessory/moth
+
+		var/datum/dna_block/feature/accessory/new_block = new(some_organ::bodypart_overlay::feature_key)
+		if(.[new_block.key])
+			stack_trace("Duplicate accessory feature block key: [new_block.key]")
+			continue
+		.[new_block.key] = new_block
+		found_sprite_accessories += some_organ::associated_sprite_accessory

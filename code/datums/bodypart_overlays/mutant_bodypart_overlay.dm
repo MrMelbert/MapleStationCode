@@ -65,13 +65,16 @@
 /datum/bodypart_overlay/mutant/proc/get_base_icon_state()
 	return sprite_datum.icon_state
 
+/datum/bodypart_overlay/mutant/proc/get_feature_key()
+	return feature_key
+
 ///Used to build the final incon state for the sprite
 /datum/bodypart_overlay/mutant/proc/build_icon_state(image_layer, obj/item/bodypart/limb)
 	PROTECTED_PROC(TRUE)
 	var/gender_key = (sprite_datum.gender_specific && limb?.limb_gender) || "m" // Male is default because sprite accessories are so ancient they predate the concept of not hardcoding gender
 	var/base_state = get_base_icon_state()
 	var/layer_key = mutant_bodyparts_layertext(image_layer)
-	return "[gender_key]_[feature_key]_[base_state]_[layer_key]"
+	return "[gender_key]_[get_feature_key()]_[base_state]_[layer_key]"
 
 ///Get the image we need to draw on the person. Called from get_overlay() which is called from _bodyparts.dm. Limb can be null
 /datum/bodypart_overlay/mutant/get_image(image_layer, obj/item/bodypart/limb)
@@ -107,7 +110,11 @@
 
 ///Return a dumb glob list for this specific feature (called from parse_sprite)
 /datum/bodypart_overlay/mutant/proc/get_global_feature_list()
-	CRASH("External organ has no feature list, it will render invisible")
+	var/list/feature_list = SSaccessories.feature_list[feature_key]
+	if(isnull(feature_list))
+		stack_trace("External organ has no feature list, it will render invisible")
+		return list()
+	return feature_list
 
 ///Give the organ its color. Force will override the existing one.
 /datum/bodypart_overlay/mutant/proc/inherit_color(obj/item/bodypart/bodypart_owner, force)

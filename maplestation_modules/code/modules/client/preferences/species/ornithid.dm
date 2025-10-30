@@ -1,16 +1,13 @@
-/datum/preference/choiced/ornithid_wings
+/datum/preference/choiced/species_feature/ornithid_wings
 	main_feature_name = "Arm Wings"
 	savefile_key = "feature_arm_wings"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/wings/functional/arm_wings
+	relevant_organ = /obj/item/organ/wings/functional/arm_wings
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/ornithid_wings/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.arm_wings_list)
-
-/datum/preference/choiced/ornithid_wings/icon_for(value)
-	var/datum/sprite_accessory/the_accessory = SSaccessories.arm_wings_list[value]
+/datum/preference/choiced/species_feature/ornithid_wings/icon_for(value)
+	var/datum/sprite_accessory/the_accessory = get_accessory_for_value(value)
 	var/datum/universal_icon/body_icon = generate_body_icon(
 		bodyparts = list(/obj/item/bodypart/chest, /obj/item/bodypart/arm/left, /obj/item/bodypart/arm/right),
 		color = "asian1",
@@ -22,12 +19,9 @@
 	body_icon.crop_32x32(8, 8)
 	return body_icon
 
-/datum/preference/choiced/ornithid_wings/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["arm_wings"] = value
-
-/datum/preference/choiced/ornithid_wings/compile_constant_data()
+/datum/preference/choiced/species_feature/ornithid_wings/compile_constant_data()
 	var/list/data = ..()
-	data[SUPPLEMENTAL_FEATURE_KEY] = "feather_color"
+	data[SUPPLEMENTAL_FEATURE_KEY] = /datum/preference/color/feather_color::savefile_key
 	return data
 
 /datum/preference/color/feather_color
@@ -37,22 +31,19 @@
 	relevant_inherent_trait = TRAIT_FEATHERED
 
 /datum/preference/color/feather_color/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["feathers"] = value
+	target.dna.features[FEATURE_FEATHER_COLOR] = value
 
-/datum/preference/choiced/tail_avian
+/datum/preference/choiced/species_feature/tail_avian
 	main_feature_name = "Avian Tail"
 	savefile_key = "feature_avian_tail"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
 	can_randomize = FALSE
-	relevant_external_organ = /obj/item/organ/tail/avian
+	relevant_organ = /obj/item/organ/tail/avian
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/tail_avian/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.tails_list_avian)
-
-/datum/preference/choiced/tail_avian/icon_for(value)
-	var/datum/sprite_accessory/the_accessory = SSaccessories.tails_list_avian[value]
+/datum/preference/choiced/species_feature/tail_avian/icon_for(value)
+	var/datum/sprite_accessory/the_accessory = get_accessory_for_value(value)
 	var/datum/universal_icon/body_icon = generate_body_icon(
 		bodyparts = list(/obj/item/bodypart/chest, /obj/item/bodypart/arm/left, /obj/item/bodypart/arm/right),
 		color = "asian1",
@@ -64,26 +55,17 @@
 	body_icon.crop_32x32(16, 5)
 	return body_icon
 
-/datum/preference/choiced/tail_avian/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["tail_avian"] = value
-
-/datum/preference/choiced/tail_avian/create_default_value()
-	return /datum/sprite_accessory/tails/avian::name
-
-/datum/preference/choiced/plumage
+/datum/preference/choiced/species_feature/plumage
 	main_feature_name = "Plumage"
 	savefile_key = "feature_avian_ears"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
 	can_randomize = FALSE
-	relevant_external_organ = /obj/item/organ/ears/avian
+	relevant_organ = /obj/item/organ/ears/avian
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/plumage/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.avian_ears_list)
-
-/datum/preference/choiced/plumage/icon_for(value)
-	var/datum/sprite_accessory/the_accessory = SSaccessories.avian_ears_list[value]
+/datum/preference/choiced/species_feature/plumage/icon_for(value)
+	var/datum/sprite_accessory/the_accessory = get_accessory_for_value(value)
 	var/datum/universal_icon/head_icon = generate_body_icon(
 		bodyparts = list(/obj/item/bodypart/head),
 		color = "asian1",
@@ -100,9 +82,3 @@
 	head_icon.crop(11, 20, 23, 32)
 	head_icon.scale(32, 32)
 	return head_icon
-
-/datum/preference/choiced/plumage/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["ears_avian"] = value
-
-/datum/preference/choiced/plumage/create_default_value()
-	return /datum/sprite_accessory/plumage::name

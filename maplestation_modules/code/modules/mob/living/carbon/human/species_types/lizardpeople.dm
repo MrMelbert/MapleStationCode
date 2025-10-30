@@ -8,7 +8,7 @@
 		head.head_flags |= (HEAD_HAIR|HEAD_FACIAL_HAIR)
 
 /datum/species/lizard/prepare_human_for_preview(mob/living/carbon/human/human)
-	human.dna.features["mcolor"] = COLOR_DARK_LIME
+	human.dna.features[FEATURE_MUTANT_COLOR] = COLOR_DARK_LIME
 
 	var/obj/item/organ/frills/frills = human.get_organ_by_type(/obj/item/organ/frills)
 	frills?.bodypart_overlay.set_appearance_from_name("Short")

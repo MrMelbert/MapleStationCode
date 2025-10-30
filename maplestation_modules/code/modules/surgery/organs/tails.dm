@@ -6,8 +6,6 @@
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/fox
 	wag_flags = WAG_ABLE
-	preference = "feature_human_tail"
-
 
 /datum/bodypart_overlay/mutant/tail/fox // also redundant, used exclusively for above, the ones accesible through character creator are just different sprite_accessories on cat_tail
 	feature_key = "tail_cat"
@@ -38,7 +36,6 @@
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/cat/fivefox
 	wag_flags = WAG_ABLE
-	preference = "feature_human_tail"
 
 /datum/bodypart_overlay/mutant/tail/cat/fivefox // ditto.
 	feature_key = "tail_cat"

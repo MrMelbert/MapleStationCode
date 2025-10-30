@@ -2,7 +2,7 @@
 /datum/status_effect/cult_halo
 	id = "cult_halo"
 	alert_type = null
-	tick_interval = STATUS_EFFECT_NO_TICK
+	tick_interval = -1//STATUS_EFFECT_NO_TICK
 	/// Cooldown for when the halo is actually visible
 	COOLDOWN_DECLARE(halo_start)
 	/// The actual halo applied to the mob

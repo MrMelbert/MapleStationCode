@@ -160,11 +160,8 @@
 	visual = TRUE
 	damage_multiplier = 2
 
-	preference = "feature_human_ears"
-
-	dna_block = /datum/dna_block/feature/ears
-
 	bodypart_overlay = /datum/bodypart_overlay/mutant/cat_ears
+	organ_flags = parent_type::organ_flags | ORGAN_HAS_DNA
 
 	eavesdrop_bonus = 2
 
@@ -177,9 +174,6 @@
 
 	/// We dont color the inner part, which is the front layer
 	var/colorless_layer = EXTERNAL_FRONT
-
-/datum/bodypart_overlay/mutant/cat_ears/get_global_feature_list()
-	return SSaccessories.ears_list
 
 /datum/bodypart_overlay/mutant/cat_ears/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
 	return !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)

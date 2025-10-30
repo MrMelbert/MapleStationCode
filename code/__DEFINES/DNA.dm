@@ -39,9 +39,8 @@
 #define FEATURE_MUTANT_COLOR "mcolor"
 #define FEATURE_ETHEREAL_COLOR "ethcolor"
 #define FEATURE_EARS "ears"
-#define FEATURE_TAIL "tail_cat"
+#define FEATURE_TAIL_CAT "tail_cat"
 #define FEATURE_TAIL_LIZARD "tail_lizard"
-#define FEATURE_TAIL_FISH "tail_fish"
 #define FEATURE_SNOUT "snout"
 #define FEATURE_LIZARD_MARKINGS "marking_lizard"
 #define FEATURE_HORNS "horns"
@@ -50,7 +49,6 @@
 #define FEATURE_MOTH_WINGS "moth_wings"
 #define FEATURE_MOTH_ANTENNAE "moth_antennae"
 #define FEATURE_MOTH_MARKINGS "moth_markings"
-#define FEATURE_MUSH_CAP "caps"
 #define FEATURE_POD_HAIR "pod_hair"
 
 #define FEATURE_HEAD_TENTACLES "head_tentacles" // NON-MODULE CHANGE
@@ -58,12 +56,10 @@
 #define FEATURE_AVIAN_EARS "avian_ears" // NON-MODULE CHANGE
 #define FEATURE_AVIAN_TAIL "avian_tail" // NON-MODULE CHANGE
 #define FEATURE_FEATHER_COLOR "feather_color" // NON-MODULE CHANGE
+#define FEATURE_ANIMID_TYPE "animid_type"
 
 // Other
 #define FEATURE_WINGS "wings"
-#define FEATURE_TAIL_MONKEY "tail_monkey"
-#define FEATURE_TAIL_XENO "tail_xeno"
-#define FEATURE_TAILSPINES "tailspines" // Different from regular spines, these appear on tails
 #define FEATURE_LEGS "legs"
 
 ///flag for the transfer_flag argument from dna/proc/copy_dna(). This one makes it so the SE is copied too.

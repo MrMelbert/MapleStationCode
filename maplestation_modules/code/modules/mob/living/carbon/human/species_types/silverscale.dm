@@ -56,7 +56,7 @@
 	var/mob/living/carbon/human/he_who_was_blessed_with_silver = organ_owner
 
 	old_skincolor = he_who_was_blessed_with_silver.skin_tone
-	old_mutcolor = he_who_was_blessed_with_silver.dna.features["mcolor"]
+	old_mutcolor = he_who_was_blessed_with_silver.dna.features[FEATURE_MUTANT_COLOR]
 	old_horncolor = he_who_was_blessed_with_silver.dna.features["lizard_horn_color"]
 	old_eye_color_left = he_who_was_blessed_with_silver.eye_color_left
 	old_eye_color_right = he_who_was_blessed_with_silver.eye_color_right
@@ -68,7 +68,7 @@
 				you are once again Silverscale."))
 
 	he_who_was_blessed_with_silver.skin_tone = "albino"
-	he_who_was_blessed_with_silver.dna.features["mcolor"] = "#eeeeee"
+	he_who_was_blessed_with_silver.dna.features[FEATURE_MUTANT_COLOR] = "#eeeeee"
 	he_who_was_blessed_with_silver.dna.features["lizard_horn_color"] = "#eeeeee"
 	he_who_was_blessed_with_silver.eye_color_left = "#0000a0"
 	he_who_was_blessed_with_silver.eye_color_right = "#0000a0"
@@ -86,7 +86,7 @@
 	var/mob/living/carbon/human/he_who_has_been_outcast = organ_owner
 
 	he_who_has_been_outcast.skin_tone = old_skincolor
-	he_who_has_been_outcast.dna.features["mcolor"] = old_mutcolor
+	he_who_has_been_outcast.dna.features[FEATURE_MUTANT_COLOR] = old_mutcolor
 	he_who_has_been_outcast.dna.features["lizard_horn_color"] = old_horncolor
 	he_who_has_been_outcast.eye_color_left = old_eye_color_left
 	he_who_has_been_outcast.eye_color_right = old_eye_color_right
