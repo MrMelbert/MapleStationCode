@@ -724,7 +724,7 @@
 /obj/machinery/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	add_fingerprint(usr)
 	update_last_used(usr)
-	if(isAI(usr) && !GLOB.cameranet.checkTurfVis(get_turf(src))) //We check if they're an AI specifically here, so borgs can still access off-camera stuff.
+	if(isAI(usr) && !SScameras.is_visible_by_cameras(get_turf(src))) //We check if they're an AI specifically here, so borgs can still access off-camera stuff.
 		to_chat(usr, span_warning("You can no longer connect to this device!"))
 		return FALSE
 	return ..()
