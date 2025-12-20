@@ -27,10 +27,20 @@
 	weather_flags = (WEATHER_TURFS | WEATHER_MOBS | WEATHER_THUNDER | WEATHER_BAROMETER)
 	whitelist_weather_reagents = list(/datum/reagent/water)
 
+/datum/weather/rain_storm/get_playlist_ref()
+	return GLOB.rain_storm_sounds
+
 /datum/weather/rain_storm/telegraph()
 	GLOB.rain_storm_sounds.Cut()
 	for(var/area/impacted_area as anything in impacted_areas)
 		GLOB.rain_storm_sounds[impacted_area] = /datum/looping_sound/rain/start
+
+	// change the message for if rain is triggered inside the station (no canopy of course)
+	for(var/z in impacted_z_levels)
+		if(is_station_level(z))
+			telegraph_message = span_warning("Thunder rumbles from above. You hear droplets hitting the floor around you.")
+			break
+
 	return ..()
 
 /datum/weather/rain_storm/start()
@@ -98,7 +108,7 @@
 		/area/station/ai_monitored/command/storage/satellite, /area/station/ai_monitored/turret_protected/ai,
 		/area/station/commons/storage/emergency/starboard, /area/station/commons/storage/emergency/port,
 		/area/shuttle, /area/station/security/prison/safe, /area/station/security/prison/toilet, /area/mine/maintenance,
-		/area/icemoon/underground, /area/ruin/comms_agent/maint
+		// /area/icemoon/underground, /area/ruin/comms_agent/maint
 	)
 
 	// same time durations as floor_is_lava event
@@ -135,7 +145,7 @@
 	GLOB.wizard_rain_reagents |= pick(subtypesof(/datum/reagent/impurity))
 	GLOB.wizard_rain_reagents |= pick(subtypesof(/datum/reagent/drug))
 	GLOB.wizard_rain_reagents |= pick(typesof(/datum/reagent/uranium))
-	GLOB.wizard_rain_reagents |= pick(typesof(/datum/reagent/luminescent_fluid))
+	// GLOB.wizard_rain_reagents |= pick(typesof(/datum/reagent/luminescent_fluid))
 	GLOB.wizard_rain_reagents |= pick(typesof(/datum/reagent/carpet))
 	GLOB.wizard_rain_reagents |= pick(typesof(/datum/reagent/water))
 	GLOB.wizard_rain_reagents |= pick(typesof(/datum/reagent/fuel))
