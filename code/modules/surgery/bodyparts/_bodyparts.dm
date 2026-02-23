@@ -1260,19 +1260,28 @@
 			//add two masked images based on the old one
 			. += leg_source.generate_masked_leg(limb_image)
 
-	// And finally put bodypart_overlays on if not husked
-	if(is_husked)
-		return .
-
-	//Draw external organs like horns and frills
+	// Draw external organs like horns and frills
 	for(var/datum/bodypart_overlay/overlay as anything in bodypart_overlays)
-		if(!overlay.can_draw_on_bodypart(src))
+		if(!overlay.can_draw_on_bodypart(src, owner, is_husked))
 			continue
 		//Some externals have multiple layers for background, foreground and between
 		for(var/external_layer in overlay.all_layers)
-			if(overlay.layers & external_layer)
-				. += overlay.get_overlay(external_layer, src)
-		for(var/image/layer in .)
+			if(!(overlay.layers & external_layer))
+				continue
+
+			var/external_overlay = overlay.get_overlay(external_layer, src, is_husked)
+			if (!dropped)
+				. += external_overlay
+				continue
+
+			if (!islist(external_overlay))
+				. += image(external_overlay, dir = SOUTH)
+				continue
+
+			for (var/mutable_appearance/actual_overlay as anything in external_overlay)
+				. += image(actual_overlay, dir = SOUTH)
+
+		for(var/datum/layer in .)
 			overlay.modify_bodypart_appearance(layer)
 
 	return .

@@ -17,6 +17,56 @@
 		add_overlay(overlay)
 	return ..()
 
+/obj/item/organ/cyberimp/proc/get_overlay_state()
+	return aug_overlay
+
+/obj/item/organ/cyberimp/proc/get_overlay(image_layer, obj/item/bodypart/limb)
+	. = list()
+	. += image(icon = aug_icon, icon_state = get_overlay_state(), layer = image_layer)
+	if (emissive_overlay)
+		. += emissive_appearance(aug_icon, "[get_overlay_state()]_e", limb.owner || limb, image_layer)
+
+/obj/item/organ/cyberimp/on_bodypart_insert(obj/item/bodypart/limb)
+	. = ..()
+	if (bodypart_aug)
+		limb.add_bodypart_overlay(bodypart_aug)
+
+/obj/item/organ/cyberimp/on_bodypart_remove(obj/item/bodypart/limb)
+	. = ..()
+	if (bodypart_aug)
+		limb.remove_bodypart_overlay(bodypart_aug)
+
+// /datum/bodypart_overlay/augment
+// 	layers = EXTERNAL_ADJACENT
+// 	draw_on_husks = HUSK_OVERLAY_NORMAL
+// 	/// Implant that owns this overlay
+// 	var/obj/item/organ/cyberimp/implant
+
+// /datum/bodypart_overlay/augment/New(obj/item/organ/cyberimp/implant)
+// 	. = ..()
+// 	src.implant = implant
+
+// /datum/bodypart_overlay/augment/Destroy(force)
+// 	implant = null
+// 	return ..()
+
+// /datum/bodypart_overlay/augment/generate_icon_cache()
+// 	. = ..()
+// 	. += implant.get_overlay_state()
+
+// /datum/bodypart_overlay/augment/get_overlay(layer, obj/item/bodypart/limb)
+// 	layer = bitflag_to_layer(layer)
+// 	var/list/imageset = implant.get_overlay(layer, limb)
+// 	if(blocks_emissive == EMISSIVE_BLOCK_NONE || !limb)
+// 		return imageset
+
+// 	var/list/all_images = list()
+// 	for(var/image/overlay as anything in imageset)
+// 		all_images += overlay
+// 		all_images += emissive_blocker(overlay.icon, overlay.icon_state, limb, layer = overlay.layer, alpha = overlay.alpha)
+
+// 	return all_images
+
 /obj/item/organ/cyberimp/feel_for_damage(self_aware, medical_skill)
 	// No feeling in implants (yet?)
 	return ""

@@ -156,11 +156,11 @@
 
 /datum/bodypart_overlay/mutant/tail/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
 	if(!(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT))
-		return TRUE
+		return ..()
 	if(!mesh_in_suits)
 		return FALSE
 	if(locate(/datum/bodypart_overlay/texture/mesh) in bodypart_owner.bodypart_overlays)
-		return TRUE
+		return ..()
 	return FALSE
 
 /obj/item/organ/tail/cat
@@ -205,6 +205,7 @@
 	feature_key = "tail_lizard"
 	mesh_in_suits = TRUE
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
+	draw_on_husks = HUSK_OVERLAY_GRAYSCALE
 
 /obj/item/organ/tail/lizard/fake
 	name = "fabricated lizard tail"
@@ -216,6 +217,7 @@
 	feature_key = "tailspines"
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
 
+	draw_on_husks = HUSK_OVERLAY_GRAYSCALE
 	///Spines wag when the tail does
 	var/wagging = FALSE
 	/// Key for tail spine states, depends on the shape of the tail. Defined in the tail sprite datum.
@@ -224,8 +226,8 @@
 /datum/bodypart_overlay/mutant/tail_spines/get_base_icon_state()
 	return (!isnull(tail_spine_key) ? "[tail_spine_key]_" : "") + (wagging ? "wagging_" : "") + sprite_datum.icon_state // Select the wagging state if appropriate
 
-/datum/bodypart_overlay/mutant/tail_spines/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
-	return !(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT)
+/datum/bodypart_overlay/mutant/tail_spines/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner, is_husked = FALSE)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT)
 
 /datum/bodypart_overlay/mutant/tail_spines/set_dye_color(new_color, obj/item/organ/organ)
 	dye_color = new_color //no update_body_parts() call, tail/set_dye_color will do it.
