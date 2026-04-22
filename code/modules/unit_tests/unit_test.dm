@@ -261,6 +261,9 @@ GLOBAL_VAR_INIT(focused_tests, focused_tests())
 		/obj/machinery/launchpad/briefcase,
 		// an abstract type meant to scream bloody murder if spawned in raw
 		/obj/item/organ/wings,
+		// Abstract type, controlled by turfs
+		// Literally errors on creation/deletion
+		/atom/movable/lighting_object,
 	)
 
 	// Everything that follows is a typesof() check.
