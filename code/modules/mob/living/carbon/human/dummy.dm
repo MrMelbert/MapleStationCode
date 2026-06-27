@@ -94,6 +94,17 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy)
 /mob/living/carbon/human/dummy/log_mob_tag(text)
 	return
 
+// To speed up the preference menu, we apply one height filter to the entire mob,
+// rather than independently applying offsets and filters to each individual overlay
+// This looks good enough to pass the sniff test and saves a lot of time
+/mob/living/carbon/human/dummy/regenerate_icons()
+	. = ..()
+	apply_height(src, ENTIRE_BODY)
+
+/mob/living/carbon/human/dummy/apply_height(image/appearance, upper_torso)
+	if(appearance == src)
+		return ..()
+
 /// Takes in an accessory list and returns the first entry from that list, ensuring that we dont return SPRITE_ACCESSORY_NONE in the process.
 /proc/get_consistent_feature_entry(list/accessory_feature_list)
 	var/consistent_entry = (accessory_feature_list - SPRITE_ACCESSORY_NONE)[1]

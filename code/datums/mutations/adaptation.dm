@@ -8,7 +8,7 @@
 	locked = TRUE // fake parent
 	conflicts = list(/datum/mutation/human/adaptation)
 	mutation_traits = list(TRAIT_WADDLING)
-	mutation_icon = 'icons/mob/effects/genetics.dmi'
+	offset_location = FULL_BODY
 
 /datum/mutation/human/adaptation/New(datum/mutation/copymut)
 	. = ..()

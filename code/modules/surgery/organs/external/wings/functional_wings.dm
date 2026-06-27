@@ -153,7 +153,7 @@
 /datum/bodypart_overlay/mutant/wings/functional/proc/close_wings()
 	wings_open = FALSE
 
-/datum/bodypart_overlay/mutant/wings/functional/generate_icon_cache(obj/item/bodypart/limb)
+/datum/bodypart_overlay/mutant/wings/functional/icon_render_key(obj/item/bodypart/limb)
 	. = ..()
 	. += wings_open ? "open" : "closed"
 

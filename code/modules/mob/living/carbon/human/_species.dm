@@ -1609,13 +1609,13 @@ GLOBAL_LIST_EMPTY(features_by_species)
 
 /// Remove body markings
 /datum/species/proc/remove_body_markings(mob/living/carbon/human/hooman, update = TRUE)
-	var/need_update = FALSE
+	var/needs_update = FALSE
 	for(var/obj/item/bodypart/part as anything in hooman.get_bodyparts())
 		for(var/datum/bodypart_overlay/simple/body_marking/marking in part.bodypart_overlays)
 			part.remove_bodypart_overlay(marking, update = FALSE)
-			need_update = TRUE
+			needs_update = TRUE
 
-	if(need_update && update)
+	if(needs_update && update)
 		hooman.update_body_parts()
 
 /**
