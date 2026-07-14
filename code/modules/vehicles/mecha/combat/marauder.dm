@@ -124,6 +124,8 @@
 /datum/action/vehicle/sealed/mecha/mech_zoom/Trigger(trigger_flags)
 	if(!owner?.client || !chassis || !(owner in chassis.occupants))
 		return
+	if(!owner.client || !chassis || !(owner in chassis.occupants))
+		return
 	var/obj/vehicle/sealed/mecha/marauder/maradeur = chassis
 	maradeur.zoom_mode = !maradeur.zoom_mode
 	button_icon_state = "mech_zoom_[maradeur.zoom_mode ? "on" : "off"]"

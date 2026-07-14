@@ -140,7 +140,7 @@
 	/// Sound played when the mech walks
 	var/turnsound = 'sound/mecha/mechturn.ogg'
 	/// Sounds for types of melee attack
-	var/brute_attack_sound = 'sound//weapons/punch4.ogg'
+	var/brute_attack_sound = 'sound/weapons/punch4.ogg'
 	var/burn_attack_sound = 'sound/items/welder.ogg'
 	var/tox_attack_sound = 'sound/effects/spray2.ogg'
 	/// Sound on wall destroying
