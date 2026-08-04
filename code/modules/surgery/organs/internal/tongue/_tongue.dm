@@ -500,6 +500,11 @@ GLOBAL_LIST_INIT(english_to_zombie, list())
 		message = capitalize(message)
 		speech_args[SPEECH_MESSAGE] = message
 
+/obj/item/organ/tongue/zombie/on_life(seconds_per_tick)
+	. = ..()
+	if(!IS_UNCONSCIOUS_OR_CRIT(owner) && SPT_PROB(2, seconds_per_tick))
+		playsound(owner, pick(spooks), 50, TRUE)
+
 /obj/item/organ/tongue/alien
 	name = "alien tongue"
 	desc = "According to leading xenobiologists the evolutionary benefit of having a second mouth in your mouth is \"that it looks badass\"."

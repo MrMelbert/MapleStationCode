@@ -279,3 +279,6 @@
 
 /// Applies to weapons or mobs if it relies on positioning/facing in some way, so we should be careful with combat locks
 #define TRAIT_DIRECTION_IS_IMPORTANT "position_based_weapon"
+
+/// Species ID to typepath helper
+#define ID_TO_TYPEPATH(id) GLOB.species_list[id]
