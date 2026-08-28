@@ -102,6 +102,7 @@
 		active_camera?.on_stop_watching(src)
 		var/obj/machinery/camera/selected_camera = locate(params["camera"]) in SScameras.cameras
 		set_active_camera(selected_camera)
+		cam_screen.set_display(active_camera)
 
 		return TRUE
 
@@ -175,6 +176,7 @@
 		active_camera.update_appearance()
 		active_camera?.on_stop_watching(src)
 	active_camera = null
+	cam_screen?.set_display(null)
 	last_camera_turf = null
 	if(QDELING(src))
 		return

@@ -65,7 +65,6 @@
 
 	if(use_visibility)
 		update_visibility()
-	update_parallax_contents()
 	update_cameras()
 
 /// Updates the list of cameras near the camera eye object, also updating lights if those are on

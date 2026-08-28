@@ -80,6 +80,9 @@ GLOBAL_LIST_INIT(traits_by_type, list(
 		"TRAIT_WADDLING" = TRAIT_WADDLING,
 		"TRAIT_WEATHER_IMMUNE" = TRAIT_WEATHER_IMMUNE,
 	),
+	/client = list(
+		"TRAIT_PARALLAX_DISPLAYED" = TRAIT_PARALLAX_DISPLAYED(""),
+	),
 	/datum/controller/global_vars = list(
 		"TRAIT_DISTORTION_IN_USE" = TRAIT_DISTORTION_IN_USE(0),
 	),
@@ -120,7 +123,6 @@ GLOBAL_LIST_INIT(traits_by_type, list(
 	),
 	/datum/hud = list(
 		"TRAIT_ESCAPE_MENU_OPEN" = TRAIT_ESCAPE_MENU_OPEN,
-		"TRAIT_PARALLAX_DISPLAYED" = TRAIT_PARALLAX_DISPLAYED,
 	),
 	/datum/wound = list(
 		"TRAIT_WOUND_SCANNED" = TRAIT_WOUND_SCANNED,
