@@ -1168,10 +1168,11 @@
 	SHOULD_CALL_PARENT(TRUE)
 
 	cut_overlays()
-	var/list/standing = get_limb_icon(TRUE)
-	if(!standing.len)
+	var/list/standing = get_limb_icon(dropped = TRUE)
+	if(!length(standing))
 		icon_state = initial(icon_state)//no overlays found, we default back to initial icon.
 		return
+
 	for(var/image/img as anything in standing)
 		img.pixel_w += px_x
 		img.pixel_z += px_y
@@ -1185,57 +1186,49 @@
 	icon_state = "" //to erase the default sprite, we're building the visual aspects of the bodypart through overlays alone.
 
 	. = list()
-
-	if(dropped && dmg_overlay_type)
-		if(brutestate)
-			// NON-MODULE CHANGE for blood
-			var/image/bruteimage = image('icons/mob/effects/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_[brutestate]0", -DAMAGE_LAYER)
-			bruteimage.color = damage_color
-			. += bruteimage
-		if(burnstate)
-			. += image('icons/mob/effects/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_0[burnstate]", -DAMAGE_LAYER)
+	// Stumps are FAKE limbs that hold the spot for REAL limbs. thusly no sprite of their own, so early return!
+	if(IS_STUMP(src))
+		SEND_SIGNAL(src, COMSIG_BODYPART_GET_LIMB_ICON, ., dropped)
+		return .
 
 	var/image/limb = image(layer = -BODYPARTS_LAYER)
 	var/image/aux
 
+	var/image_dir = dropped ? SOUTH : null
 	// Handles invisibility (not alpha or actual invisibility but invisibility)
 	if(is_invisible)
-		limb.icon = icon_invisible
-		limb.icon_state = "invisible_[body_zone]"
-		. += limb
+		.[image(icon_invisible, "invisible_[body_zone]", -BODYPARTS_LAYER, dir = image_dir)] = NONE
+		SEND_SIGNAL(src, COMSIG_BODYPART_GET_LIMB_ICON, ., dropped)
 		return .
 
 	// Normal non-husk handling
-		// This is the MEAT of limb icon code
-	limb.icon = icon_greyscale
-	if(!should_draw_greyscale || !icon_greyscale)
-		limb.icon = icon_static
+	// This is the MEAT of limb icon code
+	var/used_icon = (should_draw_greyscale && icon_greyscale) || icon_static
+	var/used_state = "[limb_id]_[body_zone][is_dimorphic ? "_[limb_gender]" : ""]"
 
-	if(is_dimorphic) //Does this type of limb have sexual dimorphism?
-		limb.icon_state = "[limb_id]_[body_zone]_[limb_gender]"
-	else
-		limb.icon_state = "[limb_id]_[body_zone]"
+	var/image/limb = image(used_icon, used_state, -BODYPARTS_LAYER, dir = image_dir)
+	var/image/aux = null
 
 	icon_exists_or_scream(limb.icon, limb.icon_state) //Prints a stack trace on the first failure of a given iconstate.
 
-	. += limb
+	.[limb] = LIMB_OVERLAY_TEXTURED|LIMB_OVERLAY_CORE
 
 	if(aux_zone) //Hand shit
-		aux = image(limb.icon, "[limb_id]_[aux_zone]", -aux_layer)
-		. += aux
-	draw_color = variable_color
-	if(should_draw_greyscale) //Should the limb be colored outside of a forced color?
-		draw_color ||= (species_color) || (skin_tone && skintone2hex(skin_tone))
+		aux = image(limb.icon, "[limb_id]_[aux_zone]", -aux_layer, dir = image_dir)
+		.[aux] = LIMB_OVERLAY_TEXTURED|LIMB_OVERLAY_CORE
 
-	if(is_husked)
-		huskify_image(thing_to_husk = limb)
-		if(aux)
-			huskify_image(thing_to_husk = aux)
-		draw_color = husk_color
-	if(draw_color)
-		limb.color = "[draw_color]"
-		if(aux_zone)
-			aux.color = "[draw_color]"
+	if(dropped && dmg_overlay_type)
+		if(brutestate)
+			// divided into two overlays: one that gets colored and one that doesn't.
+			var/image/brute_damage_overlay = mutable_appearance('icons/mob/effects/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_[brutestate]0_overlay", -DAMAGE_LAYER)
+			brute_damage_overlay.appearance_flags |= RESET_COLOR
+			var/image/brute_blood_overlay = mutable_appearance('icons/mob/effects/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_[brutestate]0", -DAMAGE_LAYER, dir = SOUTH)
+			brute_blood_overlay.color = damage_color
+			brute_blood_overlay.overlays += brute_damage_overlay
+			.[brute_blood_overlay] = NONE
+		if(burnstate)
+			var/image/burn_damage_overlay = image('icons/mob/effects/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_0[burnstate]", -DAMAGE_LAYER, dir = SOUTH)
+			.[burn_damage_overlay] = NONE
 
 	//EMISSIVE CODE START
 	// For some reason this was applied as an overlay on the aux image and limb image before.
@@ -1244,38 +1237,63 @@
 	var/atom/location = loc || owner || src
 	if(blocks_emissive != EMISSIVE_BLOCK_NONE)
 		var/mutable_appearance/limb_em_block = emissive_blocker(limb.icon, limb.icon_state, location, layer = limb.layer, alpha = limb.alpha)
-		. += limb_em_block
+		if (dropped)
+			limb_em_block = image(limb_em_block, dir = SOUTH)
+		.[limb_em_block] = LIMB_OVERLAY_META
 
 		if(aux_zone)
 			var/mutable_appearance/aux_em_block = emissive_blocker(aux.icon, aux.icon_state, location, layer = aux.layer, alpha = aux.alpha)
-			. += aux_em_block
+			if (dropped)
+				aux_em_block = image(aux_em_block, dir = SOUTH)
+			.[aux_em_block] = LIMB_OVERLAY_META
 
 	if(!is_husked && is_emissive)
 		var/mutable_appearance/limb_em = emissive_appearance(limb.icon, "[limb.icon_state]_e", location, layer = limb.layer, alpha = limb.alpha)
-		. += limb_em
+		if (dropped)
+			limb_em = image(limb_em, dir = SOUTH)
+		.[limb_em] = LIMB_OVERLAY_META
 
 		if(aux_zone)
 			var/mutable_appearance/aux_em = emissive_appearance(aux.icon, "[aux.icon_state]_e", location, layer = aux.layer, alpha = aux.alpha)
-			. += aux_em
-	//EMISSIVE CODE END
+			if (dropped)
+				aux_em = image(aux_em, dir = SOUTH)
+			.[aux_em] = LIMB_OVERLAY_META
 
-	//No need to handle leg layering if dropped, we only face south anyways
-	if(!dropped && ((body_zone == BODY_ZONE_R_LEG) || (body_zone == BODY_ZONE_L_LEG)))
-		//Legs are a bit goofy in regards to layering, and we will need two images instead of one to fix that
-		var/obj/item/bodypart/leg/leg_source = src
-		for(var/image/limb_image in .)
-			//remove the old, unmasked image
-			. -= limb_image
-			//add two masked images based on the old one
-			. += leg_source.generate_masked_leg(limb_image)
+	if(is_husked)
+		for(var/image/husk_image as anything in huskify_image(limb))
+			.[husk_image] = LIMB_OVERLAY_TEXTURED|LIMB_OVERLAY_CORE
+		if(aux)
+			for(var/image/husk_image as anything in huskify_image(aux))
+				.[husk_image] = LIMB_OVERLAY_TEXTURED|LIMB_OVERLAY_CORE
+		draw_color = /*is_husked == HUSKED_ZOMBIE ? zombie_color :*/ husk_color
+	else
+		update_draw_color()
 
-	// Apply height to the overlays we generated so far
-	// This is done before collecting bodypart overlays so we don't apply height twice to the same overlays
-	if(!dropped && !isnull(owner))
-		for(var/image/generated_overlay as anything in .)
-			// While you may think that heads could be applied with UPPER_BODY instead of ENTIRE_BODY to save us one filter,
-			// it's more important to keep it consistent for things like getflaticon
-			owner.apply_height(generated_overlay, ENTIRE_BODY)
+	if(draw_color)
+		limb.color = "[draw_color]"
+		if(aux_zone)
+			aux.color = "[draw_color]"
+
+	// No need to handle leg layering if dropped, we only face south anyways
+	if(!dropped)
+		// Legs are a bit goofy in regards to layering, and we will need two images instead of one to fix that
+		for(var/generated_overlay, generated_overlay_flags in .)
+			var/list/maked_generated_overlays = handle_masking(generated_overlay)
+			if(!length(maked_generated_overlays))
+				continue
+			// Remove the old, unmasked image
+			. -= generated_overlay
+			// Add in the new, masked images (with the same flags)
+			for(var/masked_image in maked_generated_overlays)
+				.[masked_image] = generated_overlay_flags
+
+		// Apply height to the overlays we generated so far
+		// This is done before collecting bodypart overlays so we don't apply height twice to the same overlays
+		if(!isnull(owner))
+			for(var/generated_overlay, generated_overlay_flags in .)
+				// While you may think that heads could be applied with UPPER_BODY instead of ENTIRE_BODY to save us one filter,
+				// it's more important to keep it consistent for things like getflaticon
+				owner.apply_height(generated_overlay, ENTIRE_BODY)
 
 	// Draw external organs like horns and frills
 	// Height is applied again in here so we can specify where the overlay is set (ie offset_location)
@@ -1283,26 +1301,34 @@
 		if(!overlay.can_draw_on_bodypart(src, owner))
 			continue
 
-		for (var/mutable_appearance/actual_overlay as anything in overlay.get_all_overlays(src))
+		for (var/actual_overlay, actual_overlay_flags in overlay.get_all_overlays(src))
 			if(dropped || isnull(owner))
-				. += image(actual_overlay, dir = SOUTH)
+				.[image(actual_overlay, dir = SOUTH)] = overlay.overlay_flags
 				continue
 
 			owner.apply_height(actual_overlay, overlay.offset_location)
-			. += actual_overlay
+			.[actual_overlay] = actual_overlay_flags
 
 	// Then texture everything at once, including bodypart overlays
 	for(var/datum/bodypart_texture/texture as anything in bodypart_textures)
 		if(!texture.can_texture_bodypart(src))
 			continue
-		for(var/image/generated_overlay as anything in .)
-			var/appearance_plane = PLANE_TO_TRUE(generated_overlay.plane)
-			if(appearance_plane != FLOAT_PLANE && appearance_plane != GAME_PLANE)
+		for(var/generated_overlay, generated_overlay_flags in .)
+			if(!(generated_overlay_flags & LIMB_OVERLAY_TEXTURED))
 				continue
 
-			texture.modify_bodypart_appearance(generated_overlay)
+			texture.modify_bodypart_appearance(generated_overlay, generated_overlay_flags)
 
-	return .
+#ifndef UNIT_TESTS
+	if(PERFORM_ALL_TESTS(focus_only/bodypart_overlay_flags))
+		for(var/generated_overlay, generated_overlay_flags in .)
+			var/image/generated_overlay_real = generated_overlay
+			if(PLANE_TO_TRUE(generated_overlay_real.plane) == EMISSIVE_PLANE && !(generated_overlay_flags & LIMB_OVERLAY_META))
+				stack_trace("Emissive overlay without meta tag (icon state: [generated_overlay_real.icon_state])")
+#endif
+
+	SEND_SIGNAL(src, COMSIG_BODYPART_GET_LIMB_ICON, ., dropped)
+	return assoc_to_keys(.)
 
 /obj/item/bodypart/proc/huskify_image(image/thing_to_husk, draw_blood = TRUE)
 	var/icon/husk_icon = new(thing_to_husk.icon)
