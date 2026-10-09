@@ -771,6 +771,7 @@
 		balloon_alert(user, "transfer failed!")
 		return
 	disconnect_shell() //If the AI is controlling a borg, force the player back to core!
+	cleanup_multicam_windows()
 	if(!mind)
 		balloon_alert(user, "no intelligence detected!") // average tg coder am i right
 		return
@@ -911,6 +912,11 @@
 	. = ..()
 	if(!.) //successfully ressuscitated from death
 		return
+
+	cleanup_multicam_windows()
+
+	see_invisible = initial(see_invisible)
+	update_sight()
 
 	set_core_display_icon(display_icon_override)
 	set_eyeobj_visible(TRUE)
