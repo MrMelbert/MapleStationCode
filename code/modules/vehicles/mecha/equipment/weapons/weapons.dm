@@ -87,7 +87,7 @@
 	name = "\improper CH-PS \"Immolator\" laser"
 	desc = "A weapon for combat exosuits. Shoots basic lasers."
 	icon_state = "mecha_laser"
-	energy_drain = 3 KILO JOULES
+	energy_drain = STANDARD_CELL_CHARGE * 0.3
 	projectile = /obj/projectile/beam/laser
 	fire_sound = 'sound/weapons/laser.ogg'
 	harmful = TRUE
@@ -97,7 +97,7 @@
 	name = "\improper CH-DS \"Peacemaker\" disabler"
 	desc = "A weapon for combat exosuits. Shoots a bunch of weak disabler beams."
 	icon_state = "mecha_disabler"
-	energy_drain = 10 KILO JOULES
+	energy_drain = STANDARD_CELL_CHARGE
 	projectile = /obj/projectile/beam/disabler/weak
 	variance = 25
 	projectiles_per_shot = 5
@@ -109,7 +109,7 @@
 	name = "\improper CH-LC \"Solaris\" laser cannon"
 	desc = "A weapon for combat exosuits. Shoots heavy lasers."
 	icon_state = "mecha_laser"
-	energy_drain = 6 KILO JOULES
+	energy_drain = STANDARD_CELL_CHARGE * 0.6
 	projectile = /obj/projectile/beam/laser/heavylaser
 	fire_sound = 'sound/weapons/lasercannonfire.ogg'
 
@@ -118,7 +118,7 @@
 	name = "\improper MKIV ion heavy cannon"
 	desc = "A weapon for combat exosuits. Shoots technology-disabling ion beams. Don't catch yourself in the blast!"
 	icon_state = "mecha_ion"
-	energy_drain = 1.2 KILO JOULES
+	energy_drain = STANDARD_CELL_CHARGE * 0.12
 	projectile = /obj/projectile/ion
 	fire_sound = 'sound/weapons/laser.ogg'
 
@@ -127,7 +127,7 @@
 	name = "\improper MKI Tesla Cannon"
 	desc = "A weapon for combat exosuits. Fires bolts of electricity similar to the experimental tesla engine."
 	icon_state = "mecha_ion"
-	energy_drain = 5 KILO JOULES
+	energy_drain = STANDARD_CELL_CHARGE * 0.5
 	projectile = /obj/projectile/energy/tesla/cannon
 	fire_sound = 'sound/magic/lightningbolt.ogg'
 	harmful = TRUE
@@ -137,9 +137,9 @@
 	name = "eZ-13 MK2 heavy pulse rifle"
 	desc = "A weapon for combat exosuits. Shoots powerful destructive blasts capable of demolishing obstacles."
 	icon_state = "mecha_pulse"
-	energy_drain = 1.2 KILO JOULES
-	projectile = /obj/projectile/beam/pulse/heavy
-	fire_sound = 'sound/weapons/marauder.ogg'
+	energy_drain = STANDARD_CELL_CHARGE * 0.12
+	projectile = /obj/projectile/beam/laser/pulse/heavy
+	fire_sound = 'sound/items/weapons/marauder.ogg'
 	harmful = TRUE
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/plasma
@@ -150,7 +150,7 @@
 	inhand_icon_state = "plasmacutter"
 	lefthand_file = 'icons/mob/inhands/weapons/guns_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/guns_righthand.dmi'
-	energy_drain = 0.3 KILO JOULES
+	energy_drain = STANDARD_CELL_CHARGE * 0.03
 	projectile = /obj/projectile/plasma/adv/mech
 	fire_sound = 'sound/weapons/plasma_cutter.ogg'
 	harmful = TRUE
@@ -164,7 +164,7 @@
 	name = "\improper Prototype -I 'Thermal Cannon'"
 	desc = "A special prototype of a heavy thermal weapon designed for use on exosuits. This one is debug-chambered."
 	icon_state = "mecha_laser"
-	energy_drain = 5 KILO JOULES
+	energy_drain = STANDARD_CELL_CHARGE * 0.5
 	projectile = /obj/item/ammo_casing/energy/nanite
 	fire_sound = 'sound/weapons/thermalpistol.ogg'
 	harmful = TRUE
@@ -192,8 +192,9 @@
 	if (has_molten)
 		for (var/obj/item/mecha_parts/mecha_equipment/weapon/energy/thermal/thegun in themech.flat_equipment)
 			if (istype(thegun, /obj/item/mecha_parts/mecha_equipment/weapon/energy/thermal/inferno))
-				thegun.equip_cooldown = 8
-		equip_cooldown = 8
+				thegun.equip_cooldown = 0.8 SECONDS
+		equip_cooldown = 0.8 SECONDS
+	return ..()
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/thermal/inferno/try_attach_part(mob/user, obj/vehicle/sealed/mecha/themech, attach_right)
 	var/has_cryo = FALSE
@@ -221,7 +222,7 @@
 	name = "Exosuit Proto-kinetic Accelerator"
 	desc = "An exosuit-mounted mining tool that does increased damage in low pressure. Drawing from an onboard power source allows it to project further than the handheld version."
 	icon_state = "mecha_kineticgun"
-	energy_drain = 0.3 KILO JOULES
+	energy_drain = STANDARD_CELL_CHARGE * 0.03
 	projectile = /obj/projectile/kinetic/mech
 	fire_sound = 'sound/weapons/kinetic_accel.ogg'
 	harmful = TRUE
@@ -231,8 +232,8 @@
 	name = "\improper PBT \"Pacifier\" mounted taser"
 	desc = "A weapon for combat exosuits. Shoots non-lethal stunning electrodes."
 	icon_state = "mecha_taser"
-	energy_drain = 2 KILO JOULES
-	equip_cooldown = 8
+	energy_drain = STANDARD_CELL_CHARGE * 0.2
+	equip_cooldown = 0.8 SECONDS
 	projectile = /obj/projectile/energy/electrode
 	fire_sound = 'sound/weapons/taser.ogg'
 	firing_effect_type = /obj/effect/temp_visual/dir_setting/firing_effect
@@ -242,8 +243,8 @@
 	name = "\improper HoNkER BlAsT 5000"
 	desc = "Equipment for clown exosuits. Spreads fun and joy to everyone around. Honk!"
 	icon_state = "mecha_honker"
-	energy_drain = 2 KILO JOULES
-	equip_cooldown = 150
+	energy_drain = STANDARD_CELL_CHARGE * 0.2
+	equip_cooldown = 15 SECONDS
 	projectiles_per_shot = 0
 	range = MECHA_MELEE|MECHA_RANGED
 	kickback = FALSE
