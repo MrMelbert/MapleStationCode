@@ -131,7 +131,7 @@
 
 /datum/team/advanced_cult/proc/ascend_given_cultist(mob/living/carbon/human/human_cultist, no_sound = FALSE)
 	new /obj/effect/temp_visual/cult/sparks(get_turf(human_cultist), human_cultist.dir)
-	AddElement(/datum/element/cult_halo)
+	human_cultist.apply_status_effect(/datum/status_effect/cult_halo, 0 SECONDS)
 	if(!no_sound)
 		SEND_SOUND(human_cultist, pick('sound/hallucinations/im_here1.ogg', 'sound/hallucinations/im_here2.ogg'))
 
