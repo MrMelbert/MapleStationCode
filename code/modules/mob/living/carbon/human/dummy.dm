@@ -119,11 +119,11 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy)
 	target.dna.features[FEATURE_POD_HAIR] = get_consistent_feature_entry(SSaccessories.pod_hair_list)
 	target.dna.features[FEATURE_MUSH_CAP] = get_consistent_feature_entry(SSaccessories.caps_list)
 	// target.dna.features["lizard_horn_color"] = COLOR_VIBRANT_LIME // NON-MODULE CHANGE
-	// target.dna.features["head_tentacles"] = get_consistent_feature_entry(SSaccessories.head_tentacles_list) // NON-MODULE CHANGE
-	// target.dna.features["arm_wings"] = get_consistent_feature_entry(SSaccessories.arm_wings_list) // NON-MODULE CHANGE
-	// target.dna.features["tail_avian"] = get_consistent_feature_entry(SSaccessories.tails_list_avian) // NON-MODULE CHANGE
-	// target.dna.features["ears_avian"] = get_consistent_feature_entry(SSaccessories.avian_ears_list) // NON-MODULE CHANGE
-	// target.dna.features["feathers"] = "#FF3B76" //NON-MODULE CHANGE
+	target.dna.features[FEATURE_HEAD_TENTACLES] = get_consistent_feature_entry(SSaccessories.head_tentacles_list) // NON-MODULE CHANGE
+	target.dna.features[FEATURE_ARM_WINGS] = get_consistent_feature_entry(SSaccessories.arm_wings_list) // NON-MODULE CHANGE
+	target.dna.features[FEATURE_TAIL_AVIAN] = get_consistent_feature_entry(SSaccessories.tails_list_avian) // NON-MODULE CHANGE
+	target.dna.features[FEATURE_EARS_AVIAN] = get_consistent_feature_entry(SSaccessories.avian_ears_list) // NON-MODULE CHANGE
+	target.dna.features[FEATURE_FEATHERS] = "#FF3B76" //NON-MODULE CHANGE
 	// target.dna.features["animid_type"] = /datum/animid_type/cat::id //NON-MODULE CHANGE
 	// target.dna.features["bat_ears"] = get_consistent_feature_entry(SSaccessories.bat_ears_list) //NON-MODULE CHANGE
 	// target.dna.features["bat_wings"] = get_consistent_feature_entry(SSaccessories.bat_wings_list) //NON-MODULE CHANGE
