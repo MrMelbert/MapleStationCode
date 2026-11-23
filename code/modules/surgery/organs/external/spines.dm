@@ -30,7 +30,7 @@
 ///Bodypart overlay for spines
 /datum/bodypart_overlay/mutant/spines
 	layers = EXTERNAL_ADJACENT|EXTERNAL_BEHIND
-	feature_key = FEATURE_SPINES
+	feature_key = "spines"
 	dyable = TRUE
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
 

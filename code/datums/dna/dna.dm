@@ -7,8 +7,8 @@ GLOBAL_LIST_INIT(total_ui_len_by_block, populate_total_ui_len_by_block())
 /proc/populate_total_ui_len_by_block()
 	. = list()
 	var/total_block_len = 1
-	for(var/block_path in GLOB.dna_identity_blocks)
-		var/datum/dna_block/identity/block = GLOB.dna_identity_blocks[block_path]
+	for(var/block_path, block_untyped in GLOB.dna_identity_blocks)
+		var/datum/dna_block/identity/block = block_untyped
 		.[block_path] += total_block_len
 		total_block_len += block.block_length
 
@@ -18,8 +18,8 @@ GLOBAL_LIST_INIT(total_uf_len_by_block, populate_total_uf_len_by_block())
 /proc/populate_total_uf_len_by_block()
 	. = list()
 	var/total_block_len = 1
-	for(var/block_path in GLOB.dna_feature_blocks)
-		var/datum/dna_block/feature/block = GLOB.dna_feature_blocks[block_path]
+	for(var/block_path, block_untyped in GLOB.dna_feature_blocks)
+		var/datum/dna_block/feature/block = block_untyped
 		.[block_path] += total_block_len
 		total_block_len += block.block_length
 
@@ -151,8 +151,8 @@ GLOBAL_LIST_INIT(total_uf_len_by_block, populate_total_uf_len_by_block())
 
 /datum/dna/proc/generate_unique_features()
 	. = ""
-	for(var/block_type in GLOB.dna_feature_blocks)
-		var/datum/dna_block/feature/block = GLOB.dna_feature_blocks[block_type]
+	for(var/block_path, block_untyped in GLOB.dna_feature_blocks)
+		var/datum/dna_block/feature/block = block_untyped
 		if(isnull(features[block.feature_key]))
 			. += random_string(block.block_length, GLOB.hex_characters)
 			continue
@@ -482,12 +482,12 @@ GLOBAL_LIST_INIT(total_uf_len_by_block, populate_total_uf_len_by_block())
 
 /mob/living/carbon/human/updateappearance(icon_update = TRUE, mutcolor_update = FALSE, mutations_overlay_update = FALSE)
 	. = ..()
-	for(var/block_type in GLOB.dna_identity_blocks)
-		var/datum/dna_block/identity/block_to_apply = GLOB.dna_identity_blocks[block_type]
+	for(var/block_type, block_untyped in GLOB.dna_identity_blocks)
+		var/datum/dna_block/identity/block_to_apply = block_untyped
 		block_to_apply.apply_to_mob(src, dna.unique_identity)
 
-	for(var/block_type in GLOB.dna_feature_blocks)
-		var/datum/dna_block/feature/block_to_apply = GLOB.dna_feature_blocks[block_type]
+	for(var/block_path, block_untyped in GLOB.dna_feature_blocks)
+		var/datum/dna_block/feature/block_to_apply = block_untyped
 		if(dna.features[block_to_apply.feature_key])
 			block_to_apply.apply_to_mob(src, dna.unique_features)
 
@@ -639,15 +639,15 @@ GLOBAL_LIST_INIT(total_uf_len_by_block, populate_total_uf_len_by_block())
 				M.dna.generate_dna_blocks()
 		M.domutcheck()
 	if(ui)
-		for(var/block_id in GLOB.dna_identity_blocks)
-			var/datum/dna_block/identity/block = GLOB.dna_identity_blocks[block_id]
+		for(var/block_id, block_untyped in GLOB.dna_identity_blocks)
+			var/datum/dna_block/identity/block = block_untyped
 			if(prob(probability))
 				M.dna.unique_identity = block.modified_hash(M.dna.unique_identity, random_string(block.block_length, GLOB.hex_characters))
 	if(uf)
-		for(var/block_id in GLOB.dna_feature_blocks)
-			var/datum/dna_block/feature/block = GLOB.dna_feature_blocks[block_id]
+		for(var/block_id, block_untyped in GLOB.dna_feature_blocks)
+			var/datum/dna_block/feature/block = block_untyped
 			if(prob(probability))
-				M.dna.unique_identity = block.modified_hash(M.dna.unique_identity, random_string(block.block_length, GLOB.hex_characters))
+				M.dna.unique_features = block.modified_hash(M.dna.unique_features, random_string(block.block_length, GLOB.hex_characters))
 	if(ui || uf)
 		M.updateappearance(mutcolor_update=uf, mutations_overlay_update=1)
 
@@ -760,3 +760,27 @@ GLOBAL_LIST_INIT(total_uf_len_by_block, populate_total_uf_len_by_block())
 		qdel(eyes)
 		visible_message(span_notice("[src] looks up and their eyes melt away!"), span_userdanger("I understand now."))
 		addtimer(CALLBACK(src, PROC_REF(adjustOrganLoss), ORGAN_SLOT_BRAIN, 200), 2 SECONDS)
+
+/datum/dna/proc/set_species_feature(key_or_overlay_or_organ, value_or_accessory)
+
+	if(ispath(key_or_overlay_or_organ, /obj/item/organ))
+		var/obj/item/organ/organ = key_or_overlay_or_organ
+		key_or_overlay_or_organ = organ::bodypart_overlay
+
+	if(ispath(key_or_overlay_or_organ, /datum/bodypart_overlay/mutant))
+		var/datum/bodypart_overlay/mutant/overlay = key_or_overlay_or_organ
+		key_or_overlay_or_organ = overlay::feature_key
+
+	var/feature_key = key_or_overlay_or_organ
+
+	if(ispath(value_or_accessory, /datum/sprite_accessory))
+		var/datum/sprite_accessory/accessory = value_or_accessory
+		value_or_accessory = accessory::name
+
+	var/value = value_or_accessory
+
+	features[feature_key] = value
+
+/datum/dna/proc/set_species_features(list/entries)
+	for(var/k, v in entries)
+		set_species_feature(k, v)

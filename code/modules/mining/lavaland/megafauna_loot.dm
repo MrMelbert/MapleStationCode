@@ -744,18 +744,16 @@
 	switch(random)
 		if(1)
 			to_chat(user, span_danger("Your appearance morphs to that of a very small humanoid ash dragon! You get to look like a freak without the cool abilities."))
-			consumer.dna.features = list(
-				FEATURE_MUTANT_COLOR = "#A02720",
-				FEATURE_TAIL_LIZARD = "Dark Tiger",
-				FEATURE_SNOUT = "Sharp",
-				FEATURE_HORNS = "Curled",
-				FEATURE_EARS = "None",
-				FEATURE_WINGS = "None",
-				FEATURE_FRILLS = "None",
-				FEATURE_SPINES = "Long",
-				FEATURE_LIZARD_MARKINGS = "Dark Tiger Body",
+			consumer.dna.set_species_features(list(
+				/obj/item/organ/frills = /datum/sprite_accessory/blank,
+				/obj/item/organ/horns = /datum/sprite_accessory/horns/curled,
+				/obj/item/organ/snout = /datum/sprite_accessory/snouts/sharp,
+				/obj/item/organ/spines = /datum/sprite_accessory/spines/long,
+				/obj/item/organ/tail/lizard = /datum/sprite_accessory/tails/lizard/dtiger,
 				FEATURE_LEGS = DIGITIGRADE_LEGS,
-			)
+				FEATURE_LIZARD_MARKINGS = "Dark Tiger Body",
+				FEATURE_MUTANT_COLOR = "#A02720",
+			))
 			consumer.eye_color_left = "#FEE5A3"
 			consumer.eye_color_right = "#FEE5A3"
 			consumer.set_species(/datum/species/lizard)

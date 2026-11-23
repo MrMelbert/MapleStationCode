@@ -169,7 +169,7 @@
 /datum/bodypart_overlay/mutant/cat_ears
 	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
 	color_source = ORGAN_COLOR_HAIR
-	feature_key = FEATURE_EARS
+	feature_key = "ears"
 	dyable = TRUE
 
 	/// We dont color the inner part, which is the front layer

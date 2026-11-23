@@ -167,7 +167,7 @@
 	name = "cat tail"
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/cat
-	associated_sprite_accessory = /datum/sprite_accessory/tails/cat
+	associated_sprite_accessory = /datum/sprite_accessory/tails/cat_tail
 	wag_flags = WAG_ABLE
 
 /obj/item/organ/tail/cat/get_butt_sprite()
@@ -175,7 +175,7 @@
 
 ///Cat tail bodypart overlay
 /datum/bodypart_overlay/mutant/tail/cat
-	feature_key = FEATURE_TAIL_CAT
+	feature_key = "tail_cat"
 	color_source = ORGAN_COLOR_HAIR
 
 /obj/item/organ/tail/monkey
@@ -188,7 +188,7 @@
 ///Monkey tail bodypart overlay
 /datum/bodypart_overlay/mutant/tail/monkey
 	color_source = NONE
-	feature_key = FEATURE_TAIL_MONKEY
+	feature_key = "tail_monkey"
 
 /obj/item/organ/tail/lizard
 	name = "lizard tail"
@@ -202,7 +202,7 @@
 
 ///Lizard tail bodypart overlay datum
 /datum/bodypart_overlay/mutant/tail/lizard
-	feature_key = FEATURE_TAIL_LIZARD
+	feature_key = "tail_lizard"
 	mesh_in_suits = TRUE
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
 
@@ -213,7 +213,7 @@
 ///Bodypart overlay for tail spines. Handled by the tail - has no actual organ associated.
 /datum/bodypart_overlay/mutant/tail_spines
 	layers = EXTERNAL_ADJACENT|EXTERNAL_BEHIND
-	feature_key = FEATURE_TAILSPINES
+	feature_key = "tailspines"
 	///Spines wag when the tail does
 	var/wagging = FALSE
 	/// Key for tail spine states, depends on the shape of the tail. Defined in the tail sprite datum.

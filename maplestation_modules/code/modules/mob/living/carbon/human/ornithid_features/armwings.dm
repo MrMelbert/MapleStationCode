@@ -47,7 +47,7 @@
 	icon_state = "pursuant"
 
 /datum/bodypart_overlay/mutant/wings/functional/arm_wings
-	feature_key = FEATURE_ARM_WINGS
+	feature_key = "arm_wings"
 	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
 	color_source = ORGAN_COLOR_OVERRIDE
 

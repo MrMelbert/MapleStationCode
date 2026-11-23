@@ -68,12 +68,12 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 
 ///Update our features after something changed our appearance
 /obj/item/organ/proc/mutate_feature(features, mob/living/carbon/human/human)
-	if(!dna_block)
+	if(!(organ_flags & ORGAN_HAS_DNA))
 		return
 
 	var/list/feature_list = bodypart_overlay.get_global_feature_list()
 
-	var/datum/dna_block/feature/feature_block = GLOB.dna_feature_blocks[dna_block]
+	var/datum/dna_block/feature/feature_block = GLOB.dna_feature_blocks[type]
 	bodypart_overlay.set_appearance_from_name(feature_list[deconstruct_block(feature_block.get_block(features), feature_list.len)])
 
 ///If you need to change an external_organ for simple one-offs, use this. Pass the accessory type : /datum/accessory/something
@@ -119,7 +119,7 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 
 /datum/bodypart_overlay/mutant/horns
 	layers = EXTERNAL_ADJACENT
-	feature_key = FEATURE_HORNS
+	feature_key = "horns"
 	dyable = TRUE
 	color_source = ORGAN_COLOR_OVERRIDE
 
@@ -146,7 +146,7 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 
 /datum/bodypart_overlay/mutant/frills
 	layers = EXTERNAL_ADJACENT
-	feature_key = FEATURE_FRILLS
+	feature_key = "frills"
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
 
 /datum/bodypart_overlay/mutant/frills/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
@@ -220,7 +220,7 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 
 /datum/bodypart_overlay/mutant/snout
 	layers = EXTERNAL_ADJACENT
-	feature_key = FEATURE_SNOUT
+	feature_key = "snout"
 
 /datum/bodypart_overlay/mutant/snout/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
 	return !(bodypart_owner.owner?.obscured_slots & HIDESNOUT)
@@ -281,7 +281,7 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 ///Moth antennae datum, with full burning functionality
 /datum/bodypart_overlay/mutant/antennae
 	layers = EXTERNAL_FRONT | EXTERNAL_BEHIND
-	feature_key = FEATURE_MOTH_ANTENNAE
+	feature_key = "moth_antennae"
 	dyable = TRUE
 	///Accessory datum of the burn sprite
 	var/datum/sprite_accessory/burn_datum = /datum/sprite_accessory/moth_antennae/burnt_off
@@ -315,7 +315,7 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 ///Podperson bodypart overlay, with special coloring functionality to render the flowers in the inverse color
 /datum/bodypart_overlay/mutant/pod_hair
 	layers = EXTERNAL_FRONT|EXTERNAL_ADJACENT
-	feature_key = FEATURE_POD_HAIR
+	feature_key = "pod_hair"
 	dyable = TRUE
 
 	///This layer will be colored differently than the rest of the organ. So we can get differently colored flowers or something

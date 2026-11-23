@@ -74,14 +74,16 @@
 	// Because we use two consistent humans, we need to change some of the features to know they're actually updating to new values.
 	// The more DNA features and random things we change, the more likely we are to catch something not updating correctly.
 	// Yeah guess who/what this is, I dare you.
-	ling.dna.features[FEATURE_MUTANT_COLOR] = "#886600"
-	ling.dna.features[FEATURE_TAIL_LIZARD] = "Smooth"
-	ling.dna.features[FEATURE_SNOUT] = "Sharp + Light"
-	ling.dna.features[FEATURE_HORNS] = "Curled"
-	ling.dna.features[FEATURE_FRILLS] = "Short"
-	ling.dna.features[FEATURE_SPINES] = "Long + Membrane"
-	ling.dna.features[FEATURE_LIZARD_MARKINGS] = "Light Belly"
-	ling.dna.features[FEATURE_LEGS] = DIGITIGRADE_LEGS
+	ling.dna.set_species_features(list(
+		/obj/item/organ/frills = /datum/sprite_accessory/frills/short,
+		/obj/item/organ/horns = /datum/sprite_accessory/horns/curled,
+		/obj/item/organ/snout = /datum/sprite_accessory/snouts/sharplight,
+		/obj/item/organ/spines = /datum/sprite_accessory/spines/longmeme,
+		/obj/item/organ/tail/lizard = /datum/sprite_accessory/tails/lizard/smooth,
+		FEATURE_LEGS = DIGITIGRADE_LEGS,
+		FEATURE_LIZARD_MARKINGS = "Light Belly",
+		FEATURE_MUTANT_COLOR = "#886600",
+	))
 	ling.eye_color_left = COLOR_WHITE
 	ling.eye_color_right = COLOR_WHITE
 	// ling.set_eye_color(COLOR_WHITE)

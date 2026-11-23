@@ -86,7 +86,7 @@
 
 /datum/bodypart_overlay/mutant/head_tentacles
 	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
-	feature_key = FEATURE_HEAD_TENTACLES
+	feature_key = "head_tentacles"
 	dyable = TRUE
 
 /datum/bodypart_overlay/mutant/head_tentacles/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)

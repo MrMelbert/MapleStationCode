@@ -233,7 +233,7 @@ GLOBAL_LIST_INIT(dna_feature_blocks, init_feature_block_types())
 			if(FEATURE_MOTH_WINGS, FEATURE_MOTH_ANTENNAE, FEATURE_MOTH_MARKINGS)
 				block_type = /datum/dna_block/feature/accessory/moth
 
-		var/datum/dna_block/feature/accessory/new_block = new(some_organ::bodypart_overlay::feature_key)
+		var/datum/dna_block/feature/accessory/new_block = new(some_organ)
 		if(.[new_block.key])
 			stack_trace("Duplicate accessory feature block key: [new_block.key]")
 			continue

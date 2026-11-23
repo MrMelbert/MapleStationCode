@@ -12,7 +12,7 @@
 // end ear code. begin plumage code, because i made the choice to make these a seperate organ back when felinid ears were turbo janky, now everything is shifting. TODO: merge these
 
 /datum/bodypart_overlay/mutant/plumage
-	feature_key = FEATURE_EARS_AVIAN
+	feature_key = "ears_avian"
 	layers = EXTERNAL_FRONT
 	color_source = ORGAN_COLOR_OVERRIDE
 

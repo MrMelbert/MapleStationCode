@@ -68,7 +68,6 @@
 	w_class = WEIGHT_CLASS_BULKY
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/fish
-	dna_block = /datum/dna_block/feature/tail_fish
 	associated_sprite_accessory = /datum/sprite_accessory/tails/fish
 	wag_flags = NONE
 	//  organ_traits = list(TRAIT_FLOPPING, TRAIT_SWIMMER)

@@ -22,10 +22,10 @@
 /datum/dna_block/feature/accessory
 	abstract_type = /datum/dna_block/feature/accessory
 
-/datum/dna_block/feature/accessory/New(new_feature_key)
+/datum/dna_block/feature/accessory/New(obj/item/organ/base_type)
 	. = ..()
-	feature_key = new_feature_key
-	key += "+[new_feature_key]"
+	feature_key = base_type::bodypart_overlay::feature_key
+	key = base_type
 
 /datum/dna_block/feature/accessory/create_unique_block(mob/living/carbon/human/target)
 	var/block_value = SSaccessories.feature_list[feature_key].Find(target.dna.features[feature_key])

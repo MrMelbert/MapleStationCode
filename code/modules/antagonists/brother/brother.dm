@@ -116,9 +116,11 @@
 	brother1.dna.features[FEATURE_ETHEREAL_COLOR] = GLOB.color_list_ethereal["Faint Red"]
 	brother1.set_species(/datum/species/ethereal)
 
-	brother2.dna.features[FEATURE_MOTH_ANTENNAE] = "Plain"
-	brother2.dna.features[FEATURE_MOTH_MARKINGS] = "None"
-	brother2.dna.features[FEATURE_MOTH_WINGS] = "Plain"
+	brother2.dna.set_species_features(list(
+		/obj/item/organ/antennae = /datum/sprite_accessory/moth_antennae/plain,
+		/obj/item/organ/wings/moth = /datum/sprite_accessory/moth_wings/plain,
+		FEATURE_MOTH_MARKINGS = /datum/sprite_accessory/blank,
+	))
 	brother2.set_species(/datum/species/moth)
 
 	// NON-MODULE CHANGE for blood

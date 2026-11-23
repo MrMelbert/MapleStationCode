@@ -6,12 +6,14 @@
 
 	// Test lizards as their own thing so we can get more coverage on their features
 	var/mob/living/carbon/human/lizard = allocate(/mob/living/carbon/human/dummy/consistent)
-	lizard.dna.features[FEATURE_MUTANT_COLOR] = "#099"
-	lizard.dna.features[FEATURE_TAIL_LIZARD] = "Light Tiger"
-	lizard.dna.features[FEATURE_SNOUT] = "Sharp + Light"
-	lizard.dna.features[FEATURE_HORNS] = "Simple"
-	lizard.dna.features[FEATURE_FRILLS] = "Aquatic"
-	lizard.dna.features[FEATURE_LEGS] = NORMAL_LEGS
+	lizard.dna.set_species_features(list(
+		/obj/item/organ/frills = /datum/sprite_accessory/frills/aquatic,
+		/obj/item/organ/horns = /datum/sprite_accessory/horns/simple,
+		/obj/item/organ/snout = /datum/sprite_accessory/snouts/sharplight,
+		/obj/item/organ/tail/lizard = /datum/sprite_accessory/tails/lizard/ltiger,
+		FEATURE_LEGS = NORMAL_LEGS,
+		FEATURE_MUTANT_COLOR = "#099",
+	))
 	lizard.set_species(/datum/species/lizard)
 	lizard.equipOutfit(/datum/outfit/job/engineer)
 	test_screenshot("[/datum/species/lizard]", get_flat_icon_for_all_directions(lizard))
@@ -19,9 +21,11 @@
 
 	// let me have this
 	var/mob/living/carbon/human/moth = allocate(/mob/living/carbon/human/dummy/consistent)
-	moth.dna.features[FEATURE_MOTH_ANTENNAE] = "Firewatch"
-	moth.dna.features[FEATURE_MOTH_MARKINGS] = "None"
-	moth.dna.features[FEATURE_MOTH_WINGS] = "Firewatch"
+	moth.dna.set_species_features(list(
+		/obj/item/organ/antennae = /datum/sprite_accessory/moth_antennae/firewatch,
+		/obj/item/organ/wings/moth = /datum/sprite_accessory/moth_wings/firewatch,
+		FEATURE_MOTH_MARKINGS = /datum/sprite_accessory/moth_markings/firewatch,
+	))
 	moth.set_species(/datum/species/moth)
 	moth.equipOutfit(/datum/outfit/job/cmo, visualsOnly = TRUE)
 	test_screenshot("[/datum/species/moth]", get_flat_icon_for_all_directions(moth))

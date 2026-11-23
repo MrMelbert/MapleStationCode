@@ -80,8 +80,9 @@ SUBSYSTEM_DEF(accessories) // just 'accessories' for brevity
 		if(!some_organ::associated_sprite_accessory || !some_organ::bodypart_overlay)
 			continue
 
-		feature_list[some_organ::bodypart_overlay::feature_key] = init_sprite_accessory_subtypes(sprite_accessory, add_blank = (some_organ::organ_flags & ORGAN_OPTIONAL))[DEFAULT_SPRITE_LIST]
+		feature_list[some_organ::bodypart_overlay::feature_key] = init_sprite_accessory_subtypes(some_organ::associated_sprite_accessory, add_blank = (some_organ::organ_flags & ORGAN_OPTIONAL))[DEFAULT_SPRITE_LIST]
 
+	// not directly tied to an organ
 	feature_list[FEATURE_LIZARD_MARKINGS] = init_sprite_accessory_subtypes(/datum/sprite_accessory/lizard_markings, add_blank = TRUE)[DEFAULT_SPRITE_LIST]
 	feature_list[FEATURE_MOTH_MARKINGS] = init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_markings, add_blank = TRUE)[DEFAULT_SPRITE_LIST]
 
