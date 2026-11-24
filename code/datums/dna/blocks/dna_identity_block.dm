@@ -144,10 +144,10 @@
 
 /datum/dna_block/identity/height/create_unique_block(mob/living/carbon/human/target)
 	var/max_height_index = length(dna_heights)
-	var/mob_height_index = dna_heights.Find("[target.get_base_mob_height()]") || dna_heights.Find(HUMAN_HEIGHT_MEDIUM)
+	var/mob_height_index = dna_heights.Find(target.get_base_mob_height()) || dna_heights.Find(HUMAN_HEIGHT_MEDIUM)
 	return construct_block(mob_height_index, max_height_index, block_length)
 
 /datum/dna_block/identity/height/apply_to_mob(mob/living/carbon/human/target, dna_hash)
 	var/max_height_index = length(dna_heights)
 	var/mob_height_index = deconstruct_block(get_block(dna_hash), max_height_index, block_length)
-	target.set_mob_height(text2num(dna_heights[mob_height_index]) || HUMAN_HEIGHT_MEDIUM, update_dna = FALSE)
+	target.set_mob_height(dna_heights[mob_height_index] || HUMAN_HEIGHT_MEDIUM, update_dna = FALSE)
