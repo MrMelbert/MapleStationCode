@@ -195,8 +195,9 @@
 		podman.ckey = ckey_holder
 	podman.gender = blood_gender
 	podman.faction |= factions
+	var/pod_hair_key =/datum/bodypart_overlay/mutant/pod_hair::feature_key
 	features[FEATURE_MUTANT_COLOR] ||= "#59CE00"
-	features[FEATURE_POD_HAIR] ||= pick(SSaccessories.feature_list[FEATURE_POD_HAIR])
+	features[pod_hair_key] ||= pick(SSaccessories.feature_list[pod_hair_key])
 
 	for(var/V in quirks)
 		new V(podman)

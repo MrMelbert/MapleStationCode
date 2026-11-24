@@ -39,7 +39,6 @@
 	target.dna.features[feature_key] = SSaccessories.feature_list[feature_key][deconstructed]
 
 /datum/dna_block/feature/accessory/moth
-	feature_key = FEATURE_MOTH_WINGS
 
 /datum/dna_block/feature/accessory/moth/create_unique_block(mob/living/carbon/human/target)
 	if(target.dna.features[feature_key] == "Burnt Off")

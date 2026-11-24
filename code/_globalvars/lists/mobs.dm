@@ -230,7 +230,7 @@ GLOBAL_LIST_INIT(dna_feature_blocks, init_feature_block_types())
 		var/block_type = /datum/dna_block/feature/accessory
 		// snowflake cases... need to find a better way to do this later
 		switch(feature_key)
-			if(FEATURE_MOTH_WINGS, FEATURE_MOTH_ANTENNAE, FEATURE_MOTH_MARKINGS)
+			if(/datum/bodypart_overlay/mutant/wings/moth::feature_key, /datum/bodypart_overlay/mutant/antennae::feature_key, FEATURE_MOTH_MARKINGS)
 				block_type = /datum/dna_block/feature/accessory/moth
 
 		var/datum/dna_block/feature/accessory/new_block = new(some_organ)

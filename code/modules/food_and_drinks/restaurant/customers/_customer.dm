@@ -305,8 +305,9 @@
 /datum/customer_data/moth/proc/get_wings(mob/living/basic/robot_customer/customer)
 	var/customer_ref = WEAKREF(customer)
 	if (!LAZYACCESS(wings_chosen, customer_ref))
-		var/picked_wings = pick(SSaccessories.feature_list[FEATURE_MOTH_WINGS])
-		LAZYSET(wings_chosen, customer_ref, SSaccessories.feature_list[FEATURE_MOTH_WINGS][picked_wings])
+		var/wing_key = /datum/bodypart_overlay/mutant/wings/moth::feature_key
+		var/picked_wings = pick(SSaccessories.feature_list[wing_key])
+		LAZYSET(wings_chosen, customer_ref, SSaccessories.feature_list[wing_key][picked_wings])
 	return wings_chosen[customer_ref]
 
 /datum/customer_data/moth/get_underlays(mob/living/basic/robot_customer/customer)
