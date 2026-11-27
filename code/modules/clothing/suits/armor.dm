@@ -293,6 +293,8 @@
 	strip_delay = 80
 	equip_delay_other = 60
 	clothing_traits = list(TRAIT_BRAWLING_KNOCKDOWN_BLOCKED)
+	bodyshapes_with_variations = parent_type::bodyshapes_with_variations | BODYSHAPE_DIGITIGRADE
+	supports_variations_flags = CLOTHING_DIGITIGRADE_MASK
 
 /obj/item/clothing/suit/armor/riot/Initialize(mapload)
 	. = ..()
@@ -304,7 +306,7 @@
 	AddComponent(/datum/component/item_equipped_movement_rustle)
 
 /obj/item/clothing/suit/armor/riot/proc/init_equipment_overlay()
-	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/black)
+	AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/space)
 
 /datum/armor/armor_riot
 	melee = 50
@@ -453,7 +455,7 @@
 	clothing_flags = THICKMATERIAL
 	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	slowdown = 3
-	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT
+	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT|HIDETAIL
 	armor_type = /datum/armor/armor_heavy
 
 /datum/armor/armor_heavy
@@ -468,7 +470,7 @@
 
 /obj/item/clothing/suit/armor/tdome
 	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
-	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT
+	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT|HIDETAIL
 	clothing_flags = THICKMATERIAL
 	armor_type = /datum/armor/armor_tdome
 
@@ -519,6 +521,7 @@
 	desc = "A classic suit of plate armour, highly effective at stopping melee attacks."
 	icon_state = "knight_green"
 	inhand_icon_state = null
+	supports_variations_flags = NONE
 	allowed = list(
 		/obj/item/banner,
 		/obj/item/claymore,
@@ -528,7 +531,7 @@
 	)
 
 /obj/item/clothing/suit/armor/riot/knight/init_equipment_overlay()
-	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/biosuit_dark)
+	AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/biosuit_dark)
 
 /obj/item/clothing/suit/armor/riot/knight/init_rustle_component()
 	AddComponent(/datum/component/item_equipped_movement_rustle, SFX_PLATE_ARMOR_RUSTLE, 8)

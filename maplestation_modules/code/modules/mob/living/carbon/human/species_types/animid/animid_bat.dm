@@ -100,7 +100,7 @@
 	)
 	color_source = ORGAN_COLOR_HAIR
 
-/datum/bodypart_overlay/mutant/wings/bat/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/wings/bat/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
 	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEMUTWINGS)
 
 // Bat wing sprite accessory - sprites ported from Effigy, https://github.com/Skyrat-SS13/Skyrat13/commit/25e426ddd0aa69b80df6a764f76370781c66d2bc

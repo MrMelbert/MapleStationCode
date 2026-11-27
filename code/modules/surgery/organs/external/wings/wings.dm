@@ -25,7 +25,7 @@
 	)
 	feature_key = "wings"
 	offset_location = ENTIRE_BODY
-	overlay_flags = parent_type::overlay_flags | LIMB_OVERLAY_WIDE_ICON | LIMB_OVERLAY_TALL_ICON
+	overlay_flags = parent_type::overlay_flags | LIMB_OVERLAY_WIDE_ICON | LIMB_OVERLAY_TALL_ICON | LIMB_OVERLAY_DRAPED
 	/// Slot we check against
 	var/slot_blocker = HIDEJUMPSUIT
 

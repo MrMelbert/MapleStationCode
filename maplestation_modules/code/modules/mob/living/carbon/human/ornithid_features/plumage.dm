@@ -22,7 +22,7 @@
 	draw_color = ownerlimb?.owner?.dna?.features[FEATURE_FEATHER_COLOR] || "#FFFFFF"
 	return TRUE
 
-/datum/bodypart_overlay/mutant/plumage/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/plumage/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
 	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
 
 /datum/sprite_accessory/plumage

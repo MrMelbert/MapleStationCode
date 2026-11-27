@@ -57,5 +57,5 @@
 /datum/bodypart_overlay/mutant/wings/functional/arm_wings/override_color(obj/item/bodypart/bodypart_owner)
 	return bodypart_owner?.owner?.dna?.features[FEATURE_FEATHER_COLOR] || "#FFFFFF"
 
-/datum/bodypart_overlay/mutant/wings/functional/arm_wings/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/wings/functional/arm_wings/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
 	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEMUTWINGS)
