@@ -111,7 +111,7 @@
 		button_pop = new /atom/movable/screen/component_button(null, src)
 		var/mutable_appearance/MA = new /mutable_appearance()
 		MA.name = "pop"
-		MA.icon = 'icons/hud/pic_in_pic.dmi'
+		MA.icon = 'icons/misc/pic_in_pic.dmi' // Non-module change: this was moved upstream
 		MA.icon_state = "pop"
 		MA.plane = HUD_PLANE
 		button_pop.appearance = MA
