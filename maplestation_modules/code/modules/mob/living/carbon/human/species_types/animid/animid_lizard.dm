@@ -19,6 +19,9 @@
 	species.mutanttongue = new_animid.dna?.features["hissing"] ? /obj/item/organ/tongue/lizard : /obj/item/organ/tongue/lizard/no_hiss
 	if(new_animid.dna?.features["limb_scales"])
 		species.bodypart_overrides = SCALED_LIMBS_LIST
+	//else
+	//	var/obj/item/bodypart/chest/our_body = new_animid.get_bodypart(BODY_ZONE_CHEST)
+	//	our_body.wing_types |= /obj/item/organ/wings/functional/dragon
 
 /datum/animid_type/lizard/extra_feature_keys()
 	return list(/datum/preference/color/mutant_color::savefile_key)

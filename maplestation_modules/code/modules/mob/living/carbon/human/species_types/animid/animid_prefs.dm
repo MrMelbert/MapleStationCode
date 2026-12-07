@@ -95,7 +95,7 @@
 /datum/preference/toggle/animid_scaled_limbs/is_accessible(datum/preferences/preferences)
 	var/animid_check = (ispath(preferences.read_preference(/datum/preference/choiced/species), /datum/species/human/animid))
 	if(!animid_check)
-		return ..()
+		return FALSE
 
 	var/animid_id = preferences.read_preference(/datum/preference/choiced/animid_type)
 	var/datum/animid_type/selected_animid = GLOB.animid_singletons[animid_id]

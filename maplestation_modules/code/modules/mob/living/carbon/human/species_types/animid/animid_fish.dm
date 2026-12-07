@@ -18,6 +18,9 @@
 	new_animid.dna?.features["forced_mut_color"] = new_animid.dna?.features["mcolor"]
 	if(new_animid.dna?.features["limb_scales"])
 		species.bodypart_overrides = SCALED_LIMBS_LIST
+	// else DISABLED FOR TM
+	//	var/obj/item/bodypart/chest/our_body = new_animid.get_bodypart(BODY_ZONE_CHEST)
+	//	our_body.wing_types |= /obj/item/organ/wings/functional/dragon
 
 /datum/animid_type/fish/extra_feature_keys()
 	return list(/datum/preference/color/mutant_color::savefile_key)
