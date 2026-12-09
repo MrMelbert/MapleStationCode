@@ -620,7 +620,7 @@
 	if(incapacitated())
 		return
 
-	ai_holocolor = tgui_color_picker(usr, "Choose a color for your hologram", "Hologram Color")
+	ai_holocolor = input(usr, "Choose a color for your hologram", "Hologram Color") as color|null // Non-module change: we don't have the TGUI color picker
 	if(ai_holocolor)
 		var/ai_holo_hsv = rgb2hsv(ai_holocolor)
 		var/default_hsv = rgb2hsv(COLOR_AI_HOLOGRAM_BLUE)
