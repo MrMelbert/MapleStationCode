@@ -269,7 +269,7 @@
 	return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN
 
 /mob/living/silicon/ai/ShiftMiddleClickOn(atom/A)
-	if(control_disabled || incapacitated)
+	if(control_disabled || incapacitated())
 		return
 	if(!can_see(A))
 		return
