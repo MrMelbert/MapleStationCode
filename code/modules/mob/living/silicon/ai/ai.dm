@@ -1138,8 +1138,9 @@
 		if(!pad.validate_location(target_turf))
 			continue
 		var/turf/pad_turf = get_turf(pad)
-		if(!SScameras.is_visible_by_cameras(pad_turf))
-			continue
+		// NON-MODULE CHANGE
+		// if(!SScameras.is_visible_by_cameras(pad_turf))
+			// continue
 		if(!best_pad || get_dist(pad_turf, target_turf) < get_dist(get_turf(best_pad), target_turf))
 			best_pad = pad
 	if(!best_pad)
