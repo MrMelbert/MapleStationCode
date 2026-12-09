@@ -85,10 +85,10 @@
 
 	for (var/obj/machinery/camera/cam as anything in remove)
 		cameras_near_eye -= cam //Removed from list before turning off the light so that it doesn't check the AI looking away.
-		camera_lost()
+		camera_lost(cam)
 	for (var/obj/machinery/camera/cam as anything in add)
 		cameras_near_eye += cam
-		camera_found()
+		camera_found(cam)
 
 /mob/eye/camera/proc/camera_lost(obj/machinery/camera/cam)
     if(telegraph_cameras)
