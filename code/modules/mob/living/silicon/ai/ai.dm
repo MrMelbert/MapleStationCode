@@ -1147,7 +1147,7 @@
 	var/obj/visual = best_pad.holo_point(pointed_atom, invisibility)
 	if(!visual)
 		return FALSE
-	SEND_SIGNAL(src, COMSIG_MOVABLE_POINTED, pointed_atom, visual, intentional)
+	SEND_SIGNAL(src, COMSIG_MOB_POINTED, pointed_atom, visual, intentional) // Non-module change: COMSIG_MOVABLE_POINTED
 	return TRUE
 
 #undef HOLOGRAM_CHOICE_CHARACTER
