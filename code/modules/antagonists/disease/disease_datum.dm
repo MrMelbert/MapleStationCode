@@ -23,15 +23,15 @@
 	owner.announce_objectives()
 
 /datum/antagonist/disease/apply_innate_effects(mob/living/mob_override)
-	if(!istype(owner.current, /mob/camera/disease))
+	if(!istype(owner.current, /mob/eye/disease))
 		var/turf/T = get_turf(owner.current)
 		T = T ? T : SSmapping.get_station_center()
-		var/mob/camera/disease/D = new /mob/camera/disease(T)
+		var/mob/eye/disease/D = new /mob/eye/disease(T)
 		owner.transfer_to(D)
 
 /datum/antagonist/disease/admin_add(datum/mind/new_owner,mob/admin)
 	..()
-	var/mob/camera/disease/D = new_owner.current
+	var/mob/eye/disease/D = new_owner.current
 	D.pick_name()
 
 /datum/antagonist/disease/roundend_report()
@@ -60,8 +60,8 @@
 	else
 		result += span_redtext("The [special_role_text] has failed!")
 
-	if(istype(owner.current, /mob/camera/disease))
-		var/mob/camera/disease/D = owner.current
+	if(istype(owner.current, /mob/eye/disease))
+		var/mob/eye/disease/D = owner.current
 		result += "<B>[disease_name] completed the round with [D.hosts.len] infected hosts, and reached a maximum of [D.total_points] concurrent infections.</B>"
 		result += "<B>[disease_name] completed the round with the following adaptations:</B>"
 		var/list/adaptations = list()
@@ -82,7 +82,7 @@
 	explanation_text = "Survive and infect as many people as possible."
 
 /datum/objective/disease_infect/check_completion()
-	var/mob/camera/disease/D = owner.current
+	var/mob/eye/disease/D = owner.current
 	if(istype(D) && D.hosts.len) //theoretically it should not exist if it has no hosts, but better safe than sorry.
 		return TRUE
 	return FALSE
@@ -92,7 +92,7 @@
 	explanation_text = "Ensure that at least one infected host escapes on the shuttle or an escape pod."
 
 /datum/objective/disease_infect_centcom/check_completion()
-	var/mob/camera/disease/D = owner.current
+	var/mob/eye/disease/D = owner.current
 	if(!istype(D))
 		return FALSE
 	for(var/V in D.hosts)

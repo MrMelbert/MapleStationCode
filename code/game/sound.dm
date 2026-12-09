@@ -225,13 +225,13 @@
 /mob/living/silicon/ai/get_hearing_relay(atom/source)
 	return eyeobj
 
-/mob/camera/ai_eye/proc/has_nearby_radio(turf/turf_source)
+/mob/eye/ai_eye/proc/has_nearby_radio(turf/turf_source)
 	for(var/obj/item/radio/intercom/radio in dview(5, turf_source))
 		if(radio.is_on_and_listening())
 			return TRUE
 	return FALSE
 
-/mob/camera/ai_eye/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/sound_to_use, max_distance, falloff_distance, distance_multiplier, use_reverb)
+/mob/eye/ai_eye/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/sound_to_use, max_distance, falloff_distance, distance_multiplier, use_reverb)
 	if(client)
 		// cameras shouldn't *have* clients, but just in case..?
 		return ..()

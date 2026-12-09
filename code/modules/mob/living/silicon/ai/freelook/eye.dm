@@ -2,11 +2,11 @@
 //
 // An invisible (no icon) mob that the AI controls to look around the station with.
 // It streams chunks as it moves around, which will show it what the AI can and cannot see.
-/mob/camera/ai_eye
+/mob/eye/ai_eye
 	name = "Inactive AI Eye"
 
 	icon_state = "ai_camera"
-	icon = 'icons/mob/silicon/cameramob.dmi'
+	icon = 'icons/mob/eyemob.dmi'
 	invisibility = INVISIBILITY_MAXIMUM
 	see_invisible = SEE_INVISIBLE_LEVEL_TWO
 	hud_possible = list(ANTAG_HUD, AI_DETECT_HUD = HUD_LIST_LIST)
@@ -27,13 +27,13 @@
 	var/current_z
 	interaction_range = INFINITY
 
-/mob/camera/ai_eye/Initialize(mapload)
+/mob/eye/ai_eye/Initialize(mapload)
 	. = ..()
 	GLOB.aiEyes += src
 	update_ai_detect_hud()
 	setLoc(loc, TRUE)
 
-/mob/camera/ai_eye/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents)
+/mob/eye/ai_eye/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents)
 	. = ..()
 	if(same_z_layer)
 		return
@@ -51,25 +51,25 @@
 	update_ai_detect_hud()
 	ai?.refresh_eyeobj_appearance()
 
-/mob/camera/ai_eye/Destroy()
+/mob/eye/ai_eye/Destroy()
 	if(current_z) // maybe redundant, but let's play it safe
 		SSmobs.clients_by_zlevel[current_z] -= src
 	return ..()
 
 ///Called when the AI shiftclicks on something to examinate it.
-/mob/camera/ai_eye/proc/examinate_check(mob/user, atom/source)
+/mob/eye/ai_eye/proc/examinate_check(mob/user, atom/source)
 	SIGNAL_HANDLER
 	if(user.client.eye == src)
 		return COMPONENT_ALLOW_EXAMINATE
 
-/mob/camera/ai_eye/examine(mob/user) //Displays a silicon's laws to ghosts
+/mob/eye/ai_eye/examine(mob/user) //Displays a silicon's laws to ghosts
 	. = ..()
 	if(istype(ai) && ai.laws && isobserver(user))
 		. += "<b>[ai] has the following laws:</b>"
 		for(var/law in ai.laws.get_law_list(include_zeroth = TRUE))
 			. += law
 
-/mob/camera/ai_eye/proc/update_ai_detect_hud()
+/mob/eye/ai_eye/proc/update_ai_detect_hud()
 	var/datum/atom_hud/ai_detector/hud = GLOB.huds[DATA_HUD_AI_DETECT]
 	var/list/old_images = hud_list[AI_DETECT_HUD]
 	if(!ai_detector_visible)
@@ -107,7 +107,7 @@
 	active_hud_list[AI_DETECT_HUD] = new_images
 	hud.add_atom_to_hud(src)
 
-/mob/camera/ai_eye/proc/get_visible_turfs()
+/mob/eye/ai_eye/proc/get_visible_turfs()
 	if(!isturf(loc))
 		return list()
 	var/client/C = GetViewerClient()
@@ -117,7 +117,7 @@
 	return block(lowerleft, upperright)
 
 /// Used in cases when the eye is located in a movable object (i.e. mecha)
-/mob/camera/ai_eye/proc/update_visibility()
+/mob/eye/ai_eye/proc/update_visibility()
 	SIGNAL_HANDLER
 	if(use_static)
 		ai.camera_visibility(src)
@@ -125,7 +125,7 @@
 // Use this when setting the aiEye's location.
 // It will also stream the chunk that the new loc is in.
 
-/mob/camera/ai_eye/proc/setLoc(destination, force_update = FALSE)
+/mob/eye/ai_eye/proc/setLoc(destination, force_update = FALSE)
 	if(!ai)
 		return
 	if(!isturf(ai.loc))
@@ -153,13 +153,13 @@
 	if(ai.master_multicam)
 		ai.master_multicam.refresh_view()
 
-/mob/camera/ai_eye/zMove(dir, turf/target, z_move_flags = NONE, recursions_left = 1, list/falling_movs)
+/mob/eye/ai_eye/zMove(dir, turf/target, z_move_flags = NONE, recursions_left = 1, list/falling_movs)
 	. = ..()
 	if(.)
 		setLoc(loc, force_update = TRUE)
 
 /// Updates the list of cameras near the AI eye object, also updating lights if those are on
-/mob/camera/ai_eye/proc/update_cameras()
+/mob/eye/ai_eye/proc/update_cameras()
 	var/list/obj/machinery/camera/add = list()
 	var/list/obj/machinery/camera/remove = list()
 	var/list/obj/machinery/camera/visible = list()
@@ -188,15 +188,15 @@
 			cam.in_use_lights++
 			cam.update_appearance()
 
-/mob/camera/ai_eye/Move()
+/mob/eye/ai_eye/Move()
 	return
 
-/mob/camera/ai_eye/proc/GetViewerClient()
+/mob/eye/ai_eye/proc/GetViewerClient()
 	if(ai)
 		return ai.client
 	return null
 
-/mob/camera/ai_eye/proc/set_telegraph(state)
+/mob/eye/ai_eye/proc/set_telegraph(state)
 	if(telegraph_cameras == state)
 		return
 
@@ -210,7 +210,7 @@
 			cam.in_use_lights--
 			cam.update_appearance()
 
-/mob/camera/ai_eye/Destroy()
+/mob/eye/ai_eye/Destroy()
 	for(var/obj/machinery/camera/cam as anything in cameras_near_eye)
 		if(ai?.camera_light_on && cam.internal_light)
 			cam.toggle_ai_light(ai, FALSE)
@@ -296,11 +296,11 @@
 /mob/living/silicon/ai/proc/create_eye()
 	if(eyeobj)
 		return
-	eyeobj = new /mob/camera/ai_eye()
+	eyeobj = new /mob/eye/ai_eye()
 	all_eyes += eyeobj
 	eyeobj.ai = src
 	eyeobj.setLoc(loc)
-	eyeobj.RegisterSignal(src, COMSIG_CLICK_SHIFT, TYPE_PROC_REF(/mob/camera/ai_eye, examinate_check))
+	eyeobj.RegisterSignal(src, COMSIG_CLICK_SHIFT, TYPE_PROC_REF(/mob/eye/ai_eye, examinate_check))
 	eyeobj.name = "[name] (AI Eye)"
 	eyeobj.real_name = eyeobj.name
 
@@ -309,7 +309,7 @@
 	invis_to_humans.override = TRUE
 	eyeobj.add_alt_appearance(/datum/atom_hud/alternate_appearance/basic/one_person/reversed, "invis_to_humans", invis_to_humans, src)
 
-	var/image/ghost_hud = image('icons/mob/silicon/cameramob.dmi', eyeobj, "ai_camera")
+	var/image/ghost_hud = image('icons/mob/eyemob.dmi', eyeobj, "ai_camera")
 	ghost_hud.override = TRUE
 	eyeobj.add_alt_appearance(/datum/atom_hud/alternate_appearance/basic/observers, "show_to_ghosts", ghost_hud, NONE)
 
@@ -347,7 +347,7 @@
 	acceleration = !acceleration
 	to_chat(usr, "Camera acceleration has been toggled [acceleration ? "on" : "off"].")
 
-/mob/camera/ai_eye/Hear(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, list/message_mods = list(), message_range)
+/mob/eye/ai_eye/Hear(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, list/message_mods = list(), message_range)
 	. = ..()
 	if(relay_speech && speaker && ai && !radio_freq && speaker != ai && GLOB.cameranet.checkCameraVis(speaker))
 		ai.relay_speech(speaker, message_language, raw_message, radio_freq, spans, message_mods)
