@@ -392,7 +392,7 @@
 	var/starting_points = OVERMIND_STARTING_POINTS
 
 /datum/dynamic_ruleset/midround/from_ghosts/blob/create_ruleset_body()
-	return new /mob/camera/blob(get_blobspawn(), starting_points)
+	return new /mob/eye/blob(get_blobspawn(), starting_points)
 
 /datum/dynamic_ruleset/midround/from_ghosts/blob/assign_role(datum/mind/candidate)
 	return // everything is handled by blob new()
