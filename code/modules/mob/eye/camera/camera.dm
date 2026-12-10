@@ -92,7 +92,7 @@
 
 /mob/eye/camera/proc/camera_lost(obj/machinery/camera/cam)
 	if(telegraph_cameras)
-	cam.in_use_lights--
+		cam.in_use_lights--
 		cam.update_appearance()
 
 /mob/eye/camera/proc/camera_found(obj/machinery/camera/cam)
