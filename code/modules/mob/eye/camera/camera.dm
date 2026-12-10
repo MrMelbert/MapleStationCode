@@ -91,14 +91,14 @@
 		camera_found(cam)
 
 /mob/eye/camera/proc/camera_lost(obj/machinery/camera/cam)
-    if(telegraph_cameras)
-        cam.in_use_lights--
-        cam.update_appearance()
+	if(telegraph_cameras)
+	cam.in_use_lights--
+		cam.update_appearance()
 
 /mob/eye/camera/proc/camera_found(obj/machinery/camera/cam)
-    if(telegraph_cameras)
-        cam.in_use_lights++
-        cam.update_appearance()
+	if(telegraph_cameras)
+		cam.in_use_lights++
+		cam.update_appearance()
 
 /mob/eye/camera/proc/set_telegraph(state)
 	if(telegraph_cameras == state)

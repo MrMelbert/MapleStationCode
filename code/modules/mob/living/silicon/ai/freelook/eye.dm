@@ -122,14 +122,14 @@
 		ai.master_multicam.refresh_view()
 
 /mob/eye/camera/ai/camera_lost(obj/machinery/camera/cam)
-    . = ..()
-    if(ai?.camera_light_on)
-        cam.toggle_ai_light(ai, FALSE)
+	. = ..()
+	if(ai?.camera_light_on)
+		cam.toggle_ai_light(ai, FALSE)
 
 /mob/eye/camera/ai/camera_found(obj/machinery/camera/cam)
-    . = ..()
-    if(ai?.camera_light_on)
-        cam.toggle_ai_light(ai, TRUE)
+	. = ..()
+	if(ai?.camera_light_on)
+		cam.toggle_ai_light(ai, TRUE)
 
 /mob/eye/camera/ai/update_visibility()
 	if(ai)
