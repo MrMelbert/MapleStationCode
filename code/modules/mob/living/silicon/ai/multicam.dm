@@ -4,11 +4,11 @@
 	var/mob/living/silicon/ai/ai
 	var/mutable_appearance/highlighted_background
 	var/highlighted = FALSE
-	var/mob/camera/ai_eye/pic_in_pic/aiEye
+	var/mob/eye/camera/ai/pic_in_pic/aiEye
 
 /atom/movable/screen/movable/pic_in_pic/ai/Initialize(mapload, datum/hud/hud_owner)
 	. = ..()
-	aiEye = new /mob/camera/ai_eye/pic_in_pic()
+	aiEye = new /mob/eye/camera/ai/pic_in_pic()
 	aiEye.screen = src
 
 /atom/movable/screen/movable/pic_in_pic/ai/Destroy()
@@ -26,7 +26,8 @@
 	highlighted_background = new /mutable_appearance()
 	highlighted_background.icon = 'icons/misc/pic_in_pic.dmi'
 	highlighted_background.icon_state = "background_highlight"
-	highlighted_background.layer = SPACE_LAYER
+	highlighted_background.layer = TURF_LAYER // Non-module change
+	highlighted_background.appearance_flags = PIXEL_SCALE
 
 /atom/movable/screen/movable/pic_in_pic/ai/add_background()
 	if((width > 0) && (height > 0))
@@ -87,11 +88,12 @@
 	icon = 'icons/misc/pic_in_pic.dmi'
 	icon_state = "room_background"
 	turf_flags = NOJAUNT
+	plane = -19
+	layer = SPACE_LAYER
 
 /turf/open/ai_visible/Initialize(mapload)
 	. = ..()
 	RegisterSignal(SSmapping, COMSIG_PLANE_OFFSET_INCREASE, PROC_REF(multiz_offset_increase))
-	multiz_offset_increase(SSmapping)
 
 /turf/open/ai_visible/proc/multiz_offset_increase(datum/source)
 	SIGNAL_HANDLER
@@ -126,32 +128,37 @@ GLOBAL_DATUM(ai_camera_room_landmark, /obj/effect/landmark/ai_multicam_room)
 
 //Dummy camera eyes
 
-/mob/camera/ai_eye/pic_in_pic
+/mob/eye/camera/ai/pic_in_pic
 	name = "Secondary AI Eye"
+	icon_state = "ai_pip_camera"
 	invisibility = INVISIBILITY_OBSERVER
 	mouse_opacity = MOUSE_OPACITY_ICON
-	icon_state = "ai_pip_camera"
-	var/atom/movable/screen/movable/pic_in_pic/ai/screen
-	var/list/cameras_telegraphed = list()
 	ai_detector_color = COLOR_ORANGE
 
-/mob/camera/ai_eye/pic_in_pic/GetViewerClient()
+	var/atom/movable/screen/movable/pic_in_pic/ai/screen
+	var/list/cameras_telegraphed = list()
+
+/mob/eye/camera/ai/pic_in_pic/GetViewerClient()
 	if(screen?.ai)
 		return screen.ai.client
 
-/mob/camera/ai_eye/pic_in_pic/setLoc(turf/destination, force_update = FALSE)
+/mob/eye/camera/ai/pic_in_pic/update_visibility()
+	if(screen?.ai)
+		screen.ai.camera_visibility(src)
+	else
+		..()
+
+/mob/eye/camera/ai/pic_in_pic/setLoc(turf/destination, force_update = FALSE)
 	if (destination)
 		abstract_move(destination)
 	else
 		moveToNullspace()
-	if(screen?.ai)
-		screen.ai.camera_visibility(src)
-	else
-		GLOB.cameranet.visibility(src)
+	update_visibility()
 	update_cameras()
 	update_ai_detect_hud()
 
-/mob/camera/ai_eye/pic_in_pic/get_visible_turfs()
+/mob/eye/camera/ai/pic_in_pic/get_visible_turfs()
+	SHOULD_CALL_PARENT(FALSE) //we do our own thing here
 	return screen ? screen.get_visible_turfs() : list()
 
 //AI procs
@@ -171,6 +178,7 @@ GLOBAL_DATUM(ai_camera_room_landmark, /obj/effect/landmark/ai_multicam_room)
 	C.set_view_size(3, 3, FALSE)
 	C.set_view_center(get_turf(eyeobj))
 	C.set_ai(src)
+	C.aiEye.name = "[name] (Secondary AI Eye)"
 	if(!silent)
 		to_chat(src, span_notice("Added new multicamera window."))
 	return C
@@ -228,3 +236,20 @@ GLOBAL_DATUM(ai_camera_room_landmark, /obj/effect/landmark/ai_multicam_room)
 		eyeobj.setLoc(get_turf(P.center))
 		P.set_view_center(eyeobj)
 		master_multicam = P
+
+/mob/living/silicon/ai/proc/cleanup_multicam_windows()
+	if(multicam_on)
+		end_multicam()
+
+	select_main_multicam_window(null)
+
+	var/list/windows = multicam_screens.Copy()
+	for(var/atom/movable/screen/movable/pic_in_pic/ai/pip_window in windows)
+		qdel(pip_window)
+
+	multicam_screens.Cut()
+	master_multicam = null
+
+	all_eyes.Cut()
+	if(eyeobj && !QDELETED(eyeobj))
+		all_eyes += eyeobj

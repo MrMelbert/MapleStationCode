@@ -83,14 +83,14 @@ new /datum/disease_ability/symptom/powerful/youth
 				if(long_desc == "")
 					long_desc = initial(S.desc)
 
-/datum/disease_ability/proc/CanBuy(mob/camera/disease/D)
+/datum/disease_ability/proc/CanBuy(mob/eye/disease/D)
 	if(world.time < D.next_adaptation_time)
 		return FALSE
 	if(!D.unpurchased_abilities[src])
 		return FALSE
 	return (D.points >= cost) && (D.total_points >= required_total_points)
 
-/datum/disease_ability/proc/Buy(mob/camera/disease/D, silent = FALSE, trigger_cooldown = TRUE)
+/datum/disease_ability/proc/Buy(mob/eye/disease/D, silent = FALSE, trigger_cooldown = TRUE)
 	if(!silent)
 		to_chat(D, span_notice("Purchased [name]."))
 	D.points -= cost
@@ -114,12 +114,12 @@ new /datum/disease_ability/symptom/powerful/youth
 		A.Grant(D)
 
 
-/datum/disease_ability/proc/CanRefund(mob/camera/disease/D)
+/datum/disease_ability/proc/CanRefund(mob/eye/disease/D)
 	if(world.time < D.next_adaptation_time)
 		return FALSE
 	return D.purchased_abilities[src]
 
-/datum/disease_ability/proc/Refund(mob/camera/disease/D, silent = FALSE, trigger_cooldown = TRUE)
+/datum/disease_ability/proc/Refund(mob/eye/disease/D, silent = FALSE, trigger_cooldown = TRUE)
 	if(!silent)
 		to_chat(D, span_notice("Refunded [name]."))
 	D.points += cost
@@ -180,7 +180,7 @@ new /datum/disease_ability/symptom/powerful/youth
  * Cause a cough to happen from the host.
  */
 /datum/action/cooldown/disease_cough/proc/trigger_cough()
-	var/mob/camera/disease/our_disease = owner
+	var/mob/eye/disease/our_disease = owner
 	var/mob/living/host = our_disease.following_host
 	if(!host)
 		return FALSE
@@ -219,7 +219,7 @@ new /datum/disease_ability/symptom/powerful/youth
  * Cause a sneeze to happen from the host.
  */
 /datum/action/cooldown/disease_sneeze/proc/trigger_sneeze()
-	var/mob/camera/disease/our_disease = owner
+	var/mob/eye/disease/our_disease = owner
 	var/mob/living/host = our_disease.following_host
 	if(!host)
 		return FALSE
@@ -264,7 +264,7 @@ new /datum/disease_ability/symptom/powerful/youth
  * Trigger the infection action.
  */
 /datum/action/cooldown/disease_infect/proc/trigger_infection()
-	var/mob/camera/disease/our_disease = owner
+	var/mob/eye/disease/our_disease = owner
 	var/mob/living/carbon/human/host = our_disease.following_host
 	if(!host)
 		return FALSE
