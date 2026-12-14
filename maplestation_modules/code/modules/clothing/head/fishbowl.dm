@@ -1,13 +1,12 @@
 // fishbowl
-/obj/item/clothing/head/hats/fishbowl
+/obj/item/clothing/head/fishbowl
 	name = "fishbowl"
-  	abstract_type = /obj/item/clothing/head/hats	
 	icon = 'maplestation_modules/icons/obj/clothing/head/fishbowl.dmi'
 	worn_icon = 'maplestation_modules/icons/mob/clothing/head/fishbowl.dmi'
 //	icon_state = "fishbowl"
 	desc = "A classic glass fishbowl, fitted with a rubber gasket and tube for use as a jury-rigged space helmet. The glass is quite thick."
 //	inhand_icon_state = "fishbowl"
-	armor_type = /datum/armor/hats_fishbowl
+	armor_type = /datum/armor/fishbowl
 	strip_delay = 50
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH | PEPPERPROOF
 	clothing_flags = STOPSPRESSUREDAMAGE | THICKMATERIAL | STACKABLE_HELMET_EXEMPT | HEADINTERNALS
@@ -24,5 +23,5 @@
 	pickup_sound = 'sound/items/handling/helmet/helmet_pickup1.ogg'
 	drop_sound = 'sound/items/handling/helmet/helmet_drop1.ogg'
 
-/datum/armor/hats_fishbowl
+/datum/armor/fishbowl
 	bio = 100
