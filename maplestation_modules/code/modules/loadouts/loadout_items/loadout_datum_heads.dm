@@ -287,4 +287,4 @@
 
 /datum/loadout_item/head/fishbowl
 	name = "Fishbowl"
-	item_path = /obj/item/clothing/head/hats/fishbowl
+	item_path = /obj/item/clothing/head/fishbowl
