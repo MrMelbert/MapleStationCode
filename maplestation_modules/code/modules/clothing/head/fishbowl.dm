@@ -2,9 +2,12 @@
 /obj/item/clothing/head/fishbowl
 	name = "fishbowl"
 	icon = 'maplestation_modules/icons/obj/clothing/head/fishbowl.dmi'
-	worn_icon = 'maplestation_modules/icons/mob/clothing/head/fishbowl.dmi'
 	icon_state = "fishbowl"
+	worn_icon = 'maplestation_modules/icons/mob/clothing/head/fishbowl.dmi'
+	worn_icon_state = "fishbowl"
 	desc = "A classic glass fishbowl, fitted with a rubber gasket and tube for use as a jury-rigged space helmet. The glass is quite thick."
+	lefthand_file = 'maplestation_modules/icons/mob/inhands/fishbowl_lefthand.dmi'
+	righthand_file = 'maplestation_modules/icons/mob/inhands/fishbowl_righthand.dmi'
 	inhand_icon_state = "fishbowl"
 	armor_type = /datum/armor/fishbowl
 	strip_delay = 50
