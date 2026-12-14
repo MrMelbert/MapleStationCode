@@ -6562,6 +6562,7 @@
 #include "maplestation_modules\code\modules\clothing\glasses\loadout_glasses.dm"
 #include "maplestation_modules\code\modules\clothing\glasses\red_glasses.dm"
 #include "maplestation_modules\code\modules\clothing\gloves\loadout_gloves.dm"
+#include "maplestation_modules\code\modules\clothing\head\fishbowl.dm"
 #include "maplestation_modules\code\modules\clothing\head\jobs.dm"
 #include "maplestation_modules\code\modules\clothing\head\loadout_helmet.dm"
 #include "maplestation_modules\code\modules\clothing\head\misc.dm"
