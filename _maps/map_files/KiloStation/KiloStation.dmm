@@ -40,6 +40,22 @@
 "aaf" = (
 /turf/closed/wall/r_wall,
 /area/station/security/evidence)
+"aag" = (
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
+	},
+/obj/effect/turf_decal/tile/purple{
+	dir = 4
+	},
+/obj/machinery/status_display/ai/directional/north,
+/obj/effect/turf_decal/stripes/corner{
+	dir = 1
+	},
+/obj/machinery/light/dim/directional/north,
+/turf/open/floor/iron/dark/corner{
+	dir = 1
+	},
+/area/station/hallway/primary/central/fore)
 "aaj" = (
 /turf/closed/wall,
 /area/station/security/evidence)
@@ -62799,21 +62815,6 @@
 /obj/effect/turf_decal/tile/green/diagonal_centre,
 /turf/open/floor/iron/diagonal,
 /area/station/commons/long_term_storage)
-"pXL" = (
-/obj/effect/turf_decal/tile/neutral{
-	dir = 1
-	},
-/obj/effect/turf_decal/tile/purple{
-	dir = 4
-	},
-/obj/machinery/status_display/ai/directional/north,
-/obj/effect/turf_decal/stripes/corner{
-	dir = 1
-	},
-/turf/open/floor/iron/dark/corner{
-	dir = 1
-	},
-/area/station/hallway/primary/central/fore)
 "pXO" = (
 /obj/structure/rack,
 /obj/item/storage/bag/ore,
@@ -121757,7 +121758,7 @@ baH
 aXW
 baH
 baH
-pXL
+aag
 tUT
 aMq
 dzj
