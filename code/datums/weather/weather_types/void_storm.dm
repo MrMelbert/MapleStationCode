@@ -25,12 +25,12 @@
 	/// List of areas that were once impacted areas but are not anymore. Used for updating the weather overlay based whether the ascended heretic is in the area.
 	var/list/former_impacted_areas = list()
 
-/datum/weather/void_storm/can_weather_act(mob/living/mob_to_check)
+/datum/weather/void_storm/can_weather_act_mob(mob/living/mob_to_check)
 	. = ..()
 	if(IS_HERETIC_OR_MONSTER(mob_to_check))
 		return FALSE
 
-/datum/weather/void_storm/weather_act(mob/living/victim)
+/datum/weather/void_storm/weather_act_mob(mob/living/victim)
 	var/need_mob_update = FALSE
 	victim.adjustFireLoss(1, updating_health = FALSE)
 	victim.adjustOxyLoss(rand(1, 3), updating_health = FALSE)
