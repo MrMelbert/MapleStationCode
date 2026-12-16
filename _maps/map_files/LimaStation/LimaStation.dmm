@@ -151,6 +151,21 @@
 	dir = 1
 	},
 /area/station/engineering/atmos/experiment_room)
+"aap" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 1
+	},
+/obj/machinery/light/directional/north,
+/turf/open/floor/iron,
+/area/station/hallway/primary/port)
+"aaq" = (
+/obj/machinery/light/directional/north,
+/turf/open/floor/iron,
+/area/station/hallway/primary/aft)
 "aaE" = (
 /obj/machinery/door/airlock{
 	id_tag = "l_bathroom1";
@@ -20141,16 +20156,6 @@
 /obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/station/maintenance/port/lower)
-"gjw" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
-/obj/effect/turf_decal/trimline/yellow/filled/line{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/station/hallway/primary/port)
 "gjz" = (
 /obj/structure/reagent_dispensers/watertank,
 /turf/open/floor/plating,
@@ -170087,7 +170092,7 @@ hVg
 jGV
 jGV
 gqp
-gjw
+aap
 pyO
 pwP
 yaO
@@ -173171,7 +173176,7 @@ muC
 muC
 muC
 muC
-iKd
+aaq
 uBV
 jlu
 ifT
