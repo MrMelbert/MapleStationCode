@@ -7230,10 +7230,6 @@
 	},
 /turf/open/floor/grass,
 /area/station/medical/psychology)
-"aOH" = (
-/obj/effect/spawner/structure/window/reinforced,
-/turf/open/floor/plating,
-/area/station/medical/paramedic)
 "aOI" = (
 /obj/effect/turf_decal/tile/blue{
 	dir = 4
@@ -109422,7 +109418,7 @@ aJU
 uWC
 tRg
 aJU
-aOH
+aJU
 aQh
 tJH
 aWl
