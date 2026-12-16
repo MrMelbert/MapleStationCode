@@ -2,26 +2,6 @@
 "aaa" = (
 /turf/open/space/basic,
 /area/space)
-"aab" = (
-/obj/machinery/camera/directional/north{
-	c_tag = "Fore Hallway Garden";
-	name = "fore camera"
-	},
-/obj/effect/turf_decal/tile/neutral{
-	dir = 4
-	},
-/obj/effect/turf_decal/tile/neutral{
-	dir = 1
-	},
-/obj/effect/turf_decal/stripes/corner{
-	dir = 1
-	},
-/obj/structure/sign/departments/holy/directional/north,
-/obj/machinery/light/dim/directional/north,
-/turf/open/floor/iron/dark/corner{
-	dir = 4
-	},
-/area/station/hallway/primary/central/fore)
 "aac" = (
 /obj/machinery/power/smes/super/full{
 	name = "ai power storage unit"
@@ -40,7 +20,27 @@
 "aaf" = (
 /turf/closed/wall/r_wall,
 /area/station/security/evidence)
-"aag" = (
+"aah" = (
+/obj/machinery/camera/directional/north{
+	c_tag = "Fore Hallway Garden";
+	name = "fore camera"
+	},
+/obj/effect/turf_decal/tile/neutral{
+	dir = 4
+	},
+/obj/effect/turf_decal/tile/neutral{
+	dir = 1
+	},
+/obj/effect/turf_decal/stripes/corner{
+	dir = 1
+	},
+/obj/structure/sign/departments/holy/directional/north,
+/obj/machinery/light/directional/north,
+/turf/open/floor/iron/dark/corner{
+	dir = 4
+	},
+/area/station/hallway/primary/central/fore)
+"aai" = (
 /obj/effect/turf_decal/tile/neutral{
 	dir = 1
 	},
@@ -51,7 +51,7 @@
 /obj/effect/turf_decal/stripes/corner{
 	dir = 1
 	},
-/obj/machinery/light/dim/directional/north,
+/obj/machinery/light/directional/north,
 /turf/open/floor/iron/dark/corner{
 	dir = 1
 	},
@@ -112763,7 +112763,7 @@ ncR
 duZ
 sjJ
 gJo
-aab
+aah
 kBd
 buD
 mjv
@@ -121758,7 +121758,7 @@ baH
 aXW
 baH
 baH
-aag
+aai
 tUT
 aMq
 dzj
