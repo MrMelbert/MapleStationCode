@@ -262,7 +262,7 @@ GLOBAL_VAR_INIT(focused_tests, focused_tests())
 		// an abstract type meant to scream bloody murder if spawned in raw
 		/obj/item/organ/wings,
 		///Single use case holder atom requiring a user
-		/atom/movable/looking_holder
+		/atom/movable/looking_holder,
 		// Abstract type, controlled by turfs
 		// Literally errors on creation/deletion
 		/atom/movable/lighting_object,
