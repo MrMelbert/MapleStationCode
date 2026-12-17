@@ -65,32 +65,32 @@
 /datum/component/pixel_shift/proc/pixel_shift(mob/source, direct)
 	passthroughable = NONE
 	var/mob/living/owner = parent
-	var/new_x = owner.has_offset(type, PIXEL_X_OFFSET)
-	var/new_y = owner.has_offset(type, PIXEL_Y_OFFSET)
+	var/new_w = owner.has_offset(type, PIXEL_W_OFFSET)
+	var/new_z = owner.has_offset(type, PIXEL_Z_OFFSET)
 
 	switch(direct)
 		if(NORTH)
-			if(owner.pixel_y <= maximum_pixel_shift + owner.base_pixel_y)
-				new_y++
+			if(owner.pixel_z <= maximum_pixel_shift + owner.base_pixel_z)
+				new_z++
 		if(EAST)
-			if(owner.pixel_x <= maximum_pixel_shift + owner.base_pixel_x)
-				new_x++
+			if(owner.pixel_w <= maximum_pixel_shift + owner.base_pixel_w)
+				new_w++
 		if(SOUTH)
-			if(owner.pixel_y >= -maximum_pixel_shift + owner.base_pixel_y)
-				new_y--
+			if(owner.pixel_z >= -maximum_pixel_shift + owner.base_pixel_z)
+				new_z--
 		if(WEST)
-			if(owner.pixel_x >= -maximum_pixel_shift + owner.base_pixel_x)
-				new_x--
+			if(owner.pixel_w >= -maximum_pixel_shift + owner.base_pixel_w)
+				new_w--
 
-	owner.add_offsets(type, x_add = new_x, y_add = new_y)
+	owner.add_offsets(type, w_add = new_w, z_add = new_z)
 
 	// Yes, I know this sets it to true for everything if more than one is matched.
 	// Movement doesn't check diagonals, and instead just checks EAST or WEST, depending on where you are for those.
-	if(owner.pixel_y > passable_shift_threshold)
+	if(owner.pixel_z > passable_shift_threshold)
 		passthroughable |= EAST | SOUTH | WEST
-	else if(owner.pixel_y < -passable_shift_threshold)
+	else if(owner.pixel_z < -passable_shift_threshold)
 		passthroughable |= NORTH | EAST | WEST
-	if(owner.pixel_x > passable_shift_threshold)
+	if(owner.pixel_w > passable_shift_threshold)
 		passthroughable |= NORTH | SOUTH | WEST
-	else if(owner.pixel_x < -passable_shift_threshold)
+	else if(owner.pixel_w < -passable_shift_threshold)
 		passthroughable |= NORTH | EAST | SOUTH
