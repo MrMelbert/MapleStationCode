@@ -463,7 +463,7 @@
  * Affects the mob with whatever the weather does
  */
 /datum/weather/proc/weather_act_mob(mob/living/living)
-	var/temperature_delta = weather_temperature - living.body_temperature
+	var/temperature_delta = (weather_temperature - living.body_temperature) * 0.075 // Multiplier to spread the effect out over time
 	var/insulation_flag = !(weather_flags & WEATHER_TEMPERATURE_BYPASS_CLOTHING)
 	living.adjust_body_temperature(temperature_delta, use_insulation=insulation_flag)
 

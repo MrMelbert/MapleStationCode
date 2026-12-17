@@ -26,7 +26,7 @@
 	immunity_type = TRAIT_SNOWSTORM_IMMUNE
 
 	// snowstorms should be colder than default icebox atmos
-	weather_temperature = ICEBOX_MIN_TEMPERATURE - 40
+	weather_temperature = ICEBOX_MIN_TEMPERATURE
 	// snowstorms temperature ignores any clothing insulation
 	weather_flags = (WEATHER_MOBS | WEATHER_BAROMETER | WEATHER_TEMPERATURE_BYPASS_CLOTHING | WEATHER_STRICT_ALERT)
 

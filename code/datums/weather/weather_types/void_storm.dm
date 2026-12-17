@@ -22,6 +22,8 @@
 
 	weather_flags = (WEATHER_INDOORS | WEATHER_BAROMETER | WEATHER_ENDLESS)
 
+	weather_temperature = TCMB
+
 	/// List of areas that were once impacted areas but are not anymore. Used for updating the weather overlay based whether the ascended heretic is in the area.
 	var/list/former_impacted_areas = list()
 
@@ -31,13 +33,13 @@
 		return FALSE
 
 /datum/weather/void_storm/weather_act_mob(mob/living/victim)
+	. = ..()
 	var/need_mob_update = FALSE
-	victim.adjustFireLoss(1, updating_health = FALSE)
-	victim.adjustOxyLoss(rand(1, 3), updating_health = FALSE)
+	need_mob_update = victim.adjustFireLoss(1, updating_health = FALSE)
+	need_mob_update = victim.adjustOxyLoss(rand(1, 3), updating_health = FALSE)
 	if(need_mob_update)
 		victim.updatehealth()
 	victim.adjust_eye_blur(rand(0 SECONDS, 2 SECONDS))
-	victim.adjust_body_temperature(-4 KELVIN)
 
 // Goes through former_impacted_areas and sets the overlay of each back to the telegraph overlay, to indicate the ascended heretic is no longer in that area.
 /datum/weather/void_storm/update_areas()
