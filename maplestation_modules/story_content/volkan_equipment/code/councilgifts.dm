@@ -37,15 +37,20 @@
 	greyscale_config_inhand_right = /datum/greyscale_config/umbrella_inhand_right
 	greyscale_colors = "#dddddd"
 	/// If the item should be assigned a random color
-	var/random_color = TRUE
+	random_color = TRUE
 	/// List of possible colors, christmas edition!!
-	var/static/list/umbrella_colors = list(
+	var/static/list/christmas_umbrella_colors = list(
 		COLOR_RED,
 		COLOR_GREEN,
 		COLOR_WHITE
 	)
 	flags_1 = IS_PLAYER_COLORABLE_1
 
+//this feels hacky but its the only way I can think of to overide the default colors. yes this does mean it overides the colors twice.
+/obj/item/umbrella/pocketed/Initialize(mapload)
+	. = ..()
+	if(random_color)
+		set_greyscale(colors = list(pick(christmas_umbrella_colors)))
 
 /obj/item/umbrella/pocketed/Initialize(mapload)
 	. = ..()
