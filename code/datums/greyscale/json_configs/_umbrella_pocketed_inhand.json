@@ -1,5 +1,5 @@
 {
-	"umbrella_closed": [
+	"umbrella_pockets_closed": [
 		{
 			"type": "icon_state",
 			"icon_state": "umbrella_pockets_closed",
@@ -7,7 +7,7 @@
 			"color_ids": [ 1 ]
 		}
 	],
-	"umbrella_on": [
+	"umbrella_pockets_on": [
 		{
 			"type": "icon_state",
 			"icon_state": "umbrella_pockets_handle",
@@ -20,7 +20,7 @@
 			"color_ids": [ 1 ]
 		}
 	],
-	"umbrella_on_BACK": [
+	"umbrella_pockets_on_BACK": [
 		{
 			"type": "icon_state",
 			"icon_state": "umbrella_pockets_on_BACK",
