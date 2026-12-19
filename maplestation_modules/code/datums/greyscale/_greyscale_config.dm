@@ -63,17 +63,17 @@
 /datum/greyscale_config/umbrella_pocketed
 	name = "Umbrella"
 	icon_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas.dmi'
-	json_config = 'code/datums/greyscale/json_configs/_umbrella.json'
+	json_config = 'code/datums/greyscale/json_configs/_umbrella_pocketed.json'
 
 /datum/greyscale_config/umbrella_pocketed_inhand_left
 	name = "Held Umbrella, Left, Closed"
 	icon_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_lh.dmi'
-	json_config = 'code/datums/greyscale/json_configs/_umbrella_inhand.json'
+	json_config = 'code/datums/greyscale/json_configs/_umbrella_pocketed_inhand.json'
 
 /datum/greyscale_config/umbrella_pocketed_inhand_right
 	name = "Held Umbrella, Right, Closed"
 	icon_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_rh.dmi'
-	json_config = 'code/datums/greyscale/json_configs/_umbrella_inhand.json'
+	json_config = 'code/datums/greyscale/json_configs/_umbrella_pocketed_inhand.json'
 
 
 /datum/greyscale_config/sweet_bow

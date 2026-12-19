@@ -1,0 +1,28 @@
+{
+	"umbrella_on": [
+		{
+			"type": "icon_state",
+			"icon_state": "umbrella_pocketed_on_handle",
+			"blend_mode": "overlay"
+		},
+		{
+			"type": "icon_state",
+			"icon_state": "umbrella_pocketed_on",
+			"blend_mode": "overlay",
+			"color_ids": [ 1 ]
+		}
+	],
+	"umbrella": [
+		{
+			"type": "icon_state",
+			"icon_state": "umbrella_pocketed_handle",
+			"blend_mode": "overlay"
+		},
+		{
+			"type": "icon_state",
+			"icon_state": "umbrella_pocketed",
+			"blend_mode": "overlay",
+			"color_ids": [ 1 ]
+		}
+	]
+}
