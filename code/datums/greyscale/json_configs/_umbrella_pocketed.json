@@ -2,12 +2,12 @@
 	"umbrella_on": [
 		{
 			"type": "icon_state",
-			"icon_state": "umbrella_pocketed_on_handle",
+			"icon_state": "umbrella_pockets_on_handle",
 			"blend_mode": "overlay"
 		},
 		{
 			"type": "icon_state",
-			"icon_state": "umbrella_pocketed_on",
+			"icon_state": "umbrella_pockets_on",
 			"blend_mode": "overlay",
 			"color_ids": [ 1 ]
 		}
@@ -15,12 +15,12 @@
 	"umbrella": [
 		{
 			"type": "icon_state",
-			"icon_state": "umbrella_pocketed_handle",
+			"icon_state": "umbrella_pockets_handle",
 			"blend_mode": "overlay"
 		},
 		{
 			"type": "icon_state",
-			"icon_state": "umbrella_pocketed",
+			"icon_state": "umbrella_pockets",
 			"blend_mode": "overlay",
 			"color_ids": [ 1 ]
 		}
