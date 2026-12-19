@@ -24,7 +24,7 @@
 	name = "Umbrella with pockets"
 	desc = "A very thick, high quality umbrella with pockets. Yes, it has pockets. The pockets zips up so your stuff doesn't fall out! It has a small metallic tag on the inside that says 'MERRY CHRISTMAS by CaLE'"
 	icon = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas.dmi'
-	icon_state = "/obj/item/umbrella_pockets"
+	icon_state = "umbrella_pockets"
 	inhand_icon_state = "umbrella_pockets_closed"
 	lefthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_lh.dmi'
 	righthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_rh.dmi'
@@ -51,9 +51,6 @@
 	. = ..()
 	if(random_color)
 		set_greyscale(colors = list(pick(christmas_umbrella_colors)))
-
-/obj/item/umbrella/pocketed/Initialize(mapload)
-	. = ..()
 	create_storage(storage_type = /datum/storage/pockets/pocket_umbrella)
 
 
