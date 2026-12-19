@@ -8,13 +8,28 @@ import {
   Stack,
 } from 'tgui-core/components';
 import { toFixed } from 'tgui-core/math';
+import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { RADIO_CHANNELS } from '../constants';
 import { Window } from '../layouts';
 
+type RadioData = {
+  freqlock: number;
+  frequency: number;
+  minFrequency: number;
+  maxFrequency: number;
+  listening: BooleanLike;
+  broadcasting: BooleanLike;
+  command: BooleanLike;
+  useCommand: BooleanLike;
+  subspace: BooleanLike;
+  subspaceSwitchable: BooleanLike;
+  channels: string[];
+};
+
 export const Radio = (props) => {
-  const { act, data } = useBackend();
+  const { act, data } = useBackend<RadioData>();
   const {
     freqlock,
     frequency,
@@ -55,7 +70,7 @@ export const Radio = (props) => {
                 </Box>
               )) || (
                 <NumberInput
-                  animate
+                  animated
                   tickWhileDragging
                   unit="kHz"
                   step={0.2}
