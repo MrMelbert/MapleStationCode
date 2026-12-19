@@ -61,6 +61,7 @@
 /obj/machinery/rnd/experimentor/proc/generate_valid_items_and_item_reactions()
 	var/static/list/banned_typecache = typecacheof(list(
 		/obj/item/stock_parts/power_store/cell/infinite,
+		/obj/item/stock_parts/power_store/cell/ethereal, // Non-module change: this file was split upstream, this change from a later commit will need to be replicated if split here
 		/obj/item/grenade/chem_grenade/tuberculosis
 	))
 

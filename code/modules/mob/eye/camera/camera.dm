@@ -65,7 +65,6 @@
 
 	if(use_visibility)
 		update_visibility()
-	update_parallax_contents()
 	update_cameras()
 
 /// Updates the list of cameras near the camera eye object, also updating lights if those are on
@@ -122,7 +121,7 @@
 	SHOULD_CALL_PARENT(TRUE)
 
 	if(use_visibility)
-		GLOB.cameranet.visibility(src)
+		SScameras.update_eye_chunk(src)
 
 /mob/eye/camera/zMove(dir, turf/target, z_move_flags = NONE, recursions_left = 1, list/falling_movs)
 	. = ..()

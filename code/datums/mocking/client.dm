@@ -51,3 +51,6 @@
 
 /datum/client_interface/proc/update_ambience_pref()
 	return
+
+/datum/client_interface/proc/update_parallax_prefs()
+	return
