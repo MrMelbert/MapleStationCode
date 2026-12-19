@@ -22,7 +22,7 @@
 
 /obj/item/umbrella/pocketed
 	name = "Umbrella with pockets"
-	desc = "A very thick, high quality umbrella with pockets. Yes, it has pockets. The pockets zips up so your stuff doesn't fall out! It has a small metallic tag on the inside that says 'MERRY CHRISTMAS by CaLE'"
+	desc = "A very thick, high quality umbrella with pockets. Yes, it has pockets. The pockets zip up so your stuff doesn't fall out! It also has a fancy dampened spring system along with sturdy metal ribs that allows it to hold objects without it bending. It has a small metallic tag on the inside that says 'MERRY CHRISTMAS BY CaLE'"
 	icon = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas.dmi'
 	icon_state = "umbrella_pockets"
 	post_init_icon_state = null
