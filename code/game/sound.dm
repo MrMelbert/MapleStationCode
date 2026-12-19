@@ -207,7 +207,7 @@
 	set waitfor = FALSE
 	UNTIL(SSticker.login_music) //wait for SSticker init to set the login music
 
-	var/volume = prefs.read_preference(/datum/preference/numeric/volume/sound_lobby_volume) * volume_multiplier
+	var/volume = prefs.read_preference(/datum/preference/numeric/volume/sound_lobby_volume) * 0.5 * volume_multiplier
 	if(volume > 0 && !CONFIG_GET(flag/disallow_title_music))
 		SEND_SOUND(src, sound(SSticker.login_music, repeat = 0, wait = 0, volume = volume, channel = CHANNEL_LOBBYMUSIC)) // MAD JAMS
 		for(var/atom/movable/screen/lobby_music/text in mob.hud_used?.static_inventory)
@@ -225,13 +225,13 @@
 /mob/living/silicon/ai/get_hearing_relay(atom/source)
 	return eyeobj
 
-/mob/camera/ai_eye/proc/has_nearby_radio(turf/turf_source)
+/mob/eye/camera/ai/proc/has_nearby_radio(turf/turf_source)
 	for(var/obj/item/radio/intercom/radio in dview(5, turf_source))
 		if(radio.is_on_and_listening())
 			return TRUE
 	return FALSE
 
-/mob/camera/ai_eye/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/sound_to_use, max_distance, falloff_distance, distance_multiplier, use_reverb)
+/mob/eye/camera/ai/playsound_local(turf/turf_source, soundin, vol, vary, frequency, falloff_exponent, channel, pressure_affected, sound/sound_to_use, max_distance, falloff_distance, distance_multiplier, use_reverb)
 	if(client)
 		// cameras shouldn't *have* clients, but just in case..?
 		return ..()

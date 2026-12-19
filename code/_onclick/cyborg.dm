@@ -78,7 +78,7 @@
 
 		// cyborgs are prohibited from using storage items so we can I think safely remove (A.loc in contents)
 		if(A == loc || (A in loc) || (A in contents))
-			W.melee_attack_chain(src, A, params)
+			W.melee_attack_chain(src, A, modifiers)
 			return
 
 		if(!isturf(loc))
@@ -86,7 +86,7 @@
 
 		// cyborg rightclick code, allowing borgos to use weapons at range
 		if(CanReach(A,W))
-			W.melee_attack_chain(src, A, params)
+			W.melee_attack_chain(src, A, modifiers)
 			return
 		else if(isturf(A) || isturf(A.loc))
 			A.base_ranged_item_interaction(src, W, modifiers)
@@ -157,6 +157,24 @@
 /obj/machinery/power/apc/attack_robot_secondary(mob/living/silicon/user, list/modifiers)
 	if(get_dist(src, user) <= user.interaction_range && !(user.control_disabled))
 		return attack_ai_secondary(user, modifiers)
+	else
+		..()
+
+/obj/machinery/airalarm/BorgCtrlClick(mob/living/silicon/robot/user) // cycles air alarm modes. Forwards to AI code
+	if(get_dist(src, user) <= user.interaction_range && !(user.control_disabled))
+		AICtrlClick(user)
+	else
+		..()
+
+/obj/machinery/airalarm/BorgShiftClick(mob/living/silicon/robot/user)
+	if(get_dist(src, user) <= user.interaction_range && !(user.control_disabled))
+		AIShiftClick(user)
+	else
+		..()
+
+/obj/machinery/airalarm/borg_click_alt(mob/living/silicon/robot/user)
+	if(get_dist(src, user) <= user.interaction_range && !(user.control_disabled))
+		ai_click_alt(user)
 	else
 		..()
 

@@ -30,6 +30,16 @@
 	)
 	species_exception = list(/datum/species/golem)
 	armor_type = /datum/armor/suit_apron
+	supports_variations_flags = CLOTHING_DIGITIGRADE_MASK
+	item_flags = CAN_BE_OVERSLOT
+
+/obj/item/clothing/suit/apron/Initialize(mapload)
+	. = ..()
+	create_storage(storage_type = /datum/storage/coatpocket)
+
+/obj/item/clothing/suit/apron/generate_digitigrade_icons(icon/base_icon, greyscale_colors)
+	var/icon/legs = icon(SSgreyscale.GetColoredIconByType(/datum/greyscale_config/digitigrade, greyscale_colors), "apron_worn")
+	return replace_icon_legs(base_icon, legs)
 
 /datum/armor/suit_apron
 	bio = 50
@@ -65,6 +75,10 @@
 /obj/item/clothing/suit/apron/overalls/grey
 	greyscale_colors = COLOR_JOB_DEFAULT
 	icon_state = "/obj/item/clothing/suit/apron/overalls/grey"
+
+/obj/item/clothing/suit/apron/overalls/scientist
+	greyscale_colors = COLOR_JOB_SCI_GENERIC
+
 //Captain
 /obj/item/clothing/suit/jacket/capjacket
 	name = "captain's parade jacket"
@@ -80,6 +94,7 @@
 	strip_delay = 60
 	equip_delay_other = 40
 	max_integrity = 250
+	pocket_slots = 3
 
 /obj/item/clothing/suit/jacket/capjacket/Initialize(mapload)
 	. = ..()
@@ -102,6 +117,8 @@
 	)
 	toggle_noun = "sleeves"
 	species_exception = list(/datum/species/golem)
+	pocket_slots = 3
+	item_flags = CAN_BE_OVERSLOT
 
 //Cook
 /datum/armor/toggle_chef
@@ -183,17 +200,20 @@
 	inhand_icon_state = null
 	blood_overlay_type = "armor"
 	allowed = list(
+		/obj/item/crowbar/power,
 		/obj/item/fireaxe/metal_h2_axe,
 		/obj/item/flashlight,
+		/obj/item/gun/ballistic/rifle/boltaction/pipegun/prime,
 		/obj/item/radio,
 		/obj/item/storage/bag/construction,
+		/obj/item/storage/belt/chest_pouch,
+		/obj/item/t_scanner,
 		/obj/item/tank/internals/emergency_oxygen,
 		/obj/item/tank/internals/plasmaman,
-		/obj/item/t_scanner,
-		/obj/item/gun/ballistic/rifle/boltaction/pipegun/prime,
 	)
 	resistance_flags = NONE
 	species_exception = list(/datum/species/golem)
+	item_flags = CAN_BE_OVERSLOT
 
 /obj/item/clothing/suit/hazardvest/worn_overlays(mutable_appearance/standing, isinhands, icon_file)
 	. = ..()
@@ -216,6 +236,7 @@
 	blood_overlay_type = "coat"
 	body_parts_covered = CHEST|ARMS
 	species_exception = list(/datum/species/golem)
+	item_flags = CAN_BE_OVERSLOT
 
 /obj/item/clothing/suit/toggle/lawyer/purple
 	name = "purple formal suit jacket"
@@ -247,6 +268,7 @@
 		/obj/item/storage/bag/mail,
 		/obj/item/universal_scanner,
 	)
+	item_flags = CAN_BE_OVERSLOT
 
 // Quartermaster
 
@@ -294,6 +316,7 @@
 	greyscale_config_worn = /datum/greyscale_config/suspenders/worn
 	greyscale_colors = "#972A2A"
 	flags_1 = IS_PLAYER_COLORABLE_1
+	item_flags = CAN_BE_OVERSLOT
 
 //Security
 /obj/item/clothing/suit/jacket/officer/blue
@@ -424,6 +447,7 @@
 	armor_type = /datum/armor/atmos_overalls
 	species_exception = list(/datum/species/golem)
 	supports_variations_flags = CLOTHING_DIGITIGRADE_MASK
+	item_flags = CAN_BE_OVERSLOT
 	allowed = list(
 		/obj/item/analyzer,
 		/obj/item/construction/rcd,
@@ -434,7 +458,16 @@
 		/obj/item/tank/internals/emergency_oxygen,
 		/obj/item/tank/internals/plasmaman,
 		/obj/item/extinguisher,
+		/obj/item/crowbar/power,
 	)
+
+/obj/item/clothing/suit/atmos_overalls/Initialize(mapload)
+	. = ..()
+	create_storage(storage_type = /datum/storage/coatpocket)
+
+/obj/item/clothing/suit/atmos_overalls/generate_digitigrade_icons(icon/base_icon, greyscale_colors)
+	var/icon/legs = icon(SSgreyscale.GetColoredIconByType(/datum/greyscale_config/digitigrade, greyscale_colors), "apron_worn")
+	return replace_icon_legs(base_icon, legs)
 
 /datum/armor/atmos_overalls
 	fire = 100

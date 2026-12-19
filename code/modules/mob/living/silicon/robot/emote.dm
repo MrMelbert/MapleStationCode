@@ -1,6 +1,7 @@
 /datum/emote/silicon
 	trait_required = TRAIT_SILICON_EMOTES_ALLOWED
 	emote_type = EMOTE_AUDIBLE
+	stat_allowed = SOFT_CRIT
 
 /datum/emote/silicon/boop
 	key = "boop"
@@ -63,6 +64,7 @@
 	message = "blares an alarm!"
 	emote_type = EMOTE_AUDIBLE
 	sound = 'sound/machines/warning-buzzer.ogg'
+	emote_range = DEFAULT_MESSAGE_RANGE * 2
 
 /datum/emote/silicon/slowclap
 	key = "slowclap"

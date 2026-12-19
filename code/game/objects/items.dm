@@ -25,6 +25,8 @@
 
 	///Icon file for mob worn overlays.
 	var/icon/worn_icon
+	///Icon file used in occasional cases where the item must be mirrored
+	var/mirror_icon
 	///Icon state for mob worn overlays, if null the normal icon_state will be used.
 	var/worn_icon_state
 	///Icon state for the belt overlay, if null the normal icon_state will be used.
@@ -238,6 +240,9 @@
 	/// Do we apply a click cooldown when resisting this object if it is restraining them?
 	var/resist_cooldown = CLICK_CD_BREAKOUT
 
+	/// Where it is worn when worn, like flavor wise. A string, like "waist" or "ears".
+	var/wear_loc
+
 /obj/item/Initialize(mapload)
 	if(attack_verb_continuous)
 		attack_verb_continuous = string_list(attack_verb_continuous)
@@ -447,6 +452,8 @@
 		.["insulated"] = "It is made from a robust electrical insulator and will block any electricity passing through it!"
 	else if (siemens_coefficient <= 0.5)
 		.["partially insulated"] = "It is made from a poor insulator that will dampen (but not fully block) electric shocks passing through it."
+	if(item_flags & CAN_BE_OVERSLOT)
+		.["form-fitting"] = "It does not block MODsuits from deploying when worn."
 
 	if(resistance_flags & INDESTRUCTIBLE)
 		.["indestructible"] = "It is extremely robust! It'll probably withstand anything that could happen to it!"
@@ -561,7 +568,10 @@
 		else if(main_weapon_examine)
 			// you can intuit a good weapon is a good thrown weapon, only report otherwise if it's significant
 			if(abs(force - throwforce) >= 10 && main_weapon_examine != thrown_weapon_examine)
-				return_message += ", but is [thrown_weapon_examine] when thrown"
+				if(throwforce < 20)
+					return_message += ", but is [thrown_weapon_examine] when thrown"
+				else
+					return_message += ", while being [thrown_weapon_examine] when thrown"
 
 		else
 			return_message = "that can be used as \a [thrown_weapon_examine] thrown weapon"
@@ -849,7 +859,7 @@
 	SHOULD_CALL_PARENT(TRUE)
 
 	if(ishuman(user) && (supports_variations_flags & CLOTHING_DIGITIGRADE_FILTER) && (slot & slot_flags))
-		RegisterSignal(user, COMSIG_ATOM_DIR_CHANGE, PROC_REF(update_dir), override = TRUE)
+		RegisterSignal(user, COMSIG_ATOM_POST_DIR_CHANGE, PROC_REF(update_dir), override = TRUE)
 	return TRUE
 
 /**
@@ -1861,8 +1871,8 @@
 /// TODO: make this its own thing (/datum/advanced_filter)
 /obj/item/proc/update_dir(mob/living/carbon/human/source, dir, newdir)
 	SIGNAL_HANDLER
-	// if(dir == newdir)
-	// 	return
+	if(dir == newdir)
+		return
 	if(!istype(source) || !(source.bodyshape & BODYSHAPE_DIGITIGRADE))
 		return
 

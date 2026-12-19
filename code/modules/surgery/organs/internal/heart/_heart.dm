@@ -127,7 +127,7 @@
 	return beating
 
 /obj/item/organ/heart/get_status_appendix(advanced, add_tooltips)
-	var/bpm = get_heart_rate()
+	var/bpm = get_perceived_heart_rate()
 	. = "[IS_ORGANIC_ORGAN(src) ? "Heart" : "Pulse"] rate: [bpm]" + span_slightly_smaller("bpm")
 	if(bpm <= SLOW_HEARTBEAT_THRESHOLD || bpm >= FAST_HEARTBEAT_THRESHOLD)
 		. = span_alert(.)
@@ -299,6 +299,13 @@
 
 	return max(0, round(final_amount, 1))
 
+/// Gets what a person would see as the heart rate, used for things that fake a non-beating heart like fakedeath
+/obj/item/organ/heart/proc/get_perceived_heart_rate()
+	if(HAS_TRAIT(owner, TRAIT_FAKEDEATH))
+		return 0
+
+	return get_heart_rate()
+
 /// Returns the strength of the heart as a multiplier (0 to 1+)
 /obj/item/organ/heart/proc/get_heart_strength()
 	if(!is_beating() || isnull(owner))
@@ -364,6 +371,8 @@
 	return rand(7, 9) * 10
 
 /mob/living/carbon/human/get_bpm()
+	if(HAS_TRAIT(src, TRAIT_FAKEDEATH))
+		return 0
 	var/obj/item/organ/heart/heart = get_organ_by_type(/obj/item/organ/heart)
 	return heart?.last_bpm || 0
 
@@ -397,6 +406,8 @@
 
 /// Returns the mob's blood pressure range (calculated from average bp with some variance) as a list/tuple of (diastolic pressure, systolic pressure)
 /mob/living/proc/get_bp_range()
+	if(HAS_TRAIT(src, TRAIT_FAKEDEATH))
+		return list(0, 0)
 	var/avg_blood_pressure = get_bp()
 	var/avg_pulse_pressure = get_pp()
 
@@ -412,7 +423,7 @@
 		return ""
 
 	var/bpm_msg = ""
-	var/bpm = get_heart_rate()
+	var/bpm = get_perceived_heart_rate()
 	if(bpm <= 0)
 		bpm_msg = span_boldwarning("You don't feel your heart beating!")
 	else if(bpm < SLOW_HEARTBEAT_THRESHOLD)
@@ -557,3 +568,68 @@
 		owner.heal_overall_damage(brute = 15, burn = 15, required_bodytype = BODYTYPE_ORGANIC)
 		if(owner.reagents.get_reagent_amount(/datum/reagent/medicine/ephedrine) < 20)
 			owner.reagents.add_reagent(/datum/reagent/medicine/ephedrine, 10)
+
+/// An improved version of the organic heart, with more health and more "keeping you alive" potential
+/obj/item/organ/heart/evolved
+	name = "evolved heart"
+	desc = "It beats ever strong."
+	// icon_state = "heart-evolved-on"
+	// base_icon_state = "heart-evolved"
+	icon_state = "demon_heart-on"
+	base_icon_state = "demon_heart"
+	maxHealth = STANDARD_ORGAN_THRESHOLD * 1.2
+	/// Chance to heal per on_life
+	var/healing_probability = 10
+	/// Base healing we receive per tick at 0 damage and for standard versions
+	var/base_healing = 1
+
+/obj/item/organ/heart/evolved/on_life(seconds_per_tick)
+	. = ..()
+
+	if(prob(healing_probability * seconds_per_tick))
+		var/damage_to_heal = base_healing * ((maxHealth - damage) / initial(maxHealth)) * seconds_per_tick
+		owner.heal_overall_damage(damage_to_heal, damage_to_heal, required_bodytype = BODYTYPE_ORGANIC)
+
+		if(owner.stat == HARD_CRIT && !owner.has_reagent(/datum/reagent/medicine/atropine, 5))
+			owner.reagents.add_reagent(/datum/reagent/medicine/atropine, 1 * seconds_per_tick)
+
+/// A weaker evolved heart, but can block magic in exchange for our organs health!
+/obj/item/organ/heart/evolved/sacred
+	name = "sacred heart"
+	desc = "Your foul magics stand no chance against the power of LOVE!!!"
+
+	// icon_state = "heart-sacred-on"
+	// base_icon_state = "heart-sacred"
+
+	healing_probability = 5
+	base_healing = 0.5
+	// How much damage each magic block deals to us
+	var/damage_per_block = 50
+
+/obj/item/organ/heart/evolved/sacred/on_life(seconds_per_tick)
+	. = ..()
+
+	if(IS_CULTIST(owner))
+		owner.reagents.add_reagent(/datum/reagent/water/holywater, 5 * seconds_per_tick)
+
+/obj/item/organ/heart/evolved/sacred/on_mob_insert(mob/living/carbon/receiver, special, movement_flags)
+	. = ..()
+
+	receiver.AddComponent(/datum/component/anti_magic, block_magic = CALLBACK(src, PROC_REF(on_blocked)), check_blocking = CALLBACK(src, PROC_REF(check_block)))
+
+/obj/item/organ/heart/evolved/sacred/on_mob_remove(mob/living/carbon/organ_owner, special, movement_flags)
+	. = ..()
+
+	qdel(organ_owner.GetComponent(/datum/component/anti_magic))
+
+/// When we blocked damage, do PAIN on us
+/obj/item/organ/heart/evolved/sacred/proc/on_blocked()
+	apply_organ_damage(damage_per_block)
+	owner.vomit(VOMIT_CATEGORY_BLOOD)
+	playsound(owner, 'sound/health/slowbeat.ogg', 80)
+
+/// We don't block magic if it would kill our heart
+/obj/item/organ/heart/evolved/sacred/proc/check_block()
+	if(maxHealth - damage <= damage_per_block)
+		return FALSE
+	return TRUE

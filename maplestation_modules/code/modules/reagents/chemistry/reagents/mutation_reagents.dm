@@ -16,3 +16,11 @@
 	race = /datum/species/skrell
 	taste_description = "calamari"
 	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
+
+/datum/reagent/mutationtoxin/ornithid
+	name = "Ornithid Mutation Toxin"
+	description = "A light toxin."
+	color = "#5EFF3B" //RGB: 94, 255, 59
+	race = /datum/species/ornithid
+	taste_description = "flour, but lighter"
+	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED

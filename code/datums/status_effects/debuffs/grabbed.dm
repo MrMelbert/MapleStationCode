@@ -104,13 +104,14 @@
 
 /datum/status_effect/grabbing/Destroy()
 	paired_effect = null
-	UnregisterSignal(hand, list(
-		COMSIG_QDELETING,
-		COMSIG_ITEM_INTERACTING_WITH_ATOM_SECONDARY,
-		COMSIG_ITEM_INTERACTING_WITH_ATOM,
-		COMSIG_RANGED_ITEM_INTERACTING_WITH_ATOM,
-		COMSIG_RANGED_ITEM_INTERACTING_WITH_ATOM_SECONDARY,
-	))
+	if(!isnull(hand))
+		UnregisterSignal(hand, list(
+			COMSIG_QDELETING,
+			COMSIG_ITEM_INTERACTING_WITH_ATOM_SECONDARY,
+			COMSIG_ITEM_INTERACTING_WITH_ATOM,
+			COMSIG_RANGED_ITEM_INTERACTING_WITH_ATOM,
+			COMSIG_RANGED_ITEM_INTERACTING_WITH_ATOM_SECONDARY,
+		))
 	if(!QDELETED(hand))
 		qdel(hand)
 	hand = null
@@ -623,7 +624,7 @@
 	var/forwards_dir = REVERSE_DIR(grabbing_us.dir)
 	if(!(hitting_projectile.dir & forwards_dir))
 		return NONE
-	if(prob(33 * (owner.mob_size + 1)))
+	if(!prob(40 * owner.mob_size))
 		return NONE
 
 	owner.bullet_act(hitting_projectile, def_zone, piercing_hit)

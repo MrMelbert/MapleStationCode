@@ -261,7 +261,7 @@
 	playsound(src, SFX_SHATTER, 50, TRUE)
 	return ..()
 
-/obj/machinery/smartfridge/attackby(obj/item/weapon, mob/living/user, params)
+/obj/machinery/smartfridge/attackby(obj/item/weapon, mob/living/user, list/modifiers, list/attack_modifiers)
 	if(!machine_stat)
 		var/shown_contents_length = visible_items()
 		if(shown_contents_length >= max_n_of_items)
@@ -678,7 +678,7 @@
 	var/repair_rate = 0
 
 /obj/machinery/smartfridge/organ/accept_check(obj/item/O)
-	return (isorgan(O) || isbodypart(O))
+	return (isorgan(O) || isbodypart(O) || istype(O, /obj/item/food/meat/slab))
 
 /obj/machinery/smartfridge/organ/load(obj/item/item, mob/user)
 	. = ..()

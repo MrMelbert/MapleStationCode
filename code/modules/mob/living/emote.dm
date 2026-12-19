@@ -79,7 +79,7 @@
 /datum/emote/living/cough/can_run_emote(mob/user, status_check = TRUE , intentional)
 	return !HAS_TRAIT(user, TRAIT_SOOTHED_THROAT) && ..()
 
-/datum/emote/living/sneeze/get_sound(mob/living/carbon/human/user)
+/datum/emote/living/cough/get_sound(mob/living/carbon/human/user)
 	if(!istype(user))
 		return
 	return user.dna.species.get_cough_sound(user)
@@ -381,6 +381,7 @@
 	message_mime = "acts out a scream!"
 	emote_type = EMOTE_VISIBLE | EMOTE_AUDIBLE
 	mob_type_blacklist_typecache = list(/mob/living/carbon/human) //Humans get specialized scream.
+	emote_range = DEFAULT_MESSAGE_RANGE * 2
 
 /datum/emote/living/scream/select_message_type(mob/user, message, intentional)
 	. = ..()

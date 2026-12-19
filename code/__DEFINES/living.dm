@@ -44,6 +44,8 @@
 #define COMSIG_LIVING_CAN_ALLOW_THROUGH "living_can_allow_through"
 	#define COMPONENT_LIVING_PASSABLE (1<<0)
 
+#define COMSIG_LIVING_COMBAT_MODE_CHANGE "living_combat_mode_change"
+
 /// Send when sharing body temperature to breath
 #define COMSIG_HUMAN_ON_HANDLE_BREATH_TEMPERATURE "human_on_handle_breath_temperature"
 	/// Stops further processing
@@ -60,6 +62,9 @@
 #define COMSIG_LIVING_PINNED_BY "living_pinned_by"
 /// Living mob is being unpinned by some movable (source = the movable doing the unpinning, atom/movable/unpinning)
 #define COMSIG_LIVING_UNPINNED_BY "living_unpinned_by"
+
+/// Sent when a carbon's clothes are examined
+#define COMSIG_CARBON_CLOTHING_EXAMINE "carbon_clothing_examine"
 
 /// Various lists of body zones affected by pain.
 
@@ -271,3 +276,6 @@
 #define IS_PHYSICAL_DAMAGE(damage_type) (damage_type == BRUTE || damage_type == BURN)
 /// Damtype is intended to disable rather than kill
 #define IS_DISABLING_DAMAGE(damage_type) (damage_type == STAMINA || damage_type == PAIN)
+
+/// Applies to weapons or mobs if it relies on positioning/facing in some way, so we should be careful with combat locks
+#define TRAIT_DIRECTION_IS_IMPORTANT "position_based_weapon"

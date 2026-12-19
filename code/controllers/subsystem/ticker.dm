@@ -14,7 +14,11 @@ SUBSYSTEM_DEF(ticker)
 	/// or a "round-ending" event, like summoning Nar'Sie, a blob victory, the nuke going off, etc. ([FORCE_END_ROUND])
 	var/force_ending = END_ROUND_AS_NORMAL
 	/// If TRUE, there is no lobby phase, the game starts immediately.
+	#ifdef AUTOSTART_GAME
+	var/start_immediately = TRUE
+	#else
 	var/start_immediately = FALSE
+	#endif
 	/// Boolean to track and check if our subsystem setup is done.
 	var/setup_done = FALSE
 
@@ -783,7 +787,7 @@ SUBSYSTEM_DEF(ticker)
 		if(STATION_NUKED)
 			// There was a blob on board, guess it was nuked to stop it
 			if(length(GLOB.overminds))
-				for(var/mob/camera/blob/overmind as anything in GLOB.overminds)
+				for(var/mob/eye/blob/overmind as anything in GLOB.overminds)
 					if(overmind.max_count < overmind.announcement_size)
 						continue
 
@@ -906,11 +910,27 @@ SUBSYSTEM_DEF(ticker)
 		return
 
 	login_music = new_music
-	login_length = rustg_sound_length(new_music) || 1500 // default to 2.5 minutes if we can't get the length
-	var/list/music_file_components = splittext(new_music, "/")
-	var/music_file_name = length(music_file_components) && music_file_components[length(music_file_components)] || new_music
-	var/list/music_name_components = splittext(music_file_name, "+")
-	var/music_name = length(music_name_components) && music_name_components[length(music_name_components)] || music_file_name
+
+	var/music_name
+	// consult track datums for information
+	for(var/datum/track/preset/existing_track as anything in subtypesof(/datum/track/preset))
+		if(new_music != "[existing_track::song_path]")
+			continue
+		music_name = existing_track::song_name
+		login_length = existing_track::song_length
+		break
+
+	// if no track is found: get sound length programatically
+	if(!login_length)
+		login_length = rustg_sound_length(new_music) || (2.5 MINUTES) // default to 2.5 minutes if we can't get the length
+
+	// if no track is found: get the name from the file path
+	if(!music_name)
+		var/list/music_file_components = splittext(new_music, "/")
+		var/music_file_name = length(music_file_components) && music_file_components[length(music_file_components)] || new_music
+		var/list/music_name_components = splittext(music_file_name, "+")
+		music_name = length(music_name_components) && music_name_components[length(music_name_components)] || music_file_name
+
 	SStitle.update_music_text(music_name)
 
 #undef ROUND_START_MUSIC_LIST

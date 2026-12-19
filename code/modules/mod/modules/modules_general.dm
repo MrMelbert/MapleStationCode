@@ -45,7 +45,7 @@
 		UnregisterSignal(suit, COMSIG_ITEM_PRE_UNEQUIP)
 
 /obj/item/mod/module/storage/proc/on_suit_unequip(obj/item/source, force, atom/newloc, no_move, invdrop, silent)
-	if(QDELETED(source) || !mod.wearer || newloc == mod.wearer || !mod.wearer.s_store)
+	if(QDELETED(source) || !invdrop || !mod.wearer || newloc == mod.wearer || !mod.wearer.s_store)
 		return
 	if(!atom_storage?.attempt_insert(mod.wearer.s_store, mod.wearer, override = TRUE))
 		balloon_alert(mod.wearer, "storage failed!")
@@ -583,10 +583,10 @@
 
 /obj/item/mod/module/thermal_regulator/on_active_process(seconds_per_tick)
 	var/mob/living/user = mod.wearer
-	if(user.body_temperature < temperature_setting)
-		user.adjust_body_temperature(min(-1 KELVIN, (temperature_setting - user.body_temperature) * 0.08) * seconds_per_tick, max_temp = temperature_setting)
-	else if(user.body_temperature > temperature_setting)
-		user.adjust_body_temperature(max(1 KELVIN, (temperature_setting - user.body_temperature) * 0.08) * seconds_per_tick, min_temp = temperature_setting)
+	if(user.body_temperature > temperature_setting)
+		user.adjust_body_temperature(min(-1 KELVIN, (temperature_setting - user.body_temperature) * 0.08) * seconds_per_tick, min_temp = temperature_setting)
+	else if(user.body_temperature < temperature_setting)
+		user.adjust_body_temperature(max(1 KELVIN, (user.body_temperature - temperature_setting) * 0.08) * seconds_per_tick, max_temp = temperature_setting)
 
 ///DNA Lock - Prevents people without the set DNA from activating the suit.
 /obj/item/mod/module/dna_lock

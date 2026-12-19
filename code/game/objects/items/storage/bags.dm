@@ -389,6 +389,7 @@
 	atom_storage.insert_preposition = "on"
 	atom_storage.max_slots = 8
 	atom_storage.max_total_storage = 16
+	atom_storage.storage_sound = 'maplestation_modules/sound/items/drop/food.ogg'
 
 /obj/item/storage/bag/tray/attack(mob/living/M, mob/living/user)
 	. = ..()
@@ -500,6 +501,7 @@
 		/obj/item/reagent_containers/cup/tube,
 		/obj/item/reagent_containers/hypospray/medipen,
 		/obj/item/reagent_containers/syringe,
+		/obj/item/food/meat/slab,
 	))
 
 /*
@@ -560,6 +562,7 @@
 		/obj/item/stack/ore/bluespace_crystal,
 		/obj/item/stock_parts,
 		/obj/item/wallframe/camera,
+		/obj/item/stack/sheet,
 	))
 
 /obj/item/storage/bag/harpoon_quiver

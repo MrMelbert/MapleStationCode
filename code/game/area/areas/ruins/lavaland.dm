@@ -8,7 +8,7 @@
 
 /area/ruin/powered/clownplanet
 	name = "\improper Clown Biodome"
-	ambientsounds = list('sound/ambience/clown.ogg')
+	ambientsounds = list('sound/music/lobby_music/clown.ogg')
 
 /area/ruin/unpowered/gaia
 	name = "\improper Patch of Eden"
@@ -43,6 +43,7 @@
 /area/ruin/unpowered/cultaltar
 	name = "\improper Cult Altar"
 	area_flags = CULT_PERMITTED
+	area_flags_mapping = NONE
 	ambience_index = AMBIENCE_SPOOKY
 
 //Syndicate lavaland base

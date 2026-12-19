@@ -185,6 +185,7 @@
 
 //Brain Damage defines
 #define BRAIN_DAMAGE_MILD 50
+#define BRAIN_DAMAGE_ASYNC_BLINKING 100
 #define BRAIN_DAMAGE_SEVERE 150
 #define BRAIN_DAMAGE_DEATH 300
 
@@ -580,25 +581,28 @@
 #define AI_EMOTION_BLUE_GLOW "Blue Glow"
 #define AI_EMOTION_RED_GLOW "Red Glow"
 
-///Defines for AI hologram preferences
-#define AI_HOLOGRAM_BEAR "Bear"
-#define AI_HOLOGRAM_CARP "Carp"
-#define AI_HOLOGRAM_CAT "Cat"
-#define AI_HOLOGRAM_CAT_2 "Cat Alternate"
-#define AI_HOLOGRAM_CHICKEN "Chicken"
-#define AI_HOLOGRAM_CORGI "Corgi"
-#define AI_HOLOGRAM_COW "Cow"
-#define AI_HOLOGRAM_CRAB "Crab"
-#define AI_HOLOGRAM_DEFAULT "Default"
-#define AI_HOLOGRAM_FACE "Floating Face"
-#define AI_HOLOGRAM_FOX "Fox"
-#define AI_HOLOGRAM_GOAT "Goat"
-#define AI_HOLOGRAM_NARSIE "Narsie"
-#define AI_HOLOGRAM_PARROT "Parrot"
-#define AI_HOLOGRAM_PUG "Pug"
-#define AI_HOLOGRAM_RATVAR "Ratvar"
-#define AI_HOLOGRAM_SPIDER "Spider"
-#define AI_HOLOGRAM_XENO "Xeno Queen"
+// Defines for AI holograms
+#define AI_HOLOGRAM_CATEGORY_ANIMAL "Animal"
+	#define AI_HOLOGRAM_BEAR "Bear"
+	#define AI_HOLOGRAM_CARP "Carp"
+	#define AI_HOLOGRAM_CAT "Cat"
+	#define AI_HOLOGRAM_CAT_2 "Cat Alternate"
+	#define AI_HOLOGRAM_CHICKEN "Chicken"
+	#define AI_HOLOGRAM_CORGI "Corgi"
+	#define AI_HOLOGRAM_COW "Cow"
+	#define AI_HOLOGRAM_CRAB "Crab"
+	#define AI_HOLOGRAM_FOX "Fox"
+	#define AI_HOLOGRAM_GOAT "Goat"
+	#define AI_HOLOGRAM_PARROT "Parrot"
+	#define AI_HOLOGRAM_PUG "Pug"
+	#define AI_HOLOGRAM_SPIDER "Spider"
+
+#define AI_HOLOGRAM_CATEGORY_UNIQUE "Unique"
+	#define AI_HOLOGRAM_DEFAULT "Default"
+	#define AI_HOLOGRAM_FACE "Floating Face"
+	#define AI_HOLOGRAM_NARSIE "Narsie"
+	#define AI_HOLOGRAM_RATVAR "Ratvar"
+	#define AI_HOLOGRAM_XENO "Xeno Queen"
 
 /// Icon state to use for ai displays that just turns them off
 #define AI_DISPLAY_DONT_GLOW "ai_off"
@@ -915,13 +919,15 @@ GLOBAL_LIST_INIT(layers_to_offset, list(
 #define HEAL_CC_STATUS (1<<17)
 /// Deletes any restraints on the mob (handcuffs / legcuffs)
 #define HEAL_RESTRAINTS (1<<18)
+/// Heals all pain, including traumatic shock and limb pain.
+#define HEAL_PAIN (1<<19)
 
 /// Combination flag to only heal the main damage types.
 #define HEAL_DAMAGE (HEAL_BRUTE|HEAL_BURN|HEAL_TOX|HEAL_OXY|HEAL_STAM)
 /// Combination flag to only heal things messed up things about the mob's body itself.
-#define HEAL_BODY (HEAL_LIMBS|HEAL_ORGANS|HEAL_REFRESH_ORGANS|HEAL_WOUNDS|HEAL_TRAUMAS|HEAL_BLOOD|HEAL_TEMP)
+#define HEAL_BODY (HEAL_LIMBS|HEAL_ORGANS|HEAL_REFRESH_ORGANS|HEAL_WOUNDS|HEAL_TRAUMAS|HEAL_BLOOD|HEAL_TEMP|HEAL_PAIN)
 /// Combination flag to heal negative things affecting the mob.
-#define HEAL_AFFLICTIONS (HEAL_NEGATIVE_DISEASES|HEAL_NEGATIVE_MUTATIONS|HEAL_ALL_REAGENTS|HEAL_STATUS|HEAL_CC_STATUS)
+#define HEAL_AFFLICTIONS (HEAL_NEGATIVE_DISEASES|HEAL_NEGATIVE_MUTATIONS|HEAL_ALL_REAGENTS|HEAL_STATUS|HEAL_CC_STATUS|HEAL_PAIN)
 
 /// Full heal that isn't admin forced
 #define HEAL_ALL ~(HEAL_ADMIN|HEAL_RESTRAINTS)

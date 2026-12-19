@@ -417,7 +417,7 @@
 		user.put_in_hands(new_plane)
 	return new_plane
 
-/obj/item/paper/attackby(obj/item/attacking_item, mob/living/user, params)
+/obj/item/paper/attackby(obj/item/attacking_item, mob/living/user, list/modifiers, list/attack_modifiers)
 	// Enable picking paper up by clicking on it with the clipboard or folder
 	if(istype(attacking_item, /obj/item/clipboard) || istype(attacking_item, /obj/item/folder) || istype(attacking_item, /obj/item/paper_bin))
 		attacking_item.attackby(src, user)
@@ -848,14 +848,12 @@
 
 /// Returns the raw contents of the input as html, with **ZERO SANITIZATION**
 /datum/paper_input/proc/to_raw_html()
-	var/final = raw_text
-	if(font)
-		final = "<font face='[font]'>[final]</font>"
-	if(colour)
-		final = "<font color='[colour]'>[final]</font>"
+	var/finaltxt = raw_text
+	if(font || colour)
+		finaltxt = "<font[" color='[colour]'"][" face='[font]'"]>[finaltxt]</font>"
 	if(bold)
-		final = "<b>[final]</b>"
-	return final
+		finaltxt = "<b>[finaltxt]</b>"
+	return finaltxt
 
 /// A single instance of a saved stamp on paper.
 /datum/paper_stamp

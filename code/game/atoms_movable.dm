@@ -612,7 +612,7 @@
 		buckled_mob.set_glide_size(target)
 
 /**
- * meant for movement with zero side effects. only use for objects that are supposed to move "invisibly" (like camera mobs or ghosts)
+ * meant for movement with zero side effects. only use for objects that are supposed to move "invisibly" (like eye mobs or ghosts)
  * if you want something to move onto a tile with a beartrap or recycler or tripmine or mouse without that object knowing about it at all, use this
  * most of the time you want forceMove()
  */
@@ -1380,6 +1380,9 @@
 		SSthrowing.currentrun[src] = thrown_thing
 	if (quickstart)
 		thrown_thing.tick()
+	// Makes the thrower track the thrown thing as it flies
+	if (astype(thrower, /mob/living)?.combat_mode)
+		astype(thrower, /mob/living).combat_lock_on(src, 1 SECONDS, force_override_target = TRUE)
 
 /atom/movable/proc/handle_buckled_mob_movement(newloc, direct, glide_size_override)
 	for(var/mob/living/buckled_mob as anything in buckled_mobs)
