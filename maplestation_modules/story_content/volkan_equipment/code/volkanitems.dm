@@ -136,6 +136,10 @@
 	lefthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_lh.dmi'
 	righthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_rh.dmi'
 
+	greyscale_config = /datum/greyscale_config/umbrella_pocketed
+	greyscale_config_inhand_left = /datum/greyscale_config/umbrella_pocketed_inhand_left
+	greyscale_config_inhand_right = /datum/greyscale_config/umbrella_pocketed_inhand_right
+
 	on_inhand_icon_state = "umbrella_volkan_on"
 
 	random_color = FALSE
