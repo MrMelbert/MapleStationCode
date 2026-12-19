@@ -128,12 +128,13 @@
 	name = "radiation shielded umbrella"
 	desc = "A very thick, almost metallic umbrella. It has a dark black plasticky rim on the edge."
 	icon = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas.dmi'
-	icon_state = "umbrella_volkan"
+	icon_state = "/obj/item/umbrella"
+	post_init_icon_state = null
 	inhand_icon_state = "umbrella_volkan_closed"
 	lefthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_lh.dmi'
 	righthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_rh.dmi'
 
-	on_inhand_icon_state = "umbrella_volkan_open"
+	on_inhand_icon_state = "umbrella_volkan_on"
 
 	random_color = FALSE
 	greyscale_config = null

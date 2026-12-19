@@ -1,3 +1,5 @@
+// A very small forklift CaLE made as a gag gift. Technically functional, but the cage is a tad too small in character to be safe from falls. There is no code to make it like this, though.
+
 /obj/vehicle/ridden/mini_forklift
 	name = "mini forklift"
 	icon = 'maplestation_modules/story_content/volkan_equipment/icons/forklift.dmi'

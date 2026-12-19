@@ -16,3 +16,44 @@
 	name = "Robust PDA"
 	icon_file = 'maplestation_modules/story_content/volkan_equipment/icons/pda.dmi'
 	json_config = 'code/datums/greyscale/json_configs/_pda_big.json'
+
+
+//An umbrella with pockets! A useful umbrella that CaLE thought up for the beach. Volkan designed the looks.
+
+/obj/item/umbrella/pocketed
+	name = "Umbrella with pockets"
+	desc = "A very thick, high quality umbrella with pockets. Yes, it has pockets. The pockets zips up so your stuff doesn't fall out! It has a small metallic tag on the inside that says 'MERRY CHRISTMAS by CaLE'"
+	icon = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas.dmi'
+	icon_state = "/obj/item/umbrella_pockets"
+	inhand_icon_state = "umbrella_pockets_closed"
+	lefthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_lh.dmi'
+	righthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_rh.dmi'
+	post_init_icon_state = null
+	on_inhand_icon_state = "umbrella_pockets_on"
+
+	//greyscale stuff
+	greyscale_config = /datum/greyscale_config/umbrella
+	greyscale_config_inhand_left = /datum/greyscale_config/umbrella_inhand_left
+	greyscale_config_inhand_right = /datum/greyscale_config/umbrella_inhand_right
+	greyscale_colors = "#dddddd"
+	/// If the item should be assigned a random color
+	var/random_color = TRUE
+	/// List of possible colors, christmas edition!!
+	var/static/list/umbrella_colors = list(
+		COLOR_RED,
+		COLOR_GREEN,
+		COLOR_WHITE
+	)
+	flags_1 = IS_PLAYER_COLORABLE_1
+
+
+/obj/item/umbrella/pocketed/Initialize(mapload)
+	. = ..()
+	create_storage(storage_type = /datum/storage/pockets/pocket_umbrella)
+
+
+/datum/storage/pockets/pocket_umbrella
+	max_slots = 6
+	max_specific_storage = WEIGHT_CLASS_SMALL
+	attack_hand_interact = FALSE
+
