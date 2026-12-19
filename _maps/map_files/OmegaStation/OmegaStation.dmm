@@ -18913,13 +18913,7 @@
 /area/station/medical/treatment_center)
 "bbs" = (
 /obj/machinery/shower/directional/north,
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "shower drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /obj/effect/turf_decal/siding/blue{
 	dir = 5
 	},

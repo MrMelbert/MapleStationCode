@@ -60,13 +60,7 @@
 	id_tag = "l_bathroom1";
 	name = "Unit 1"
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /turf/open/floor/iron/freezer,
 /area/station/commons/toilet/restrooms)
 "aba" = (
@@ -4697,13 +4691,7 @@
 /obj/machinery/door/airlock{
 	name = "Unit 3"
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /turf/open/floor/iron/freezer,
 /area/station/commons/toilet)
 "bwi" = (
@@ -13292,13 +13280,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 5
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /obj/structure/mirror/broken/directional/south,
 /obj/structure/mirror/directional/south,
 /obj/machinery/light/small/directional/east,
@@ -43468,13 +43450,7 @@
 	id_tag = "bathroom2";
 	name = "Unit 2"
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /turf/open/floor/iron/freezer,
 /area/station/commons/toilet)
 "mWi" = (
@@ -48521,13 +48497,7 @@
 /obj/effect/turf_decal/siding/dark{
 	dir = 9
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /obj/structure/mirror/directional/south,
 /turf/open/floor/iron/freezer,
 /area/station/security/lockers)
@@ -55395,13 +55365,7 @@
 	id_tag = "bathroom1";
 	name = "Unit 1"
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /turf/open/floor/iron/freezer,
 /area/station/commons/toilet)
 "qvv" = (
@@ -72484,13 +72448,7 @@
 	id_tag = "l_bathroom2";
 	name = "Unit 2"
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /turf/open/floor/iron/freezer,
 /area/station/commons/toilet/restrooms)
 "vvJ" = (

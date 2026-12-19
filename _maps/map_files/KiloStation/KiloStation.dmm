@@ -29784,13 +29784,7 @@
 	id_tag = "Unit_3";
 	name = "Unit 3"
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /turf/open/floor/iron/dark,
 /area/station/commons/toilet/restrooms)
 "flr" = (
@@ -51940,13 +51934,7 @@
 	id_tag = "Unit_1";
 	name = "Unit 1"
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /turf/open/floor/iron/dark,
 /area/station/commons/toilet/restrooms)
 "mzP" = (
@@ -60119,13 +60107,7 @@
 	id_tag = "Unit_2";
 	name = "Unit 2"
 	},
-/obj/structure/fluff{
-	desc = "Ew, I think I see a hairball.";
-	icon = 'icons/obj/mining_zones/survival_pod.dmi';
-	icon_state = "fan_tiny";
-	name = "drain";
-	plane = -6
-	},
+/obj/structure/fluff/shower_drain,
 /turf/open/floor/iron/dark,
 /area/station/commons/toilet/restrooms)
 "pjO" = (
