@@ -1,5 +1,5 @@
 /**
- * # The code for items that Volkan or his AIs make for others or gifts. Usually this is stuff made by CaLE
+ * # The code for items that Volkan or his AIs make for others or gifts. Usually this is stuff made by CaLE, but may have been designed by Volkan or others
  */
 
 //the BIG PDA that CaLE made for Airi.
@@ -34,9 +34,9 @@
 	on_inhand_icon_state = "umbrella_pockets_on"
 
 	//greyscale stuff
-	greyscale_config = /datum/greyscale_config/umbrella
-	greyscale_config_inhand_left = /datum/greyscale_config/umbrella_inhand_left
-	greyscale_config_inhand_right = /datum/greyscale_config/umbrella_inhand_right
+	greyscale_config = /datum/greyscale_config/umbrella_pocketed
+	greyscale_config_inhand_left = /datum/greyscale_config/umbrella_pocketed_inhand_left
+	greyscale_config_inhand_right = /datum/greyscale_config/umbrella_pocketed_inhand_right
 	greyscale_colors = "#dddddd"
 	/// If the item should be assigned a random color
 	random_color = TRUE
