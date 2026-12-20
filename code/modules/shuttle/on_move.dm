@@ -82,6 +82,13 @@ All ShuttleMove procs go here
 	if(rotation)
 		shuttleRotate(rotation) //see shuttle_rotate.dm
 
+	// if we have a lighting object that needs to be updated
+	if(lighting_object?.needs_update)
+		lighting_object.update()
+		lighting_object.needs_update = FALSE
+		SSlighting.objects_queue -= lighting_object
+
+
 	return TRUE
 
 /turf/proc/lateShuttleMove(turf/oldT)
@@ -119,8 +126,6 @@ All ShuttleMove procs go here
 	if(rotation)
 		shuttleRotate(rotation)
 
-	update_parallax_contents()
-
 	return TRUE
 
 /atom/movable/proc/lateShuttleMove(turf/oldT, list/movement_force, move_dir)
@@ -153,13 +158,13 @@ All ShuttleMove procs go here
 	//The old turf has now been given back to the area that turf originaly belonged to
 
 	var/area/old_dest_area = newT.loc
-	parallax_movedir = old_dest_area.parallax_movedir
+	set_parallax_movedir(old_dest_area.parallax_movedir)
 	newT.change_area(old_dest_area, src)
 	return TRUE
 
 // Called on areas after everything has been moved
 /area/proc/afterShuttleMove(new_parallax_dir)
-	parallax_movedir = new_parallax_dir
+	set_parallax_movedir(new_parallax_dir)
 	return TRUE
 
 /area/proc/lateShuttleMove()
@@ -226,11 +231,11 @@ All ShuttleMove procs go here
 	. = ..()
 	if(. & MOVE_AREA)
 		. |= MOVE_CONTENTS
-		GLOB.cameranet.removeCamera(src)
+		SScameras.remove_camera_from_chunk(src)
 
 /obj/machinery/camera/afterShuttleMove(turf/oldT, list/movement_force, shuttle_dir, shuttle_preferred_direction, move_dir, rotation)
 	. = ..()
-	GLOB.cameranet.addCamera(src)
+	SScameras.add_camera_to_chunk(src)
 
 /obj/machinery/mech_bay_recharge_port/afterShuttleMove(turf/oldT, list/movement_force, shuttle_dir, shuttle_preferred_direction, move_dir)
 	. = ..()
@@ -367,6 +372,9 @@ All ShuttleMove procs go here
 	return ..()
 
 /************************************Misc move procs************************************/
+
+/atom/movable/lighting_object/onShuttleMove()
+	return FALSE
 
 /obj/docking_port/mobile/beforeShuttleMove(turf/newT, rotation, move_mode, obj/docking_port/mobile/moving_dock)
 	. = ..()

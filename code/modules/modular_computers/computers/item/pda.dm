@@ -44,6 +44,7 @@
 		/datum/computer_file/program/messenger,
 		/datum/computer_file/program/nt_pay,
 		/datum/computer_file/program/notepad,
+		/datum/computer_file/program/maintenance/camera,
 		/datum/computer_file/program/crew_manifest,
 	)
 	///List of items that can be stored in a PDA
@@ -84,10 +85,6 @@
 		. += mutable_appearance(overlays_icon, "light_overlay")
 	if(inserted_pai)
 		. += mutable_appearance(overlays_icon, "pai_inserted")
-
-/obj/item/modular_computer/pda/attack_ai(mob/user)
-	to_chat(user, span_notice("It doesn't feel right to snoop around like that..."))
-	return // we don't want ais or cyborgs using a private role tablet
 
 /obj/item/modular_computer/pda/interact(mob/user)
 	. = ..()

@@ -38,12 +38,6 @@
 		QDEL_LIST(L)
 	return ..()
 
-///Called when the AI shiftclicks on something to examinate it.
-/mob/eye/camera/ai/proc/examinate_check(mob/user, atom/source)
-	SIGNAL_HANDLER
-	if(user.client.eye == src)
-		return COMPONENT_ALLOW_EXAMINATE
-
 /**
  * Returns a list of turfs visible to the client's viewsize. \
  * Note that this will return an empty list if the camera's loc is not a turf.
@@ -237,7 +231,6 @@
 	eyeobj = new /mob/eye/camera/ai()
 	all_eyes += eyeobj
 	eyeobj.ai = src
-	eyeobj.RegisterSignal(src, COMSIG_CLICK_SHIFT, TYPE_PROC_REF(/mob/eye/camera/ai, examinate_check))
 	eyeobj.name = "[name] (AI Eye)"
 	eyeobj.setLoc(loc, TRUE)
 
@@ -286,7 +279,7 @@
 
 /mob/eye/camera/ai/Hear(atom/movable/speaker, datum/language/message_language, raw_message, radio_freq, list/spans, list/message_mods = list(), message_range)
 	. = ..()
-	if(relay_speech && speaker && ai && !radio_freq && speaker != ai && GLOB.cameranet.checkCameraVis(speaker))
+	if(relay_speech && speaker && ai && !radio_freq && speaker != ai && SScameras.is_visible_by_cameras(speaker))
 		ai.relay_speech(speaker, message_language, raw_message, radio_freq, spans, message_mods)
 
 /obj/effect/overlay/ai_detect_hud

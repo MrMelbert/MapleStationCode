@@ -170,7 +170,7 @@ Checks if the AI eye is on a valid turf and then checks if the target turf is xe
 Due to keyboard shortcuts, the second one is not necessarily the remote eye's location.
 */
 /obj/machinery/computer/camera_advanced/xenobio/proc/validate_area(mob/living/user, mob/eye/camera/remote/xenobio/remote_eye, turf/open/target_turf)
-	if(!GLOB.cameranet.checkTurfVis(remote_eye.loc))
+	if(!SScameras.is_visible_by_cameras(remote_eye.loc))
 		to_chat(user, span_warning("Target is not near a camera. Cannot proceed."))
 		return FALSE
 

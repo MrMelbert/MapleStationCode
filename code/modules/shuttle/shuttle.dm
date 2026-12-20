@@ -910,17 +910,10 @@
 /obj/docking_port/mobile/proc/parallax_slowdown()
 	for(var/place in shuttle_areas)
 		var/area/shuttle/shuttle_area = place
-		shuttle_area.parallax_movedir = FALSE
-	if(assigned_transit?.assigned_area)
-		assigned_transit.assigned_area.parallax_movedir = FALSE
-	var/list/L0 = return_ordered_turfs(x, y, z, dir)
-	for (var/thing in L0)
-		var/turf/T = thing
-		if(!T || !istype(T.loc, area_type))
-			continue
-		for (var/atom/movable/movable as anything in T)
-			if (movable.client_mobs_in_contents)
-				movable.update_parallax_contents()
+	// Non-module change start: this file was split, and this proc was moved into code/modules/shuttle/mobile_port/mobile_port.dm, then later changed in /tg/ #96996
+		shuttle_area.set_parallax_movedir(NONE)
+
+	assigned_transit?.assigned_area?.set_parallax_movedir(NONE)
 
 /obj/docking_port/mobile/proc/check_transit_zone()
 	if(assigned_transit)

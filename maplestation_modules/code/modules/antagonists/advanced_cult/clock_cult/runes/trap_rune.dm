@@ -28,7 +28,7 @@
 
 	AddElement(/datum/element/connect_loc, loc_connections)
 
-	var/image/hidden = image('maplestation_modules/icons/effects/clockwork_effects.dmi', src, null, SIGIL_LAYER)
+	var/image/hidden = image('maplestation_modules/icons/effects/clockwork_effects.dmi', src, null, RUNE_LAYER)
 	hidden.override = TRUE
 	add_alt_appearance(/datum/atom_hud/alternate_appearance/basic/noncult/observers_explicit, "clock_trap_rune", hidden)
 
