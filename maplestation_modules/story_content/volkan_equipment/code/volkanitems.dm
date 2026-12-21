@@ -117,6 +117,7 @@
 	name = "imprint key"
 	desc = "A very small circuit used for a specific purpose."
 	icon = 'maplestation_modules/story_content/volkan_equipment/icons/misc_items.dmi'
+	icon_state = "umbrella_volkan"
 	icon_state = "imprint_key"
 	drop_sound = "sound/items/handling/disk_drop.ogg"
 	pickup_sound = "sound/items/handling/disk_pickup.ogg"
@@ -129,11 +130,17 @@
 	desc = "A very thick, almost metallic umbrella. It has a dark black plasticky rim on the edge."
 	icon = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas.dmi'
 	icon_state = "umbrella_volkan"
+	post_init_icon_state = null
+
 	inhand_icon_state = "umbrella_volkan_closed"
 	lefthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_lh.dmi'
 	righthand_file = 'maplestation_modules/story_content/volkan_equipment/icons/umbrellas_inhand_rh.dmi'
 
-	on_inhand_icon_state = "umbrella_volkan_open"
+	greyscale_config = /datum/greyscale_config/umbrella_pocketed
+	greyscale_config_inhand_left = /datum/greyscale_config/umbrella_pocketed_inhand_left
+	greyscale_config_inhand_right = /datum/greyscale_config/umbrella_pocketed_inhand_right
+
+	on_inhand_icon_state = "umbrella_volkan_on"
 
 	random_color = FALSE
 	greyscale_config = null
