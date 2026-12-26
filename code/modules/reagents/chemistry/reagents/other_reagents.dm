@@ -1357,7 +1357,7 @@
 	ph = 5.5
 	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED|REAGENT_CLEANS|REAGENT_AFFECTS_WOUNDS
 
-	var/clean_types = CLEAN_WASH
+	var/clean_types = CLEAN_WASH|CLEAN_RAD
 	/// What type of smell to produce when exposed
 	var/obj/effect/abstract/smell/smell_type = /obj/effect/abstract/smell/reagent/cleaning_chemicals
 
