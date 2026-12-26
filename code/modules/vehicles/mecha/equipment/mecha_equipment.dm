@@ -34,7 +34,7 @@
 	///Boolean: whether a pacifist can use this equipment
 	var/harmful = FALSE
 	///Sound file: Sound to play when this equipment is destroyed while still attached to the mech
-	var/destroy_sound = 'sound/vehicles/mecha/critdestr.ogg'
+	var/destroy_sound = 'sound/mecha/critdestr.ogg'
 	///The action type to use for this equipment. Override for custom action buttons.
 	var/action_type = /datum/action/vehicle/sealed/mecha/equipment
 

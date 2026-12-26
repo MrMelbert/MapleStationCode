@@ -123,11 +123,11 @@ Expects a turf. Returns true if the attack should be blocked, false if not.*/
 	if(defense_mode)
 		shield.icon_state = "shield"
 		flick("shield_raise", shield)
-		playsound(src, 'sound/vehicles/mecha/mech_shield_raise.ogg', 50, FALSE)
+		playsound(src, 'sound/mecha/mech_shield_raise.ogg', 50, FALSE)
 	else
 		shield.icon_state = "shield_null"
 		flick("shield_drop", shield)
-		playsound(src, 'sound/vehicles/mecha/mech_shield_drop.ogg', 50, FALSE)
+		playsound(src, 'sound/mecha/mech_shield_drop.ogg', 50, FALSE)
 
 	addtimer(VARSET_CALLBACK(src, switching, FALSE), 0.7 SECONDS) // Shield animation length
 
