@@ -320,6 +320,8 @@
 /// the mob won't slip if the turf has the TRAIT_TURF_IGNORE_SLIPPERY trait.
 #define SLIPPERY_TURF (1<<5)
 
+#define IS_ACTUALLY_ICE (1<<4)
+
 #define MAX_CHICKENS 50
 
 ///Flags used by the flags parameter of electrocute act.

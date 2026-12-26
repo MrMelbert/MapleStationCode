@@ -26,7 +26,7 @@
 
 /turf/open/misc/ice/Initialize(mapload)
 	. = ..()
-	MakeSlippery(TURF_WET_PERMAFROST, INFINITY, 0, INFINITY, TRUE, FALSE)
+	MakeSlippery(TURF_WET_ICE, INFINITY, 0, INFINITY, TRUE, FALSE)
 	if(can_make_hole)
 		AddElement(/datum/element/contextual_screentip_tools, tool_screentips)
 
