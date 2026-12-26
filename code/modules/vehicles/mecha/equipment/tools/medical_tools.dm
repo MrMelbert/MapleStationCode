@@ -17,8 +17,8 @@
 
 /obj/item/mecha_parts/mecha_equipment/medical/sleeper
 	name = "mounted sleeper"
-	desc = "A mounted sleeper that stabilizes patients."
-	icon_state = "mecha_sleeper_miner"
+	desc = "Equipment for medical exosuits. A mounted sleeper that stabilizes patients and can inject reagents from a equipped exosuit syringe gun."
+	icon_state = "mecha_sleeper"
 	energy_drain = STANDARD_CELL_CHARGE * 0.02
 	range = MECHA_MELEE
 	equip_cooldown = 2 SECONDS
