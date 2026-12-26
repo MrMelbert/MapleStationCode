@@ -1,7 +1,7 @@
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/er_laser
 	equip_cooldown = 30
 	name = "\improper ER Large Laser \"Mauler\""
-	desc = "A weapon for combat exosuits. Fires a cohesive laser beam. Utilizes Extended-Range technology to aid in long-range combat."
+	desc = "A weapon for combat exosuits. Fires a laser beam with Extended Range Optics."
 	icon = 'maplestation_modules/icons/mecha/mecha_equipment.dmi'
 	icon_state = "mecha_erlaser"
 	energy_drain = 250 //Huge energy drain!
@@ -11,7 +11,7 @@
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/er_laser/heavy
 	name = "\improper ER Large Laser (N) \"Stormcrow\"" //(N) notation for stuff reserved to the Nanotrasen Military with the same name as something else.
-	desc = "A weapon for combat exosuits. Fires a cohesive laser beam. Utilizes Extended-Range technology to aid in long-range combat. Utilizes high-grade crystals to fire a larger pulse beam."
+	desc = "A weapon for combat exosuits. Fires a pulse beam with Extended Range Optics."
 	projectile = /obj/projectile/beam/er_laser/pulse
 	icon_state = "mecha_erlaser_p"
 	fire_sound = 'maplestation_modules/sound/weapons/mecha/erlasern.ogg'

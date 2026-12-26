@@ -8,7 +8,9 @@
 	light_color = LIGHT_COLOR_HALOGEN
 	wound_bonus = -40
 	bare_wound_bonus = 5
-	hitscan = TRUE
+
+	hitscan_damage_range_mult = 0.9
+
 	muzzle_type = /obj/effect/projectile/muzzle/laser/ppc
 	tracer_type = /obj/effect/projectile/tracer/laser/ppc
 	impact_type = /obj/effect/projectile/impact/laser/ppc

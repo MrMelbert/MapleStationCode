@@ -1,7 +1,7 @@
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/ppc
 	equip_cooldown = 40 //4 seconds between shots, might be weak, certainly is dps-wise
 	name = "\improper PPC \"Awesome\""
-	desc = "A weapon for combat exosuits. Shoots a powerful stream of high-energy particles."
+	desc = "A weapon for combat exosuits. Shoots a powerful stream of high-energy particles. Fares better at range than regular laser weapons."
 	icon = 'maplestation_modules/icons/mecha/mecha_equipment.dmi'
 	icon_state = "mecha_ppc"
 	energy_drain = 150
