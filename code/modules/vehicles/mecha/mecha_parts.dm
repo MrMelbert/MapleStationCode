@@ -253,7 +253,7 @@
 	construct_type = /datum/component/construction/unordered/mecha_chassis/phazon
 
 /obj/item/mecha_parts/chassis/phazon/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
-	if(istype(tool, /obj/item/assembly/signaler/anomaly) && !istype(tool, /obj/item/assembly/signaler/anomaly/bluespace
+	if(istype(tool, /obj/item/assembly/signaler/anomaly) && !istype(tool, /obj/item/assembly/signaler/anomaly/bluespace))
 		to_chat(user, "The anomaly core socket only accepts bluespace anomaly cores!")
 		return ITEM_INTERACT_BLOCKING
 	return ..()
