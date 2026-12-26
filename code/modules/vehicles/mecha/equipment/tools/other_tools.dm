@@ -8,7 +8,7 @@
 	name = "mounted teleporter"
 	desc = "An exosuit module that allows exosuits to teleport to any position in view."
 	icon_state = "mecha_teleport"
-	equip_cooldown = 150
+	equip_cooldown = 15 SECONDS
 	energy_drain = STANDARD_CELL_CHARGE
 	range = MECHA_RANGED
 	var/teleport_range = 7
@@ -30,8 +30,8 @@
 	name = "mounted wormhole generator"
 	desc = "An exosuit module that allows generating of small quasi-stable wormholes, allowing for long-range inneacurate teleportation."
 	icon_state = "mecha_wholegen"
-	equip_cooldown = 50
-	energy_drain = 300
+	equip_cooldown = 5 SECONDS
+	energy_drain = STANDARD_CELL_CHARGE * 0.3
 	range = MECHA_RANGED
 
 
@@ -72,8 +72,8 @@
 	name = "mounted gravitational catapult"
 	desc = "An exosuit mounted Gravitational Catapult."
 	icon_state = "mecha_teleport"
-	equip_cooldown = 10
-	energy_drain = 100
+	equip_cooldown = 1 SECONDS
+	energy_drain = STANDARD_CELL_CHARGE * 0.1
 	range = MECHA_MELEE|MECHA_RANGED
 	///Which atom we are movable_target onto for
 	var/atom/movable/movable_target
@@ -196,7 +196,7 @@
 	name = "exosuit repair droid"
 	desc = "An automated repair droid for exosuits. Scans for damage and repairs it. Can fix almost all types of external or internal damage."
 	icon_state = "repair_droid"
-	energy_drain = 50
+	energy_drain = STANDARD_CELL_CHARGE * 0.5
 	range = 0
 	can_be_toggled = TRUE
 	active = FALSE
@@ -377,11 +377,11 @@
 	active_label = "Thrusters"
 	var/effect_type = /obj/effect/particle_effect/sparks
 
-/obj/item/mecha_parts/mecha_equipment/thrusters/try_attach_part(mob/user, obj/vehicle/sealed/mecha/M, attach_right)
-	for(var/obj/item/I in M.equip_by_category[MECHA_UTILITY])
-		if(istype(I, src))
-			to_chat(user, span_warning("[M] already has this thruster package!"))
-			return FALSE
+/obj/item/mecha_parts/mecha_equipment/thrusters/try_attach_part(mob/user, obj/vehicle/sealed/mecha/mecha, attach_right)
+	for(var/obj/item/part in mecha.equip_by_category[MECHA_UTILITY])
+		if(istype(part, src))
+			to_chat(user, span_warning("[mecha] already has this thruster package!"))
+			return ITEM_INTERACT_BLOCKING
 	return ..()
 
 /obj/item/mecha_parts/mecha_equipment/thrusters/attach(obj/vehicle/sealed/mecha/new_mecha, attach_right = FALSE)
@@ -473,7 +473,7 @@
 /obj/item/mecha_parts/mecha_equipment/concealed_weapon_bay/try_attach_part(mob/user, obj/vehicle/sealed/mecha/M)
 	if(M.mech_type & EXOSUIT_MODULE_COMBAT)
 		to_chat(user, span_warning("[M] does not have the correct bolt configuration!"))
-		return
+		return ITEM_INTERACT_BLOCKING
 	return ..()
 
 /obj/item/mecha_parts/mecha_equipment/concealed_weapon_bay/special_attaching_interaction(attach_right = FALSE, obj/vehicle/sealed/mecha/mech, mob/user, checkonly = FALSE)
@@ -515,7 +515,7 @@
 /obj/item/mecha_parts/camera_kit/try_attach_part(mob/user, obj/vehicle/sealed/mecha/mech, attach_right)
 	if(mech.chassis_camera)
 		balloon_alert(user, "already has a camera!")
-		return FALSE
+		return ITEM_INTERACT_BLOCKING
 
 	. = ..()
 

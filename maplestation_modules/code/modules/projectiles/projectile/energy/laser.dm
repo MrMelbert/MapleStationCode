@@ -6,7 +6,9 @@
 	armour_penetration = 20
 	light_color = COLOR_RED_LIGHT
 	wound_bonus = -20
-	hitscan = TRUE
+
+	hitscan_damage_range_mult = 0.96 //66% damage after 14 tiles
+
 	muzzle_type = /obj/effect/projectile/muzzle/laser/er_laser
 	tracer_type = /obj/effect/projectile/tracer/laser/er_laser
 	impact_type = /obj/effect/projectile/impact/laser/er_laser

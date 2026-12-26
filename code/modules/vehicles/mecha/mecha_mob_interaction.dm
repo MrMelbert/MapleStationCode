@@ -41,7 +41,6 @@
 		return FALSE
 	if(ishuman(newoccupant) && !Adjacent(newoccupant))
 		return FALSE
-	add_occupant(newoccupant)
 	newoccupant.forceMove(src)
 	newoccupant.update_mouse_pointer()
 	add_fingerprint(newoccupant)
@@ -188,7 +187,6 @@
 	if(driver.client)
 		driver.update_mouse_pointer()
 		driver.client.view_size.resetToDefault()
-		zoom_mode = FALSE
 	. = ..()
 	update_appearance()
 
