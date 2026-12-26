@@ -138,8 +138,8 @@
 	desc = "A weapon for combat exosuits. Shoots powerful destructive blasts capable of demolishing obstacles."
 	icon_state = "mecha_pulse"
 	energy_drain = STANDARD_CELL_CHARGE * 0.12
-	projectile = /obj/projectile/beam/laser/pulse/heavy
-	fire_sound = 'sound/items/weapons/marauder.ogg'
+	projectile = /obj/projectile/beam/pulse/heavy
+	fire_sound = 'sound/weapons/marauder.ogg'
 	harmful = TRUE
 
 /obj/item/mecha_parts/mecha_equipment/weapon/energy/plasma

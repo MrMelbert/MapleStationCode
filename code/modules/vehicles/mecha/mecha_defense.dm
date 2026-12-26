@@ -214,17 +214,6 @@
 		return parts.try_attach_part(user, src, TRUE)
 	return ..()
 
-/obj/vehicle/sealed/mecha/attackby(obj/item/weapon, mob/living/user, list/modifiers, list/attack_modifiers)
-	. = ..()
-	//If our weapon that we are hitting the mech with has armour penetration, we could potentially get a hit in on the occupant
-	var/peeling_the_onion = clamp(weapon.armour_penetration - (get_armor_rating(MELEE)/2), 0, 100)
-
-	if(peeling_the_onion && prob(peeling_the_onion) && !(mecha_flags & CANNOT_OVERPENETRATE) \
-		&& LAZYLEN(occupants) \
-		&& !(mecha_flags & SILICON_PILOT))
-		var/mob/living/hitmob = pick(occupants)
-		weapon.melee_attack_chain(user, hitmob, modifiers, list("[FORCE_MULTIPLIER]" = (peeling_the_onion/100), "[SILENCE_DEFAULT_MESSAGES]" = TRUE)) //Perform an extra attack on the occupant if all the above conditions pass
-
 /obj/vehicle/sealed/mecha/item_interaction(mob/living/user, obj/item/tool, list/modifiers)
 	if(istype(tool, /obj/item/mmi))
 		if(!mmi_move_inside(tool,user))
@@ -282,7 +271,7 @@
 		cell = tool
 		balloon_alert(user, "installed power cell")
 		diag_hud_set_mechcell()
-		playsound(src, 'sound/items/tools/screwdriver2.ogg', 50, FALSE)
+		playsound(src, 'sound/items/screwdriver2.ogg', 50, FALSE)
 		log_message("Power cell installed", LOG_MECHA)
 		return ITEM_INTERACT_SUCCESS
 
@@ -296,7 +285,7 @@
 
 		scanmod = tool
 		balloon_alert(user, "installed scanning module")
-		playsound(src, 'sound/items/tools/screwdriver2.ogg', 50, FALSE)
+		playsound(src, 'sound/items/screwdriver2.ogg', 50, FALSE)
 		log_message("[tool] installed", LOG_MECHA)
 		update_part_values()
 		return ITEM_INTERACT_SUCCESS
@@ -311,7 +300,7 @@
 
 		capacitor = tool
 		balloon_alert(user, "installed capacitor")
-		playsound(src, 'sound/items/tools/screwdriver2.ogg', 50, FALSE)
+		playsound(src, 'sound/items/screwdriver2.ogg', 50, FALSE)
 		log_message("[tool] installed", LOG_MECHA)
 		update_part_values()
 		return ITEM_INTERACT_SUCCESS
@@ -326,7 +315,7 @@
 
 		servo = tool
 		balloon_alert(user, "installed servo")
-		playsound(src, 'sound/items/tools/screwdriver2.ogg', 50, FALSE)
+		playsound(src, 'sound/items/screwdriver2.ogg', 50, FALSE)
 		log_message("[tool] installed", LOG_MECHA)
 		update_part_values()
 		return ITEM_INTERACT_SUCCESS
@@ -443,7 +432,7 @@
 		return
 
 	user.put_in_hands(part_to_remove)
-	locate_parts()
+	CheckParts(contents)
 	diag_hud_set_mechcell()
 	tool.play_tool_sound(src)
 

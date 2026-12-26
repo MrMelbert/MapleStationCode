@@ -213,7 +213,7 @@
 		picked_item.forceMove(cargo_hold.drop_location())
 		if(picked_item == chassis.ore_box)
 			chassis.ore_box = null
-		playsound(chassis, 'sound/items/weapons/tap.ogg', 50, TRUE)
+		playsound(chassis, 'sound/weapons/tap.ogg', 50, TRUE)
 		cargo_hold.log_message("Unloaded [picked_item]. Cargo compartment capacity: [cargo_hold.cargo_capacity - cargo_hold.contents.len]", LOG_MECHA)
 		return
 
@@ -224,7 +224,7 @@
 		first_item.forceMove(cargo_hold.drop_location())
 		if(first_item == chassis.ore_box)
 			chassis.ore_box = null
-		playsound(chassis, 'sound/items/weapons/tap.ogg', 50, TRUE)
+		playsound(chassis, 'sound/weapons/tap.ogg', 50, TRUE)
 		cargo_hold.log_message("Unloaded [first_item]. Cargo compartment capacity: [cargo_hold.cargo_capacity - cargo_hold.contents.len]", LOG_MECHA)
 	else
 		chassis.balloon_alert(owner, "cargo hold empty!")

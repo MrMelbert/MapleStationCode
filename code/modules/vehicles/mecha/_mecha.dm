@@ -35,8 +35,6 @@
 	generic_canpass = FALSE
 	hud_possible = list(DIAG_STAT_HUD, DIAG_BATT_HUD, DIAG_MECH_HUD, DIAG_TRACK_HUD, DIAG_CAMERA_HUD)
 	mouse_pointer = 'icons/effects/mouse_pointers/mecha_mouse.dmi'
-	/// Significantly heavier than humans
-	inertia_force_weight = 5
 	/// How much energy the mech will consume each time it moves. this is the current active energy consumed
 	var/step_energy_drain = 0.008 * STANDARD_CELL_CHARGE
 	/// How much energy we drain each time we mechpunch someone
@@ -56,10 +54,10 @@
 	/// Keeps track of the mech's servo motor
 	var/obj/item/stock_parts/servo/servo
 	/// Contains flags for the mecha
-	var/mecha_flags = CAN_STRAFE | IS_ENCLOSED | HAS_LIGHTS | MMI_COMPATIBLE | BEACON_TRACKABLE | AI_COMPATIBLE | BEACON_CONTROLLABLE
+	var/mecha_flags = CAN_STRAFE | IS_ENCLOSED | HAS_LIGHTS | MMI_COMPATIBLE
 
 	/// Spark effects are handled by this datum
-	var/datum/effect_system/basic/spark_spread/spark_system
+	var/datum/effect_system/spark_spread/spark_system
 	/// How powerful our lights are
 	var/lights_power = 6
 	/// Just stop the mech from doing anything
@@ -811,7 +809,7 @@
 /obj/vehicle/sealed/mecha/proc/can_interact_with(atom/target, mob/user, list/modifiers)
 	if(completely_disabled || is_currently_ejecting || (mecha_flags & CANNOT_INTERACT))
 		return FALSE
-	if(user.incapacitated)
+	if(user.incapacitated())
 		return FALSE
 	if(!get_charge())
 		return FALSE
