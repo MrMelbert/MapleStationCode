@@ -431,12 +431,11 @@
 	SEND_SIGNAL(mob_parent, COMSIG_CARBON_MOOD_UPDATE)
 
 /// Updates the mob's mood icon
-/datum/mood/proc/update_mood_icon()
+/datum/mood/proc/update_mood_icon(old_sanity, old_sanity_level)
 	if (!(mob_parent.client || mob_parent.hud_used) || isnull(mood_screen_object))
 		return
 
 	mood_screen_object.cut_overlays()
-	mood_screen_object.color = initial(mood_screen_object.color)
 
 	// lets see if we have an special icons to show instead of the normal mood levels
 	var/list/conflicting_moodies = list()
@@ -452,19 +451,20 @@
 			var/absmood = abs(the_event.mood_change)
 			highest_absolute_mood = absmood > highest_absolute_mood ? absmood : highest_absolute_mood
 
-	switch(sanity_level)
-		if (SANITY_LEVEL_GREAT)
-			mood_screen_object.color = "#2eeb9a"
-		if (SANITY_LEVEL_NEUTRAL)
-			mood_screen_object.color = "#86d656"
-		if (SANITY_LEVEL_DISTURBED)
-			mood_screen_object.color = "#4b96c4"
-		if (SANITY_LEVEL_UNSTABLE)
-			mood_screen_object.color = "#dfa65b"
-		if (SANITY_LEVEL_CRAZY)
-			mood_screen_object.color = "#f38943"
-		if (SANITY_LEVEL_INSANE)
-			mood_screen_object.color = "#f15d36"
+	if(!isnull(old_sanity_level) && old_sanity_level != sanity_level)
+		switch(sanity_level)
+			if (SANITY_LEVEL_GREAT)
+				mood_screen_object.color = "#2eeb9a"
+			if (SANITY_LEVEL_NEUTRAL)
+				mood_screen_object.color = "#86d656"
+			if (SANITY_LEVEL_DISTURBED)
+				mood_screen_object.color = "#4b96c4"
+			if (SANITY_LEVEL_UNSTABLE)
+				mood_screen_object.color = "#dfa65b"
+			if (SANITY_LEVEL_CRAZY)
+				mood_screen_object.color = "#f38943"
+			if (SANITY_LEVEL_INSANE)
+				mood_screen_object.color = "#f15d36"
 
 	if (!conflicting_moodies.len) // there's no special icons, use the normal icon states
 		mood_screen_object.icon_state = "mood[mood_level]"
@@ -701,48 +701,57 @@
 	if(amount == sanity) //Prevents stuff from flicking around.
 		return
 
+	var/old_sanity = sanity
+	var/old_sanity_level = sanity_level
 	sanity = amount
 	SEND_SIGNAL(mob_parent, COMSIG_CARBON_SANITY_UPDATE, amount)
 	switch(sanity)
 		if(SANITY_INSANE to SANITY_CRAZY)
-			set_insanity_effect(MAJOR_INSANITY_PEN)
-			mob_parent.add_movespeed_modifier(/datum/movespeed_modifier/sanity/insane)
-			mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/low_sanity)
-			sanity_level = SANITY_LEVEL_INSANE
+			if(sanity_level != SANITY_LEVEL_INSANE)
+				set_insanity_effect(MAJOR_INSANITY_PEN)
+				mob_parent.add_movespeed_modifier(/datum/movespeed_modifier/sanity/insane)
+				mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/low_sanity)
+				sanity_level = SANITY_LEVEL_INSANE
 		if(SANITY_CRAZY to SANITY_UNSTABLE)
-			set_insanity_effect(MINOR_INSANITY_PEN)
-			mob_parent.add_movespeed_modifier(/datum/movespeed_modifier/sanity/crazy)
-			mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/low_sanity)
-			sanity_level = SANITY_LEVEL_CRAZY
+			if(sanity_level != SANITY_LEVEL_CRAZY)
+				set_insanity_effect(MINOR_INSANITY_PEN)
+				mob_parent.add_movespeed_modifier(/datum/movespeed_modifier/sanity/crazy)
+				mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/low_sanity)
+				sanity_level = SANITY_LEVEL_CRAZY
 		if(SANITY_UNSTABLE to SANITY_DISTURBED)
-			set_insanity_effect(0)
-			mob_parent.add_movespeed_modifier(/datum/movespeed_modifier/sanity/disturbed)
-			mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/low_sanity)
-			sanity_level = SANITY_LEVEL_UNSTABLE
+			if(sanity_level != SANITY_LEVEL_UNSTABLE)
+				set_insanity_effect(0)
+				mob_parent.add_movespeed_modifier(/datum/movespeed_modifier/sanity/disturbed)
+				mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/low_sanity)
+				sanity_level = SANITY_LEVEL_UNSTABLE
 		if(SANITY_DISTURBED to SANITY_NEUTRAL)
-			set_insanity_effect(0)
-			mob_parent.remove_movespeed_modifier(MOVESPEED_ID_SANITY)
-			mob_parent.remove_actionspeed_modifier(ACTIONSPEED_ID_SANITY)
-			sanity_level = SANITY_LEVEL_DISTURBED
+			if(sanity_level != SANITY_LEVEL_DISTURBED)
+				set_insanity_effect(0)
+				mob_parent.remove_movespeed_modifier(MOVESPEED_ID_SANITY)
+				mob_parent.remove_actionspeed_modifier(ACTIONSPEED_ID_SANITY)
+				sanity_level = SANITY_LEVEL_DISTURBED
 		if(SANITY_NEUTRAL+1 to SANITY_GREAT+1) //shitty hack but +1 to prevent it from responding to super small differences
-			set_insanity_effect(0)
-			mob_parent.remove_movespeed_modifier(MOVESPEED_ID_SANITY)
-			mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/high_sanity)
-			sanity_level = SANITY_LEVEL_NEUTRAL
+			if(sanity_level != SANITY_LEVEL_NEUTRAL)
+				set_insanity_effect(0)
+				mob_parent.remove_movespeed_modifier(MOVESPEED_ID_SANITY)
+				mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/high_sanity)
+				sanity_level = SANITY_LEVEL_NEUTRAL
 		if(SANITY_GREAT+1 to INFINITY)
-			set_insanity_effect(0)
-			mob_parent.remove_movespeed_modifier(MOVESPEED_ID_SANITY)
-			mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/high_sanity)
-			sanity_level = SANITY_LEVEL_GREAT
+			if(sanity_level != SANITY_LEVEL_GREAT)
+				set_insanity_effect(0)
+				mob_parent.remove_movespeed_modifier(MOVESPEED_ID_SANITY)
+				mob_parent.add_actionspeed_modifier(/datum/actionspeed_modifier/high_sanity)
+				sanity_level = SANITY_LEVEL_GREAT
 
 	// Crazy or insane = add some uncommon hallucinations
-	if(sanity_level >= SANITY_LEVEL_CRAZY)
-		mob_parent.apply_status_effect(/datum/status_effect/hallucination/sanity)
-	else
-		mob_parent.remove_status_effect(/datum/status_effect/hallucination/sanity)
+	if(old_sanity_level != sanity_level)
+		if(sanity_level >= SANITY_LEVEL_CRAZY)
+			mob_parent.apply_status_effect(/datum/status_effect/hallucination/sanity)
+		else
+			mob_parent.remove_status_effect(/datum/status_effect/hallucination/sanity)
 
-	update_mood_icon()
-	update_sanity_screen()
+		update_mood_icon(old_sanity, old_sanity_level)
+		update_sanity_screen(old_sanity, old_sanity_level)
 
 /// Sets sanity to a specific amount, useful for callbacks
 /datum/mood/proc/reset_sanity(amount)
@@ -785,62 +794,78 @@
 	color = "#e0e0e0"
 	alpha = 25
 
-/datum/mood/proc/update_sanity_screen()
+/datum/mood/proc/update_sanity_screen(old_sanity, old_sanity_level)
 	var/obj/old_screen = mob_parent.screens["sanity"]
 	var/old_state = old_screen?.icon_state
 	var/obj/new_screen
 
-	var/esanity = sanity
+	var/effective_sanity = sanity
+	var/effective_old_sanity = old_sanity
 	// since you're stuck with your sanity while unstable, the effect is lessened
 	if(HAS_TRAIT(mob_parent, TRAIT_UNSTABLE))
-		if(esanity <= 20)
-			esanity = 30
-		else if(esanity <= 40)
-			esanity = 40
+		if(sanity <= 20)
+			effective_sanity = 30
+		else if(sanity <= 40)
+			effective_sanity = 40
+		if(old_sanity <= 20)
+			effective_old_sanity = 30
+		else if(old_sanity <= 40)
+			effective_old_sanity = 40
 
-	switch(esanity)
+	switch(effective_sanity)
 		if (0 to 10)
-			new_screen = mob_parent.overlay_fullscreen("sanity", /atom/movable/screen/fullscreen/sanity, 4)
-			mob_parent.add_client_colour(/datum/client_colour/sanity/tier4)
+			if(effective_old_sanity > 10)
+				new_screen = mob_parent.overlay_fullscreen("sanity", /atom/movable/screen/fullscreen/sanity, 4)
+				mob_parent.add_client_colour(/datum/client_colour/sanity/tier4)
 		if (10 to 20)
-			new_screen = mob_parent.overlay_fullscreen("sanity", /atom/movable/screen/fullscreen/sanity, 3)
-			mob_parent.add_client_colour(/datum/client_colour/sanity/tier3)
+			if(effective_old_sanity > 20 || effective_old_sanity <= 10)
+				new_screen = mob_parent.overlay_fullscreen("sanity", /atom/movable/screen/fullscreen/sanity, 3)
+				mob_parent.add_client_colour(/datum/client_colour/sanity/tier3)
 		if (20 to 30)
-			new_screen = mob_parent.overlay_fullscreen("sanity", /atom/movable/screen/fullscreen/sanity, 2)
-			mob_parent.add_client_colour(/datum/client_colour/sanity/tier2)
+			if(effective_old_sanity > 30 || effective_old_sanity <= 20)
+				new_screen = mob_parent.overlay_fullscreen("sanity", /atom/movable/screen/fullscreen/sanity, 2)
+				mob_parent.add_client_colour(/datum/client_colour/sanity/tier2)
 		if (30 to 40)
-			new_screen = mob_parent.overlay_fullscreen("sanity", /atom/movable/screen/fullscreen/sanity, 1)
-			mob_parent.add_client_colour(/datum/client_colour/sanity/tier1)
+			if(effective_old_sanity > 40 || effective_old_sanity <= 30)
+				new_screen = mob_parent.overlay_fullscreen("sanity", /atom/movable/screen/fullscreen/sanity, 1)
+				mob_parent.add_client_colour(/datum/client_colour/sanity/tier1)
 		else
-			mob_parent.clear_fullscreen("sanity")
-			mob_parent.clear_fullscreen("sanity_static")
-			mob_parent.remove_client_colour(/datum/client_colour/sanity/tier4)
-			mob_parent.remove_client_colour(/datum/client_colour/sanity/tier3)
-			mob_parent.remove_client_colour(/datum/client_colour/sanity/tier2)
-			mob_parent.remove_client_colour(/datum/client_colour/sanity/tier1)
+			switch(effective_old_sanity)
+				if (0 to 10)
+					mob_parent.remove_client_colour(/datum/client_colour/sanity/tier4)
+				if (10 to 20)
+					mob_parent.remove_client_colour(/datum/client_colour/sanity/tier3)
+				if (20 to 30)
+					mob_parent.remove_client_colour(/datum/client_colour/sanity/tier2)
+				if (30 to 40)
+					mob_parent.remove_client_colour(/datum/client_colour/sanity/tier1)
 
-	if(new_screen && old_state != new_screen.icon_state)
-		// updating static effect for new sanity level
-		var/had_effect = !!mob_parent.screens["sanity_static"]
-		mob_parent.clear_fullscreen("sanity_static", animated = FALSE)
-		var/obj/staticystuff = mob_parent.overlay_fullscreen("sanity_static", /atom/movable/screen/fullscreen/static_vision/sanity)
-		var/new_alpha = staticystuff.alpha - (esanity * 0.5)
-		if(had_effect)
-			animate(staticystuff, time = 2.5 MINUTES, alpha = 0, loop = -1)
-			animate(time = 2.5 MINUTES, alpha = new_alpha, loop = -1)
-		else
-			staticystuff.alpha = 0
-			animate(staticystuff, time = 0.5 MINUTES, alpha = new_alpha)
-			animate(time = 2.5 MINUTES, alpha = 0, loop = -1)
-			animate(time = 2.5 MINUTES, alpha = new_alpha, loop = -1)
+	if(isnull(new_screen) || old_state == new_screen.icon_state)
+		mob_parent.clear_fullscreen("sanity")
+		mob_parent.clear_fullscreen("sanity_static")
+		return
 
-		// resetting filter stuff
-		new_screen.add_filter("sanity_filter", 1, outline_filter(1, "#270227"))
-		new_screen.add_filter("sanity_blur", 2, drop_shadow_filter(1, 1, 10, 0, "#270227"))
-		var/blur = new_screen.get_filter("sanity_blur")
-		// makes a pulsing effect - screen gets darker but the radius gets smaller
-		animate(blur, time = 10 SECONDS, size = 100, loop = -1)
-		animate(time = 10 SECONDS, size = 10, loop = -1)
+	// updating static effect for new sanity level
+	var/had_effect = !!mob_parent.screens["sanity_static"]
+	mob_parent.clear_fullscreen("sanity_static", animated = FALSE)
+	var/obj/staticystuff = mob_parent.overlay_fullscreen("sanity_static", /atom/movable/screen/fullscreen/static_vision/sanity)
+	var/new_alpha = staticystuff.alpha - (effective_sanity * 0.5)
+	if(had_effect)
+		animate(staticystuff, time = 2.5 MINUTES, alpha = 0, loop = -1)
+		animate(time = 2.5 MINUTES, alpha = new_alpha, loop = -1)
+	else
+		staticystuff.alpha = 0
+		animate(staticystuff, time = 0.5 MINUTES, alpha = new_alpha)
+		animate(time = 2.5 MINUTES, alpha = 0, loop = -1)
+		animate(time = 2.5 MINUTES, alpha = new_alpha, loop = -1)
+
+	// resetting filter stuff
+	new_screen.add_filter("sanity_filter", 1, outline_filter(1, "#270227"))
+	new_screen.add_filter("sanity_blur", 2, drop_shadow_filter(1, 1, 10, 0, "#270227"))
+	var/blur = new_screen.get_filter("sanity_blur")
+	// makes a pulsing effect - screen gets darker but the radius gets smaller
+	animate(blur, time = 10 SECONDS, size = 100, loop = -1)
+	animate(time = 10 SECONDS, size = 10, loop = -1)
 
 /// Sets the insanity effect on the mob
 /datum/mood/proc/set_insanity_effect(newval)

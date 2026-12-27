@@ -344,8 +344,6 @@
 				span_danger("[living_target] is [grazing ? "grazed" : "hit"] by \a [generic_name || src][organ_hit_text]!"),
 				span_userdanger("You're [grazing ? "grazed" : "hit"] by \a [generic_name || src][organ_hit_text]!"),
 				span_hear("You hear a woosh."),
-				// vision_distance = COMBAT_MESSAGE_RANGE,
-				visible_message_flags = ALWAYS_SHOW_SELF_MESSAGE
 			)
 			if(living_target.is_blind())
 				to_chat(living_target, span_userdanger("You feel something [grazing ? "graze" : "hit"] you[organ_hit_text]!"))
