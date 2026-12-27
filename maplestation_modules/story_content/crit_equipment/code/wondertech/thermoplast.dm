@@ -6,9 +6,9 @@
 	singular_name = "thermoplast block"
 	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/thermoplast_stack.dmi'
 	icon_state = "sheet-thermoplast"
-	lefthand_file = 'icons/mob/inhands/items/sheets_lefthand.dmi' // TODO: Inhands
-	righthand_file = 'icons/mob/inhands/items/sheets_righthand.dmi' // TODO: Inhands
-	inhand_icon_state = "sheet-plastic" // TODO: Inhands
+	lefthand_file = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/sheets_lefthand.dmi'
+	righthand_file = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/sheets_righthand.dmi'
+	inhand_icon_state = "sheet-thermoplast"
 	material_type = /datum/material/thermoplast
 	merge_type = /obj/item/stack/sheet/thermoplast
 	drop_sound = 'maplestation_modules/sound/items/drop/food.ogg'
