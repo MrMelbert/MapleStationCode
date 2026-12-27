@@ -4,7 +4,7 @@
 /obj/item/stock_parts/capacitor/wondertech
 	name = "ancient starry capacitor"
 	desc = "A thermoplast capacitor that holds an incredible amount of charge for it's size. There is a purple four-pointed star on the top."
-	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech_parts.dmi'
+	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/wondertech_parts.dmi'
 	icon_state = "wondertech_capacitor"
 	rating = 6
 	energy_rating = 100
@@ -17,7 +17,7 @@
 /obj/item/stock_parts/scanning_module/wondertech
 	name = "ancient lightweight scanning module"
 	desc = "A very high-resolution scanning device that happens to be built so as to weigh less. It seems incredibly resistant to EMPs."
-	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech_parts.dmi'
+	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/wondertech_parts.dmi'
 	icon_state = "wondertech_scan_module"
 	rating = 6
 	energy_rating = 100
@@ -30,7 +30,7 @@
 /obj/item/stock_parts/servo/wondertech
 	name = "ancient reinforced atto-servo"
 	desc = "A very small servo with an extra-reinforced tungsten carbide end. The motor takes in an enormous amount of power."
-	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech_parts.dmi'
+	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/wondertech_parts.dmi'
 	icon_state = "wondertech_servo"
 	rating = 6
 	energy_rating = 100
@@ -43,7 +43,7 @@
 /obj/item/stock_parts/micro_laser/wondertech
 	name = "ancient gamma micro-laser"
 	desc = "A tiny laser that produces a gamma ray laser similar to the bursts seen in collapsing black holes. You probably do not want to shine this into your eyes."
-	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech_parts.dmi'
+	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/wondertech_parts.dmi'
 	icon_state = "wondertech_laser"
 	rating = 6
 	energy_rating = 100
@@ -56,7 +56,7 @@
 /obj/item/stock_parts/matter_bin/wondertech
 	name = "ancient digital matter bin"
 	desc = "A material container that utilizes digital storage technology to contain many more materials in a compressed space. Each one of these likely costs more than the entire station."
-	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech_parts.dmi'
+	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/wondertech_parts.dmi'
 	icon_state = "wondertech_matter_bin"
 	rating = 6
 	energy_rating = 100
@@ -71,7 +71,7 @@
 /obj/item/stock_parts/power_store/cell/wondertech
 	name = "ancient supermatter power cell"
 	desc = "A power cell that happens to contain a very small shard of supermatter inside of it. Has the ability to recharge by itself. Do not blend."
-	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech_parts.dmi'
+	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/wondertech_parts.dmi'
 	icon_state = "wondertech_cell"
 	maxcharge = STANDARD_CELL_CHARGE * 100
 	custom_materials = null
@@ -130,7 +130,7 @@
 /obj/item/stock_parts/power_store/battery/wondertech
 	name = "ancient supermatter megacell"
 	desc = "A megacell that has an internal supermatter engine to recharge itself. Handle with care."
-	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech_parts.dmi'
+	icon = 'maplestation_modules/story_content/crit_equipment/icons/wondertech/wondertech_parts.dmi'
 	icon_state = "wondertech_megacell"
 	maxcharge = STANDARD_BATTERY_CHARGE * 100
 	custom_materials = null
