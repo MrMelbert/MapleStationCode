@@ -1,0 +1,1 @@
+Iconcutter does not support paths other than /icons, so a modular folder has to be implemented here for modular utilizations of iconcutter.
