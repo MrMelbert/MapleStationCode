@@ -46,6 +46,8 @@
 
 	if(clean_types & CLEAN_TYPE_RADIATION)
 		Detach(source)
+		return COMPONENT_CLEANED
+	return NONE
 
 /datum/element/simple_rad/proc/rad_organ_implanted(obj/item/organ/source, mob/living/carbon/new_owner)
 	SIGNAL_HANDLER

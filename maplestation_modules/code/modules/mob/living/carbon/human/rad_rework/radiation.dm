@@ -133,12 +133,13 @@
 	SIGNAL_HANDLER
 
 	if(!(clean_types & CLEAN_TYPE_RADIATION))
-		return
+		return NONE
 
 	COOLDOWN_START(src, clean_cooldown, (SSMACHINES_DT + (1 SECONDS)))
 	owner.adjustToxLoss(-0.5, forced = TRUE)
 	if(owner.getToxLoss() <= 0)
 		qdel(src)
+	return COMPONENT_CLEANED
 
 /datum/status_effect/irradiated/proc/on_geiger_counter_scan(datum/source, mob/user, obj/item/geiger_counter/geiger_counter)
 	SIGNAL_HANDLER
