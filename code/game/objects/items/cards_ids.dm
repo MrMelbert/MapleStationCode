@@ -766,34 +766,33 @@
 	if(honorific_position_to_use == HONORIFIC_POSITION_DISABLED)
 		honorific_position = HONORIFIC_POSITION_DISABLED
 		balloon_alert(user, "honorific disabled")
-		update_label()
-		return
 
-	var/new_honorific = tgui_input_list(user, "What honorific do you want to use?", "Flair!!!", trim.honorifics, chosen_honorific || trim.honorifics[1])
-	if(!new_honorific || user.incapacitated() || !in_contents_of(user))
-		return
-	chosen_honorific = new_honorific
-	switch(honorific_position_to_use)
-		if(HONORIFIC_POSITION_FIRST)
-			honorific_position = HONORIFIC_POSITION_FIRST
-			balloon_alert(user, "honorific set: display first name")
-		if(HONORIFIC_POSITION_LAST)
-			honorific_position = HONORIFIC_POSITION_LAST
-			balloon_alert(user, "honorific set: display last name")
-		if(HONORIFIC_POSITION_FIRST_FULL)
-			honorific_position = HONORIFIC_POSITION_FIRST_FULL
-			balloon_alert(user, "honorific set: start of full name")
-		if(HONORIFIC_POSITION_LAST_FULL)
-			honorific_position = HONORIFIC_POSITION_LAST_FULL
-			balloon_alert(user, "honorific set: end of full name")
+	else
+		var/new_honorific = tgui_input_list(user, "What honorific do you want to use?", "Flair!!!", trim.honorifics, chosen_honorific || trim.honorifics[1])
+		if(!new_honorific || user.incapacitated() || !in_contents_of(user))
+			return
+		chosen_honorific = new_honorific
+		switch(honorific_position_to_use)
+			if(HONORIFIC_POSITION_FIRST)
+				honorific_position = HONORIFIC_POSITION_FIRST
+				balloon_alert(user, "honorific set: display first name")
+			if(HONORIFIC_POSITION_LAST)
+				honorific_position = HONORIFIC_POSITION_LAST
+				balloon_alert(user, "honorific set: display last name")
+			if(HONORIFIC_POSITION_FIRST_FULL)
+				honorific_position = HONORIFIC_POSITION_FIRST_FULL
+				balloon_alert(user, "honorific set: start of full name")
+			if(HONORIFIC_POSITION_LAST_FULL)
+				honorific_position = HONORIFIC_POSITION_LAST_FULL
+				balloon_alert(user, "honorific set: end of full name")
 
 	// Update the user's preferred honorifics to whatever they just set.
 	// *only* update if it's the user's roundstart ID card, or else
 	// you'd get in annoying situations where changing the honorific
 	// on a temporary, replacement, or stolen ID would mess with your preference
-	if(!isnull(user.client) && registered_name == user.real_name && HAS_TRAIT(src, TRAIT_JOB_FIRST_ID_CARD))
+	if(!isnull(user.client) && registered_name == user.real_name/* && HAS_TRAIT(src, TRAIT_JOB_FIRST_ID_CARD)*/)
 		var/list/preferred_honorifics = user.client.prefs.read_preference(/datum/preference/honorifics) || list()
-		if(honorific_position == HONORIFIC_POSITION_NONE)
+		if(honorific_position == HONORIFIC_POSITION_DISABLED)
 			preferred_honorifics -= trim.type
 		else
 			preferred_honorifics[trim.type] = list((HONORIFIC_TITLE) = chosen_honorific, (HONORIFIC_POSITION) = honorific_position)
