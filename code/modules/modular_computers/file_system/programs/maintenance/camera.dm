@@ -31,7 +31,17 @@
 /obj/item/camera/app
 	print_picture_on_snap = FALSE
 	cooldown = 1 SECONDS
-	light_range = 3
+// Non-module change start : Stupid hack to "fix" an issue where the camera app replaces the PDA's light vars with its internal cameras because of how overlay lights work
+	// light_range = 3
+
+/obj/item/camera/app/Initialize(mapload)
+	var/obj/item/modular_computer/computer = src.loc
+	if(istype(computer))
+		light_color = computer.light_color
+		light_range = computer.light_range
+		light_power = computer.light_power
+	. = ..()
+// Non-module change end
 
 /datum/computer_file/program/maintenance/camera/on_install()
 	. = ..()
