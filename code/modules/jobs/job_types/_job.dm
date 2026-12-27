@@ -411,11 +411,8 @@
 	if(visualsOnly)
 		return
 
-	var/datum/job/equipped_job = SSjob.get_job_type(jobtype)
-
-	if(!equipped_job)
-		equipped_job = SSjob.get_job(equipped.job)
-
+	var/client/equipped_client = GLOB.directory[ckey(equipped.mind?.key)]
+	var/datum/job/equipped_job = SSjob.get_job_type(jobtype) || SSjob.get_job(equipped.job)
 	var/obj/item/card/id/card = equipped.wear_id
 
 	if(istype(card))
@@ -424,6 +421,11 @@
 
 		if(equipped.age)
 			card.registered_age = equipped.age
+
+		var/list/preferred_honorifics = equipped_client?.prefs.read_preference(/datum/preference/honorifics) || list()
+		if(preferred_honorifics[card.trim?.type])
+			card.chosen_honorific = preferred_honorifics[card.trim?.type][HONORIFIC_TITLE]
+			card.honorific_position = preferred_honorifics[card.trim?.type][HONORIFIC_POSITION]
 
 		card.update_label()
 		card.update_icon()
@@ -440,13 +442,8 @@
 	if(istype(pda))
 		pda.imprint_id(equipped.real_name, equipped_job.title)
 		pda.update_ringtone(equipped_job.job_tone)
+		pda.update_pda_prefs(equipped_client)
 		pda.UpdateDisplay()
-
-		var/client/equipped_client = GLOB.directory[ckey(equipped.mind?.key)]
-
-		if(equipped_client)
-			pda.update_pda_prefs(equipped_client)
-
 
 /datum/outfit/job/get_chameleon_disguise_info()
 	var/list/types = ..()
