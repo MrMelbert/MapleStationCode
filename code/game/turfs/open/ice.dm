@@ -88,3 +88,150 @@
 	initial_gas_mix = KITCHEN_COLDROOM_ATMOS
 	planetary_atmos = FALSE
 	temperature = COLD_ROOM_TEMP
+
+/turf/open/misc/ice/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+	slowdown = 0.5
+
+/turf/open/misc/snow/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+	slowdown = 0
+
+/turf/open/cliff/snowrock/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/wood/large/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/wood/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/wood/coldish/nonplanet
+	planetary_atmos = FALSE
+
+/turf/open/floor/wood/parquet/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/misc/gravel
+	name = "gravel"
+	desc = "Some coarse gravel."
+	icon = 'icons/turf/mining.dmi'
+	icon_state = "ash"
+	base_icon_state = "ash"
+	gender = PLURAL
+	baseturfs = /turf/open/misc/snow
+	planetary_atmos = TRUE
+	footstep = FOOTSTEP_SAND
+	barefootstep = FOOTSTEP_SAND
+	clawfootstep = FOOTSTEP_SAND
+	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	slowdown = 0.5
+
+/turf/open/misc/gravel/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+
+/turf/open/floor/carpet/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/carpet/royalblack/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/carpet/blue/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/carpet/red/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/carpet/purple/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/carpet/green/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/carpet/cyan/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	// planetary_atmos = TRUE
+
+/turf/open/floor/carpet/orange/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/iron/stairs/old/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/iron/dark/herringbone/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/pod/light/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/iron/smooth_large/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/chasm/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/misc/dirt/dark/jungle/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/misc/grass/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/bamboo/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/iron/sepia/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+
+/turf/open/floor/plating/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	// planetary_atmos = TRUE
+
+/turf/open/misc/asteroid/snow/ice/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+	planetary_atmos = TRUE
+	slowdown = 1
+
+/turf/closed/mineral/snowmountain/cavern/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+
+/turf/closed/wall/mineral/snow/coldish
+	initial_gas_mix = BARELY_COLD_ATMOS
+
+/area/awaymission/beach/snowy
+	name = "Snowy Beach"
+	outdoors = TRUE
+	ambientsounds = list('sound/ambience/shore.ogg','sound/ambience/ambiodd.ogg','sound/ambience/ambinice.ogg')
+	base_lighting_color = "#ccfdff"
+
+/area/awaymission/beach/snowy/indoors
+	name = "Snowy Beach Indoors"
+	outdoors = FALSE
+
+/area/awaymission/beach/snowy/cave
+	name = "Snowy Beach Cave"
+	outdoors = FALSE
+	static_lighting = TRUE
+	base_lighting_alpha = 0
+	ambientsounds = list('sound/ambience/cavesound3.ogg')
