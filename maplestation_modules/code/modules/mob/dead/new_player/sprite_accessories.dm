@@ -374,7 +374,7 @@
 	icon_state = "snaketail"
 	spine_key = NONE
 
-// From Effigy
+// Sprite ported from Effigy
 /datum/sprite_accessory/tails/lizard/cybernetic
 	name = "Cybernetic"
 	icon = 'maplestation_modules/icons/mob/tails.dmi'
@@ -403,6 +403,16 @@
 	icon = 'maplestation_modules/icons/mob/frills.dmi'
 	icon_state = "hornsdouble"
 
+/datum/sprite_accessory/frills/big
+	name = "Big"
+	icon_state = "big"
+	icon = 'maplestation_modules/icons/mob/frills.dmi'
+
+/datum/sprite_accessory/frills/divinity
+	name = "Divinity"
+	icon_state = "divinity"
+	icon = 'maplestation_modules/icons/mob/frills.dmi'
+
 // https://github.com/Skyrat-SS13/Skyrat13/pull/1292
 /datum/sprite_accessory/frills/cobra
 	name = "Cobra"
@@ -430,6 +440,12 @@
 	name = "Split"
 	icon = 'maplestation_modules/icons/mob/frills.dmi'
 	icon_state = "split"
+
+// Sprite ported from Effigy
+/datum/sprite_accessory/frills/axolotl
+	name = "Axolotl"
+	icon = 'maplestation_modules/icons/mob/frills.dmi'
+	icon_state = "axolotl"
 
 // ??
 /datum/sprite_accessory/horns/simple_bright
@@ -507,18 +523,6 @@
 	icon_state = "blouse"
 	icon ='maplestation_modules/icons/mob/clothing/underwear.dmi'
 	gender = NEUTER
-
-/// -- Frills --
-/datum/sprite_accessory/frills/big
-	name = "Big"
-	icon_state = "big"
-	icon = 'maplestation_modules/icons/mob/frills.dmi'
-
-/datum/sprite_accessory/frills/divinity
-	name = "Divinity"
-	icon_state = "divinity"
-	icon = 'maplestation_modules/icons/mob/frills.dmi'
-
 
 /// --- Socks ---
 
