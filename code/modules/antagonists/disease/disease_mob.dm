@@ -1,17 +1,17 @@
 #define FREEMOVE_TIME (2 MINUTES)
 
 /*
-A mob of type /mob/camera/disease is an overmind coordinating at least one instance of /datum/disease/advance/sentient_disease
+A mob of type /mob/eye/disease is an overmind coordinating at least one instance of /datum/disease/advance/sentient_disease
 that has infected a host. All instances in a host will be synchronized with the stats of the overmind's disease_template. Any
 samples outside of a host will retain the stats they had when they left the host, but infecting a new host will cause
 the new instance inside the host to be updated to the template's stats.
 */
 
-/mob/camera/disease
+/mob/eye/disease
 	name = "Sentient Disease"
 	real_name = "Sentient Disease"
 	desc = ""
-	icon = 'icons/mob/silicon/cameramob.dmi'
+	icon = 'icons/mob/eyemob.dmi'
 	icon_state = "marker"
 	mouse_opacity = MOUSE_OPACITY_ICON
 	move_on_shuttle = FALSE
@@ -51,7 +51,7 @@ the new instance inside the host to be updated to the template's stats.
 	var/list/purchased_abilities
 	var/list/unpurchased_abilities
 
-/mob/camera/disease/Initialize(mapload)
+/mob/eye/disease/Initialize(mapload)
 	.= ..()
 
 	ADD_TRAIT(src, TRAIT_SIXTHSENSE, INNATE_TRAIT) //at least they'll have SOMEONE to talk to
@@ -75,7 +75,7 @@ the new instance inside the host to be updated to the template's stats.
 	freemove_end = world.time + FREEMOVE_TIME
 	freemove_end_timerid = addtimer(CALLBACK(src, PROC_REF(infect_random_patient_zero)), FREEMOVE_TIME, TIMER_STOPPABLE)
 
-/mob/camera/disease/Destroy()
+/mob/eye/disease/Destroy()
 	. = ..()
 	QDEL_NULL(adaptation_menu_action)
 	disease_template = null
@@ -85,7 +85,7 @@ the new instance inside the host to be updated to the template's stats.
 			S.overmind = null
 	browser = null
 
-/mob/camera/disease/Login()
+/mob/eye/disease/Login()
 	. = ..()
 	if(!. || !client)
 		return FALSE
@@ -93,7 +93,7 @@ the new instance inside the host to be updated to the template's stats.
 		to_chat(src, span_warning("You have [DisplayTimeText(freemove_end - world.time)] to select your first host. Click on a human to select your host."))
 
 
-/mob/camera/disease/get_status_tab_items()
+/mob/eye/disease/get_status_tab_items()
 	. = ..()
 	if(freemove)
 		. += "Host Selection Time: [round((freemove_end - world.time)/10)]s"
@@ -105,7 +105,7 @@ the new instance inside the host to be updated to the template's stats.
 			. += "Adaptation Ready: [round(adapt_ready/10, 0.1)]s"
 
 
-/mob/camera/disease/examine(mob/user)
+/mob/eye/disease/examine(mob/user)
 	. = ..()
 	if(isobserver(user))
 		. += {"[span_notice("[src] has [points]/[total_points] adaptation points.")]
@@ -113,7 +113,7 @@ the new instance inside the host to be updated to the template's stats.
 		for(var/datum/disease_ability/ability in purchased_abilities)
 			. += span_notice("[ability.name]")
 
-/mob/camera/disease/say(
+/mob/eye/disease/say(
 	message,
 	bubble_type,
 	list/spans = list(),
@@ -140,7 +140,7 @@ the new instance inside the host to be updated to the template's stats.
 			to_chat(listener, "[link] [rendered]")
 	return
 
-/mob/camera/disease/Move(NewLoc, Dir = 0)
+/mob/eye/disease/Move(NewLoc, Dir = 0)
 	if(freemove)
 		forceMove(NewLoc)
 	else
@@ -148,12 +148,12 @@ the new instance inside the host to be updated to the template's stats.
 			follow_next(Dir & NORTHWEST)
 			last_move_tick = world.time
 
-/mob/camera/disease/can_z_move(direction, turf/start, turf/destination, z_move_flags = NONE, mob/living/rider)
+/mob/eye/disease/can_z_move(direction, turf/start, turf/destination, z_move_flags = NONE, mob/living/rider)
 	if(freemove)
 		return ..()
 	return FALSE
 
-/mob/camera/disease/Hear(atom/movable/speaker, message_language, raw_message, radio_freq, list/spans, list/message_mods = list(), message_range)
+/mob/eye/disease/Hear(atom/movable/speaker, message_language, raw_message, radio_freq, list/spans, list/message_mods = list(), message_range)
 	. = ..()
 	var/atom/movable/to_follow = speaker
 	if(radio_freq)
@@ -172,13 +172,13 @@ the new instance inside the host to be updated to the template's stats.
 	to_chat(src, "[link] [message]")
 
 
-/mob/camera/disease/mind_initialize()
+/mob/eye/disease/mind_initialize()
 	. = ..()
 	if(!mind.has_antag_datum(/datum/antagonist/disease))
 		mind.add_antag_datum(/datum/antagonist/disease)
 	ADD_TRAIT(src, TRAIT_MEDICAL_HUD, INNATE_TRAIT)
 
-/mob/camera/disease/proc/pick_name()
+/mob/eye/disease/proc/pick_name()
 	var/static/list/taken_names
 	if(!taken_names)
 		taken_names = list("Unknown" = TRUE)
@@ -202,7 +202,7 @@ the new instance inside the host to be updated to the template's stats.
 	if(A)
 		A.disease_name = set_name
 
-/mob/camera/disease/proc/infect_random_patient_zero(del_on_fail = TRUE)
+/mob/eye/disease/proc/infect_random_patient_zero(del_on_fail = TRUE)
 	if(!freemove)
 		return FALSE
 	var/list/possible_hosts = list()
@@ -231,14 +231,14 @@ the new instance inside the host to be updated to the template's stats.
 		qdel(src)
 	return FALSE
 
-/mob/camera/disease/proc/force_infect(mob/living/L)
+/mob/eye/disease/proc/force_infect(mob/living/L)
 	var/datum/disease/advance/sentient_disease/V = disease_template.Copy()
 	var/result = L.ForceContractDisease(V, FALSE, TRUE)
 	if(result && freemove)
 		end_freemove()
 	return result
 
-/mob/camera/disease/proc/end_freemove()
+/mob/eye/disease/proc/end_freemove()
 	if(!freemove)
 		return
 	freemove = FALSE
@@ -254,7 +254,7 @@ the new instance inside the host to be updated to the template's stats.
 		deltimer(freemove_end_timerid)
 	set_sight(SEE_SELF)
 
-/mob/camera/disease/proc/add_infection(datum/disease/advance/sentient_disease/V)
+/mob/eye/disease/proc/add_infection(datum/disease/advance/sentient_disease/V)
 	disease_instances += V
 	hosts[V.affected_mob] = V
 	total_points = max(total_points, disease_instances.len)
@@ -276,7 +276,7 @@ the new instance inside the host to be updated to the template's stats.
 		set_following(V.affected_mob)
 	refresh_adaptation_menu()
 
-/mob/camera/disease/proc/remove_infection(datum/disease/advance/sentient_disease/V)
+/mob/eye/disease/proc/remove_infection(datum/disease/advance/sentient_disease/V)
 	if(QDELETED(src))
 		disease_instances -= V
 		hosts -= V.affected_mob
@@ -298,14 +298,14 @@ the new instance inside the host to be updated to the template's stats.
 			qdel(src)
 		refresh_adaptation_menu()
 
-/mob/camera/disease/proc/set_following(mob/living/L)
+/mob/eye/disease/proc/set_following(mob/living/L)
 	if(following_host)
 		UnregisterSignal(following_host, COMSIG_MOVABLE_MOVED)
 	RegisterSignal(L, COMSIG_MOVABLE_MOVED, PROC_REF(follow_mob))
 	following_host = L
 	follow_mob()
 
-/mob/camera/disease/proc/follow_next(reverse = FALSE)
+/mob/eye/disease/proc/follow_next(reverse = FALSE)
 	var/index = hosts.Find(following_host)
 	if(index)
 		if(reverse)
@@ -314,20 +314,20 @@ the new instance inside the host to be updated to the template's stats.
 			index = index == hosts.len ? 1 : index + 1
 		set_following(hosts[index])
 
-/mob/camera/disease/proc/follow_mob(datum/source, newloc, dir)
+/mob/eye/disease/proc/follow_mob(datum/source, newloc, dir)
 	SIGNAL_HANDLER
 
 	var/turf/T = get_turf(following_host)
 	if(T)
 		forceMove(T)
 
-/mob/camera/disease/DblClickOn(atom/A, params)
+/mob/eye/disease/DblClickOn(atom/A, params)
 	if(hosts[A])
 		set_following(A)
 	else
 		..()
 
-/mob/camera/disease/ClickOn(atom/A, params)
+/mob/eye/disease/ClickOn(atom/A, params)
 	if(freemove && ishuman(A))
 		var/mob/living/carbon/human/H = A
 		if(tgui_alert(usr, "Select [H.name] as your initial host?", "Select Host", list("Yes", "No")) != "Yes")
@@ -339,20 +339,20 @@ the new instance inside the host to be updated to the template's stats.
 	else
 		..()
 
-/mob/camera/disease/proc/adapt_cooldown()
+/mob/eye/disease/proc/adapt_cooldown()
 	to_chat(src, span_notice("You have altered your genetic structure. You will be unable to adapt again for [DisplayTimeText(adaptation_cooldown)]."))
 	next_adaptation_time = world.time + adaptation_cooldown
 	addtimer(CALLBACK(src, PROC_REF(notify_adapt_ready)), adaptation_cooldown)
 
-/mob/camera/disease/proc/notify_adapt_ready()
+/mob/eye/disease/proc/notify_adapt_ready()
 	to_chat(src, span_notice("You are now ready to adapt again."))
 	refresh_adaptation_menu()
 
-/mob/camera/disease/proc/refresh_adaptation_menu()
+/mob/eye/disease/proc/refresh_adaptation_menu()
 	if(browser_open)
 		adaptation_menu()
 
-/mob/camera/disease/proc/adaptation_menu()
+/mob/eye/disease/proc/adaptation_menu()
 	var/datum/disease/advance/sentient_disease/DT = disease_template
 	if(!DT)
 		return
@@ -399,7 +399,7 @@ the new instance inside the host to be updated to the template's stats.
 	browser.open()
 	browser_open = TRUE
 
-/mob/camera/disease/Topic(href, list/href_list)
+/mob/eye/disease/Topic(href, list/href_list)
 	..()
 	if(href_list["close"])
 		browser_open = FALSE
@@ -443,7 +443,7 @@ the new instance inside the host to be updated to the template's stats.
 	button_icon_state = "disease_menu"
 
 /datum/action/innate/disease_adapt/Activate()
-	var/mob/camera/disease/D = owner
+	var/mob/eye/disease/D = owner
 	D.adaptation_menu()
 
 #undef FREEMOVE_TIME

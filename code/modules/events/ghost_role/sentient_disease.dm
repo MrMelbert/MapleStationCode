@@ -24,9 +24,9 @@
 	if(isnull(chosen_one))
 		return NOT_ENOUGH_PLAYERS
 
-	var/mob/camera/disease/virus = new /mob/camera/disease(SSmapping.get_station_center())
+	var/mob/eye/disease/virus = new /mob/eye/disease(SSmapping.get_station_center())
 	virus.key = chosen_one.key
-	INVOKE_ASYNC(virus, TYPE_PROC_REF(/mob/camera/disease, pick_name))
+	INVOKE_ASYNC(virus, TYPE_PROC_REF(/mob/eye/disease, pick_name))
 	message_admins("[ADMIN_LOOKUPFLW(virus)] has been made into a sentient disease by an event.")
 	virus.log_message("was spawned as a sentient disease by an event.", LOG_GAME)
 	spawned_mobs += virus

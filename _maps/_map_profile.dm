@@ -95,9 +95,13 @@ SOFTWARE.
 	InitGlobalalldirs()
 	InitGlobaladjacent_direction_lookup()
 	InitGlobalpipe_color_name()
+	InitGlobalsortInstance()
+	InitGlobalpipe_colors_ordered()
 	InitGlobalwire_node_generating_types()
 	InitGlobalemissive_color()
 	InitGlobalem_block_color()
+	InitGlobalcameranet()
+	InitGlobalai_status_display_emotes()
 	InitGlobalstarlight_range()
 	InitGlobalstarlight_power()
 	InitGlobalstarlight_color()
@@ -173,8 +177,6 @@ SOFTWARE.
 	var/preview_state = icon_state
 	var/gags = greyscale_config
 	greyscale_config = null
-	nodes = list()
-	nodes.len = device_type
 	atmos_init()
 	if(gags)
 		icon_state = preview_state
@@ -242,8 +244,7 @@ SOFTWARE.
 	icon_state = null
 	overlays = list()
 	for(var/atom/movable/spawned in owned_spawned)
-		var/image/preview = new
-		preview.appearance = spawned.appearance
+		var/image/preview = image(spawned)
 		overlays += preview
 
 // Cables and pipes are covered by a floor tile through /datum/element/undertile, which reacts to
@@ -524,6 +525,8 @@ SOFTWARE.
 // Smart pipes need those neighboring port directions for can_be_node().
 /obj/machinery/atmospherics/demir_prepare_state()
 	..()
+	nodes = list()
+	nodes.len = device_type
 	if(pipe_flags & PIPING_CARDINAL_AUTONORMALIZE)
 		normalize_cardinal_directions()
 	set_init_directions(initialize_directions)
@@ -648,8 +651,9 @@ SOFTWARE.
 	update_appearance()
 	return ..()
 
+// Initialize() puts the extinguisher in and updates the icon.
 /obj/structure/extinguisher_cabinet/demir_bake_appearance()
-	update_appearance(UPDATE_ICON)
+	Initialize(TRUE)
 
 /atom/proc/demir_finish_appearance()
 	return
@@ -684,12 +688,6 @@ SOFTWARE.
 	demir_light_height = light_height
 
 /obj/machinery/demir_apply_light()
-	if(status == LIGHT_OK)
-		on = TRUE
-		light_range = brightness
-		light_power = bulb_power
-		light_color = color || bulb_colour
-		light_dir = REVERSE_DIR(dir)
 	demir_calculating_light = TRUE
 	demir_power_change()
 	demir_calculating_light = FALSE
@@ -700,6 +698,13 @@ SOFTWARE.
 // runs update(). Their power_change() reads the raw area channel, so the checkbox is applied here.
 /obj/machinery/light/demir_apply_light()
 	setDir(dir)
+	if(status == LIGHT_OK)
+		on = TRUE
+		light_range = brightness
+		light_power = bulb_power
+		light_color = color || bulb_colour
+		light_dir = REVERSE_DIR(dir)
+
 	return ..()
 
 /obj/machinery/light/demir_power_change()
@@ -716,6 +721,12 @@ SOFTWARE.
 /obj/machinery/light_switch/demir_power_change()
 	..()
 	set_light(area.lightswitch ? 0 : light_on_range)
+
+// check_updates() remembers what it last drew. Reset it, or the bake skips the indicator lights.
+/obj/machinery/power/apc/demir_power_change()
+	..()
+	update_state = initial(update_state)
+	update_overlay = initial(update_overlay)
 
 /turf/open/floor/circuit/demir_apply_light()
 	if(!always_off && demir_area_powered(get_area(src), AREA_USAGE_LIGHT))

@@ -75,7 +75,7 @@
 	if(pain_heal_amount > 0)
 		owner.heal_pain(pain_heal_amount * seconds_between_ticks, targeted_zone)
 	if(SPT_PROB(10, seconds_between_ticks) && held_bodypart.get_modified_pain() > 0)
-		to_chat(owner, span_smallnoticeital("[pressed_item] dulls the pain in your [held_bodypart.name] a little."))
+		to_chat(owner, span_smallnoticeital("[pressed_item] dulls the pain in your [held_bodypart.plaintext_zone] a little."))
 
 /**
  * Check on move whether [holder] is still adjacent to [owner].

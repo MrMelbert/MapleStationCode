@@ -5,7 +5,7 @@
 	viable_mobtypes = list(/mob/living/carbon/human)
 	mutable = FALSE
 	bypasses_immunity = TRUE
-	var/mob/camera/disease/overmind
+	var/mob/eye/disease/overmind
 	var/disease_id
 
 /datum/disease/advance/sentient_disease/New()

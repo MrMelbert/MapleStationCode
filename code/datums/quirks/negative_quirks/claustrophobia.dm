@@ -25,7 +25,7 @@
 			nick_spotted = TRUE
 			break
 
-	if(!nick_spotted && isturf(quirk_holder.loc))
+	if(!nick_spotted && (isturf(quirk_holder.loc) || istype(quirk_holder.loc, /obj/effect/dummy/phased_mob)))
 		quirk_holder.clear_mood_event("claustrophobia")
 		return
 

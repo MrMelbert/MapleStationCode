@@ -48,6 +48,44 @@
 /obj/structure/cable,
 /turf/open/floor/iron/white,
 /area/station/medical/storage)
+"aae" = (
+/obj/effect/turf_decal/trimline/neutral/filled/line{
+	dir = 4
+	},
+/obj/structure/sign/poster/random/directional/east,
+/obj/machinery/light/directional/east,
+/turf/open/floor/iron,
+/area/station/hallway/primary/central)
+"aaf" = (
+/obj/structure/closet/secure_closet/brig/genpop,
+/obj/item/radio/intercom/directional/east,
+/obj/effect/turf_decal/tile/red/half/contrasted{
+	dir = 4
+	},
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/iron/dark/side{
+	dir = 4
+	},
+/area/station/security/execution/transfer)
+"aag" = (
+/obj/machinery/duct,
+/obj/structure/curtain,
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/iron/freezer,
+/area/station/commons/toilet/restrooms)
+"aah" = (
+/obj/structure/toilet{
+	dir = 8
+	},
+/obj/machinery/button/door/directional/south{
+	id = "l_bathroom1";
+	name = "Lock Control";
+	normaldoorcontrol = 1;
+	specialfunctions = 4
+	},
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/iron/freezer,
+/area/station/commons/toilet/restrooms)
 "aai" = (
 /obj/structure/cable,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
@@ -55,6 +93,79 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/wood,
 /area/station/command/heads_quarters/captain)
+"aaj" = (
+/obj/machinery/button/door/directional/south{
+	id = "l_bathroom2";
+	name = "Lock Control";
+	normaldoorcontrol = 1;
+	specialfunctions = 4
+	},
+/obj/structure/toilet{
+	dir = 8
+	},
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/iron/freezer,
+/area/station/commons/toilet/restrooms)
+"aak" = (
+/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
+	dir = 1
+	},
+/obj/machinery/duct,
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/iron/freezer,
+/area/station/medical/break_room/bathroom)
+"aal" = (
+/obj/effect/turf_decal/trimline/brown/filled/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/trimline/green/filled/line{
+	dir = 8
+	},
+/obj/machinery/light/cold/directional/west,
+/turf/open/floor/iron,
+/area/station/hallway/primary/upper)
+"aam" = (
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 8
+	},
+/obj/effect/turf_decal/stripes/line{
+	dir = 8
+	},
+/obj/machinery/light/cold/directional/west,
+/turf/open/floor/iron,
+/area/station/hallway/primary/port)
+"aan" = (
+/obj/effect/turf_decal/stripes/red/line,
+/obj/effect/turf_decal/stripes/red/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/caution/red,
+/obj/machinery/light/small/directional/east,
+/turf/open/floor/plating,
+/area/station/service/chapel/funeral)
+"aao" = (
+/obj/structure/closet/firecloset/full,
+/obj/effect/turf_decal/delivery,
+/obj/machinery/light/small/directional/west,
+/turf/open/floor/iron/dark/smooth_half{
+	dir = 1
+	},
+/area/station/engineering/atmos/experiment_room)
+"aap" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4
+	},
+/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 1
+	},
+/obj/machinery/light/directional/north,
+/turf/open/floor/iron,
+/area/station/hallway/primary/port)
+"aaq" = (
+/obj/machinery/light/directional/north,
+/turf/open/floor/iron,
+/area/station/hallway/primary/aft)
 "aaE" = (
 /obj/machinery/door/airlock{
 	id_tag = "l_bathroom1";
@@ -20045,16 +20156,6 @@
 /obj/effect/mapping_helpers/airlock/unres,
 /turf/open/floor/plating,
 /area/station/maintenance/port/lower)
-"gjw" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
-/obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2,
-/obj/effect/turf_decal/trimline/yellow/filled/line{
-	dir = 1
-	},
-/turf/open/floor/iron,
-/area/station/hallway/primary/port)
 "gjz" = (
 /obj/structure/reagent_dispensers/watertank,
 /turf/open/floor/plating,
@@ -25155,13 +25256,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/science/breakroom)
-"hJG" = (
-/obj/structure/closet/firecloset/full,
-/obj/effect/turf_decal/delivery,
-/turf/open/floor/iron/dark/smooth_half{
-	dir = 1
-	},
-/area/station/engineering/atmos/experiment_room)
 "hJM" = (
 /obj/structure/table,
 /obj/item/paper_bin{
@@ -34188,13 +34282,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/maintenance/disposal/incinerator)
-"klI" = (
-/obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
-	dir = 1
-	},
-/obj/machinery/duct,
-/turf/open/floor/iron/freezer,
-/area/station/medical/break_room/bathroom)
 "klL" = (
 /obj/structure/cable,
 /obj/machinery/door/airlock/maintenance,
@@ -36704,18 +36791,6 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/space/openspace,
 /area/space/nearstation)
-"kXS" = (
-/obj/machinery/button/door/directional/south{
-	id = "l_bathroom2";
-	name = "Lock Control";
-	normaldoorcontrol = 1;
-	specialfunctions = 4
-	},
-/obj/structure/toilet{
-	dir = 8
-	},
-/turf/open/floor/iron/freezer,
-/area/station/commons/toilet/restrooms)
 "kXT" = (
 /obj/effect/decal/cleanable/glass,
 /obj/structure/cable,
@@ -40816,16 +40891,6 @@
 /obj/structure/fluff/shower_drain,
 /turf/open/floor/plating,
 /area/station/maintenance/old_rec)
-"mjB" = (
-/obj/structure/closet/secure_closet/brig/genpop,
-/obj/item/radio/intercom/directional/east,
-/obj/effect/turf_decal/tile/red/half/contrasted{
-	dir = 4
-	},
-/turf/open/floor/iron/dark/side{
-	dir = 4
-	},
-/area/station/security/execution/transfer)
 "mjE" = (
 /obj/structure/grille/broken,
 /obj/structure/cable,
@@ -48188,11 +48253,6 @@
 /obj/effect/turf_decal/tile/blue/fourcorners,
 /turf/open/floor/iron,
 /area/station/medical/medbay/upper)
-"ooZ" = (
-/obj/machinery/duct,
-/obj/structure/curtain,
-/turf/open/floor/iron/freezer,
-/area/station/commons/toilet/restrooms)
 "opc" = (
 /obj/machinery/conveyor_switch/oneway{
 	id = "cargodelivery";
@@ -53164,18 +53224,6 @@
 /obj/machinery/computer/security/telescreen/entertainment/directional/east,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/exit)
-"pOh" = (
-/obj/structure/toilet{
-	dir = 8
-	},
-/obj/machinery/button/door/directional/south{
-	id = "l_bathroom1";
-	name = "Lock Control";
-	normaldoorcontrol = 1;
-	specialfunctions = 4
-	},
-/turf/open/floor/iron/freezer,
-/area/station/commons/toilet/restrooms)
 "pOk" = (
 /obj/effect/mapping_helpers/airlock/access/any/supply/mining,
 /obj/machinery/door/firedoor,
@@ -78159,14 +78207,6 @@
 	dir = 4
 	},
 /area/station/science/robotics/lab)
-"xjF" = (
-/obj/effect/turf_decal/stripes/red/line,
-/obj/effect/turf_decal/stripes/red/line{
-	dir = 1
-	},
-/obj/effect/turf_decal/caution/red,
-/turf/open/floor/plating,
-/area/station/service/chapel/funeral)
 "xjV" = (
 /obj/effect/turf_decal/tile/yellow/fourcorners,
 /obj/structure/table/reinforced,
@@ -80016,15 +80056,6 @@
 /obj/effect/turf_decal/bot,
 /turf/open/floor/iron,
 /area/station/service/kitchen)
-"xLh" = (
-/obj/effect/turf_decal/trimline/yellow/filled/line{
-	dir = 8
-	},
-/obj/effect/turf_decal/stripes/line{
-	dir = 8
-	},
-/turf/open/floor/iron,
-/area/station/hallway/primary/port)
 "xLk" = (
 /turf/closed/wall/r_wall,
 /area/station/science/ordnance/storage)
@@ -97089,7 +97120,7 @@ kuO
 enU
 xEp
 tAw
-hJG
+aao
 xEp
 cLv
 loY
@@ -104480,7 +104511,7 @@ huI
 gzj
 gzj
 urX
-mjB
+aaf
 sYe
 gzj
 gzj
@@ -114525,7 +114556,7 @@ iYB
 iYB
 lmk
 nqY
-oAb
+aae
 bQe
 iyw
 iYB
@@ -115588,9 +115619,9 @@ cVF
 cMQ
 cEs
 ygC
-kXS
+aaj
 fZZ
-pOh
+aah
 fZZ
 syc
 nTF
@@ -115851,7 +115882,7 @@ fZZ
 fZZ
 fZZ
 dgP
-ooZ
+aag
 fZZ
 wCl
 xSg
@@ -169795,7 +169826,7 @@ fnI
 bYt
 qSb
 nYG
-xLh
+aam
 pPk
 nvb
 qpi
@@ -170061,7 +170092,7 @@ hVg
 jGV
 jGV
 gqp
-gjw
+aap
 pyO
 pwP
 yaO
@@ -172313,7 +172344,7 @@ xzK
 rmm
 wUx
 rmm
-xjF
+aan
 qXZ
 gQA
 iol
@@ -173145,7 +173176,7 @@ muC
 muC
 muC
 muC
-iKd
+aaq
 uBV
 jlu
 ifT
@@ -179564,7 +179595,7 @@ oAL
 qgG
 oAL
 oAL
-oAL
+aal
 oAL
 oAL
 oAL
@@ -181865,7 +181896,7 @@ dFe
 dGU
 tPK
 fkr
-klI
+aak
 rEd
 tEI
 xQO

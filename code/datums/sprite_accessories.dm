@@ -2197,7 +2197,8 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = "Aquatic"
 	icon_state = "aqua"
 
-/datum/sprite_accessory/frills/sharky // Sprite ported from Effigy
+// Sprite ported from Effigy
+/datum/sprite_accessory/frills/sharky
 	icon = 'maplestation_modules/icons/mob/ears/fish.dmi'
 	name = "Sharky"
 	icon_state = "shark"
