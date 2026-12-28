@@ -96,7 +96,7 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy)
 
 /// Takes in an accessory list and returns the first entry from that list, ensuring that we dont return SPRITE_ACCESSORY_NONE in the process.
 /proc/get_consistent_feature_entry(list/accessory_feature_list)
-	var/consistent_entry = (accessory_feature_list- SPRITE_ACCESSORY_NONE)[1]
+	var/consistent_entry = (accessory_feature_list - SPRITE_ACCESSORY_NONE)[1]
 	ASSERT(!isnull(consistent_entry))
 	return consistent_entry
 

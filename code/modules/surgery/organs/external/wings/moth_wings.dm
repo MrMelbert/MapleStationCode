@@ -7,6 +7,7 @@
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/wings/moth
 	organ_flags = parent_type::organ_flags | ORGAN_HAS_DNA
+	dna_block_type = /datum/dna_block/feature/accessory/moth
 
 	///Are we burned?
 	var/burnt = FALSE

@@ -76,6 +76,7 @@ SUBSYSTEM_DEF(accessories) // just 'accessories' for brevity
 
 	socks_list = init_sprite_accessory_subtypes(/datum/sprite_accessory/clothing/socks)[DEFAULT_SPRITE_LIST]
 
+	feature_list = list()
 	for(var/obj/item/organ/some_organ as anything in valid_subtypesof(/obj/item/organ))
 		if(!some_organ::associated_sprite_accessory || !some_organ::bodypart_overlay)
 			continue

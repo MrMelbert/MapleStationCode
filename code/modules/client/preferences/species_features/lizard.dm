@@ -71,7 +71,7 @@
 	should_generate_icons = TRUE
 	relevant_organ = /obj/item/organ/horns
 
-/datum/preference/choiced/lizard_horns/compile_constant_data()
+/datum/preference/choiced/species_feature/compile_constant_data()
 	var/list/data = ..()
 	data[SUPPLEMENTAL_FEATURE_KEY] = "feature_lizard_horn_color"
 	return data

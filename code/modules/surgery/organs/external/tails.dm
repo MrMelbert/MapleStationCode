@@ -8,7 +8,7 @@
 	zone = BODY_ZONE_PRECISE_GROIN
 	slot = ORGAN_SLOT_EXTERNAL_TAIL
 
-	associated_sprite_accessory = /datum/sprite_accessory/tails/cat_tail
+	associated_sprite_accessory = /datum/sprite_accessory/tails/cat
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
 
 	// defaults to cat, but the parent type shouldn't be created regardless
@@ -167,7 +167,7 @@
 	name = "cat tail"
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/cat
-	associated_sprite_accessory = /datum/sprite_accessory/tails/cat_tail
+	associated_sprite_accessory = /datum/sprite_accessory/tails/cat
 	wag_flags = WAG_ABLE
 
 /obj/item/organ/tail/cat/get_butt_sprite()

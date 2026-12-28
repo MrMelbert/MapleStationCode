@@ -226,16 +226,12 @@ GLOBAL_LIST_INIT(dna_feature_blocks, init_feature_block_types())
 			stack_trace("Missing bodypart overlay for organ: [some_organ]")
 			continue
 
-		var/feature_key = some_organ::bodypart_overlay::feature_key
-		var/block_type = /datum/dna_block/feature/accessory
-		// snowflake cases... need to find a better way to do this later
-		switch(feature_key)
-			if(/datum/bodypart_overlay/mutant/wings/moth::feature_key, /datum/bodypart_overlay/mutant/antennae::feature_key, FEATURE_MOTH_MARKINGS)
-				block_type = /datum/dna_block/feature/accessory/moth
-
-		var/datum/dna_block/feature/accessory/new_block = new(some_organ)
+		var/datum/dna_block/feature/accessory/new_block = new some_organ.dna_block_type()
+		new_block.feature_key = some_organ::bodypart_overlay::feature_key
+		new_block.key = some_organ::bodypart_overlay
 		if(.[new_block.key])
 			stack_trace("Duplicate accessory feature block key: [new_block.key]")
+			qdel(new_block)
 			continue
 		.[new_block.key] = new_block
 		found_sprite_accessories += some_organ::associated_sprite_accessory

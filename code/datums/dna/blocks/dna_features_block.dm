@@ -22,11 +22,6 @@
 /datum/dna_block/feature/accessory
 	abstract_type = /datum/dna_block/feature/accessory
 
-/datum/dna_block/feature/accessory/New(obj/item/organ/base_type)
-	. = ..()
-	feature_key = base_type::bodypart_overlay::feature_key
-	key = base_type
-
 /datum/dna_block/feature/accessory/create_unique_block(mob/living/carbon/human/target)
 	var/block_value = SSaccessories.feature_list[feature_key].Find(target.dna.features[feature_key])
 	var/max_value = length(SSaccessories.feature_list[feature_key])
@@ -44,3 +39,9 @@
 	if(target.dna.features[feature_key] == "Burnt Off")
 		return random_string(block_length, GLOB.hex_characters)
 	return ..()
+
+/datum/dna_block/feature/accessory/moth/markings
+	feature_key = FEATURE_MOTH_MARKINGS
+
+/datum/dna_block/feature/accessory/lizard_markings
+	feature_key = FEATURE_LIZARD_MARKINGS

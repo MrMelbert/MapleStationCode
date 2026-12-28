@@ -1972,7 +1972,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	icon_state = "short"
 	spine_key = NONE
 
-/datum/sprite_accessory/tails/cat_tail
+/datum/sprite_accessory/tails/cat
 	name = "Cat"
 	icon = 'icons/mob/human/cat_features.dmi'
 	icon_state = "default"

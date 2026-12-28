@@ -6,10 +6,12 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 /obj/item/organ
 	/// The overlay datum that actually draws stuff on the limb
 	var/datum/bodypart_overlay/mutant/bodypart_overlay
-
+	/// Typepath of what sprite accessory this organ is associated with - tied to bodypart overlay usually and DNA optionally
 	var/datum/sprite_accessory/associated_sprite_accessory
 
-	var/tied_to_dna = FALSE
+	/// If the organ has DNA associated (see [ORGAN_HAS_DNA]), this is what kind of DNA
+	/// This pertains to that; what kind of DNA block we have if we have a bodypart overlay
+	var/dna_block_type = /datum/dna_block/feature/accessory
 
 	///Set to EXTERNAL_BEHIND, EXTERNAL_FRONT or EXTERNAL_ADJACENT if you want to draw one of those layers as the object sprite. FALSE to use your own
 	///This will not work if it doesn't have a limb to generate it's icon with
@@ -72,8 +74,7 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 		return
 
 	var/list/feature_list = bodypart_overlay.get_global_feature_list()
-
-	var/datum/dna_block/feature/feature_block = GLOB.dna_feature_blocks[type]
+	var/datum/dna_block/feature/feature_block = GLOB.dna_feature_blocks[bodypart_overlay.type]
 	bodypart_overlay.set_appearance_from_name(feature_list[deconstruct_block(feature_block.get_block(features), feature_list.len)])
 
 ///If you need to change an external_organ for simple one-offs, use this. Pass the accessory type : /datum/accessory/something
@@ -237,7 +238,9 @@ Unlike normal organs, we're actually inside a persons limbs at all times
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/antennae
+	associated_sprite_accessory = /datum/sprite_accessory/moth_antennae
 	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL | ORGAN_HAS_DNA
+	dna_block_type = /datum/dna_block/feature/accessory/moth
 
 	///Are we burned?
 	var/burnt = FALSE

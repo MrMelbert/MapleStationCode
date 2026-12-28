@@ -50,7 +50,7 @@
 	LAZYOR(species.family_heirlooms, /obj/item/toy/cattoy)
 
 // Felinid extra customization
-/datum/sprite_accessory/tails/human/cat/big
+/datum/sprite_accessory/tails/cat/cat/big
 	name = "Big"
 	icon_state = "big"
 	icon = 'maplestation_modules/icons/mob/tails/cat.dmi'
