@@ -242,7 +242,7 @@
 	return (src in viewers(min_range, worn_item.loc))
 
 /mob/living/silicon/ai/can_examine_worn_item(obj/item/worn_item, min_range = 7)
-	return GLOB.cameranet.checkCameraVis(worn_item.loc)
+	return SScameras.is_visible_by_cameras(worn_item.loc)
 
 /obj/item/card/id/Topic(href, list/href_list)
 	. = ..()

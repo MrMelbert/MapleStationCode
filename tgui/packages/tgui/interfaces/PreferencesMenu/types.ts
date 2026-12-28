@@ -1,6 +1,6 @@
 import type { BooleanLike } from 'tgui-core/react';
 
-import type { sendAct } from '../../backend';
+import type { sendAct } from '../../events/act';
 import type { Language } from './CharacterPreferences/_LanguagePicker'; // NON-MODULE CHANGE
 import type { LimbCategory } from './CharacterPreferences/_LimbManager'; // NON-MODULE CHANGE
 import type {

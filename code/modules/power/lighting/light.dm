@@ -702,6 +702,11 @@
 			continue
 		INVOKE_ASYNC(src, PROC_REF(flicker))
 
+/obj/machinery/light/on_changed_z_level(turf/old_turf, turf/new_turf, same_z_layer, notify_contents)
+	. = ..()
+	if(!QDELING(src))
+		update(FALSE)
+
 /**
  * All the effects that occur when a light falls off a wall that it was hung onto.
  */
@@ -727,7 +732,7 @@
 	icon_state = "floor"
 	brightness = 4
 	light_angle = 360
-	layer = LOW_OBJ_LAYER
+	layer = BELOW_CATWALK_LAYER
 	plane = FLOOR_PLANE
 	light_type = /obj/item/light/bulb
 	fitting = "bulb"
@@ -744,4 +749,6 @@
 /obj/machinery/light/floor/transport
 	name = "transport light"
 	break_if_moved = FALSE
+	// has to render above tram things (trams are stupid)
 	layer = BELOW_OPEN_DOOR_LAYER
+	plane = GAME_PLANE

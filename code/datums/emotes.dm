@@ -443,10 +443,7 @@
 	if(!eye_turf || eye_turf.z != target_turf.z)
 		return FALSE
 
-	// NON-MODULE CHANGE
-	// if(!SScameras || !SScameras.is_visible_by_cameras(eye_turf) || !SScameras.is_visible_by_cameras(target_turf))
-	// 	return FALSE
-	if(!GLOB.cameranet.checkTurfVis(eye_turf) || !GLOB.cameranet.checkTurfVis(target_turf))
+	if(!SScameras || !SScameras.is_visible_by_cameras(eye_turf) || !SScameras.is_visible_by_cameras(target_turf))
 		return FALSE
 
 	return (target_turf in eye.get_visible_turfs())

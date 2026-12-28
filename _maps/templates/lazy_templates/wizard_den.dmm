@@ -392,9 +392,7 @@
 /turf/open/floor/grass,
 /area/centcom/wizard_station)
 "qg" = (
-/obj/structure/railing{
-	layer = 3.1
-	},
+/obj/structure/railing,
 /obj/structure/railing/corner{
 	dir = 4
 	},
@@ -538,11 +536,8 @@
 /turf/open/floor/engine/cult,
 /area/centcom/wizard_station)
 "Fp" = (
+/obj/structure/railing,
 /obj/structure/railing{
-	layer = 3.1
-	},
-/obj/structure/railing{
-	layer = 3.1;
 	dir = 1
 	},
 /turf/open/floor/engine/cult,

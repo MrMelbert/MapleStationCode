@@ -3,8 +3,8 @@
 	icon = 'icons/effects/eldritch.dmi'
 	icon_state = "small_rune_1"
 	duration = 1 MINUTES
-	layer = LOW_SIGIL_LAYER
-	plane = GAME_PLANE
+	plane = FLOOR_PLANE
+	layer = LOWER_RUNE_LAYER
 
 /obj/effect/temp_visual/glowing_rune/Initialize(mapload)
 	. = ..()
@@ -12,3 +12,4 @@
 	pixel_x = rand(-6, 6)
 	icon_state = "small_rune_[rand(12)]"
 	update_appearance()
+	ADD_TRAIT(src, TRAIT_MOPABLE, INNATE_TRAIT)

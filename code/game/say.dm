@@ -112,7 +112,6 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	return !HAS_TRAIT(src, TRAIT_MUTE)
 
 /atom/movable/proc/send_speech(message, range = 7, obj/source = src, bubble_type, list/spans, datum/language/message_language, list/message_mods = list(), forced = FALSE, tts_message, list/tts_filter)
-	var/found_client = FALSE
 	var/list/listeners = get_hearers_in_view(range, source)
 	var/list/listened = list()
 	for(var/atom/movable/hearing_movable as anything in listeners)
@@ -121,8 +120,6 @@ GLOBAL_LIST_INIT(freqtospan, list(
 			continue
 		if(hearing_movable.Hear(src, message_language, message, null, spans, message_mods, range))
 			listened += hearing_movable
-		if(!found_client && length(hearing_movable.client_mobs_in_contents))
-			found_client = TRUE
 
 	var/tts_message_to_use = tts_message
 	if(!tts_message_to_use)
@@ -135,7 +132,7 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	if(length(tts_filter) > 0)
 		filter += tts_filter.Join(",")
 
-	if(voice && found_client)
+	if(voice)
 		INVOKE_ASYNC(SStts, TYPE_PROC_REF(/datum/controller/subsystem/tts, queue_tts_message), src, html_decode(tts_message_to_use), message_language, voice, filter.Join(","), listened, message_range = range, pitch = pitch)
 
 /// Determines if names seen in chat are colored to the speaker's runechat

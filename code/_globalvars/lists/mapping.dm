@@ -92,6 +92,16 @@ GLOBAL_LIST_INIT(alldirs, list(
 	SOUTHEAST,
 	SOUTHWEST,
 ))
+GLOBAL_LIST_INIT(alldirs_dmi_order, list(
+	SOUTH,
+	NORTH,
+	EAST,
+	WEST,
+	SOUTHEAST,
+	SOUTHWEST,
+	NORTHEAST,
+	NORTHWEST,
+))
 
 /// list of all landmarks created
 GLOBAL_LIST_EMPTY(landmarks_list)
