@@ -241,6 +241,9 @@ GLOBAL_LIST_INIT(phobia_objs, list(
 		/obj/item/storage/fancy/cigarettes/cigpack_carp,
 		/obj/item/stack/sheet/animalhide/carp,
 		/obj/item/toy/plush/carpplushie,
+		// NON-MODULAR CHANGE
+		/obj/item/storage/bag/fishing/carpskin,
+		// NON-MODULAR CHANGE END
 	)),
 	"clowns" = typecacheof(list(
 		/obj/item/bedsheet/clown,
