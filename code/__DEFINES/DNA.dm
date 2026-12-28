@@ -41,14 +41,6 @@
 #define FEATURE_ANIMID_TYPE "animid_type"
 #define FEATURE_LEGS "legs"
 
-///flag for the transfer_flag argument from dna/proc/copy_dna(). This one makes it so the SE is copied too.
-#define COPY_DNA_SE (1<<0)
-///flag for the transfer_flag argument from dna/proc/copy_dna(). This one copies the species.
-#define COPY_DNA_SPECIES (1<<1)
-///flag for the transfer_flag argument from dna/proc/copy_dna(). This one copies the mutations.
-#define COPY_DNA_MUTATIONS (1<<2)
-
-
 //organ slots
 #define ORGAN_SLOT_ADAMANTINE_RESONATOR "adamantine_resonator"
 #define ORGAN_SLOT_APPENDIX "appendix"

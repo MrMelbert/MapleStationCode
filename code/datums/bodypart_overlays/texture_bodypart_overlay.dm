@@ -41,10 +41,18 @@
 	texture_icon = 'icons/mob/human/textures.dmi'
 	overlay_priority = BODYPART_OVERLAY_VOIDWALKER_CURSE
 
+/datum/bodypart_texture/spacey/modify_bodypart_appearance(image/appearance, overlay_flags)
+	. = ..()
+	appearance.color = COLOR_WHITE
+
 /datum/bodypart_texture/carpskin
 	texture_icon_state = "carpskin"
 	texture_icon = 'icons/mob/human/textures.dmi'
 	overlay_priority = BODYPART_OVERLAY_CARP_INFUSION
+
+/datum/bodypart_texture/carpskin/modify_bodypart_appearance(image/appearance, overlay_flags)
+	. = ..()
+	appearance.color = COLOR_WHITE
 
 /datum/bodypart_texture/checkered
 	texture_icon_state = "checkered"
