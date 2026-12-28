@@ -11,7 +11,7 @@
 	flags_inv = HIDEMASK|HIDEEARS|HIDEEYES|HIDEHAIR|HIDEFACIALHAIR|HIDEFACE|HIDESNOUT
 	resistance_flags = ACID_PROOF
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH | PEPPERPROOF
-	var/texture_type = /datum/bodypart_overlay/texture/mesh/biosuit
+	var/texture_type = /datum/bodypart_texture/mesh/biosuit
 	// Icon_state passed into clothing dirt component
 	var/dirt_state = "bio_dirt"
 
@@ -46,7 +46,7 @@
 	equip_delay_other = 70
 	resistance_flags = ACID_PROOF
 	supports_variations_flags = CLOTHING_DIGITIGRADE_MASK
-	var/texture_type = /datum/bodypart_overlay/texture/mesh/biosuit
+	var/texture_type = /datum/bodypart_texture/mesh/biosuit
 
 /obj/item/clothing/suit/bio_suit/Initialize(mapload)
 	. = ..()
@@ -108,11 +108,11 @@
 //Janitor's biosuit, grey with purple arms
 /obj/item/clothing/head/bio_hood/janitor
 	icon_state = "bio_janitor"
-	texture_type = /datum/bodypart_overlay/texture/mesh/biosuit_dark
+	texture_type = /datum/bodypart_texture/mesh/biosuit_dark
 
 /obj/item/clothing/suit/bio_suit/janitor
 	icon_state = "bio_janitor"
-	texture_type = /datum/bodypart_overlay/texture/mesh/biosuit_dark
+	texture_type = /datum/bodypart_texture/mesh/biosuit_dark
 
 /obj/item/clothing/suit/bio_suit/janitor/Initialize(mapload)
 	. = ..()
@@ -144,7 +144,7 @@
 	inhand_icon_state = "bio_suit"
 	strip_delay = 40
 	equip_delay_other = 20
-	texture_type = /datum/bodypart_overlay/texture/mesh/black
+	texture_type = /datum/bodypart_texture/mesh/black
 
 /obj/item/clothing/suit/bio_suit/plaguedoctorsuit/Initialize(mapload)
 	. = ..()

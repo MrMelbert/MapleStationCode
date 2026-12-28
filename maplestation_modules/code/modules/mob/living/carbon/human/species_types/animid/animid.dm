@@ -169,17 +169,19 @@ GLOBAL_LIST_INIT_TYPED(animid_singletons, /datum/animid_type, init_animid_single
 
 // Generic ear type
 /datum/bodypart_overlay/mutant/ears
-	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
 	color_source = ORGAN_COLOR_HAIR
-
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_ADJACENT = BODY_ADJ_LAYER,
+	)
 	/// This layer is colored skin color rather than hair color
 	var/skin_layer = EXTERNAL_FRONT
 
 /datum/bodypart_overlay/mutant/ears/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
-	return !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
 
-/datum/bodypart_overlay/mutant/ears/color_image(image/overlay, draw_layer, obj/item/bodypart/limb)
-	if(draw_layer == bitflag_to_layer(skin_layer))
+/datum/bodypart_overlay/mutant/ears/color_image(image/overlay, obj/item/bodypart/limb, layer_index)
+	if(layer_index == skin_layer)
 		overlay.color = limb.draw_color
 		return
 	return ..()

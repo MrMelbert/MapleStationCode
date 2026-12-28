@@ -47,7 +47,7 @@
 /datum/status_effect/zombie
 	id = "zombified"
 	alert_type = null
-	tick_interval = STATUS_EFFECT_NO_TICK
+	tick_interval = -1/*STATUS_EFFECT_NO_TICK*/
 
 	/// Time it takes before regen starts to kick in
 	var/regen_time = 6 SECONDS
@@ -66,7 +66,6 @@
 
 	/// List of traits applied to this type of zombie
 	var/list/unique_traits = list(
-		TRAIT_APATHETIC,
 		TRAIT_COMBAT_MODE_LOCK,
 		TRAIT_DISCOORDINATED_TOOL_USER,
 		TRAIT_ILLITERATE,
@@ -78,7 +77,6 @@
 	/// List of traits applied to all zombie types
 	var/static/list/zombie_traits = list(
 		TRAIT_BLOODY_MESS,
-		TRAIT_COLD_BLOODED,
 		TRAIT_EASILY_WOUNDED,
 		TRAIT_EASYDISMEMBER,
 		TRAIT_FAKEDEATH,
@@ -163,6 +161,7 @@
 	RegisterSignal(new_zombie, COMSIG_LIVING_DEATH, PROC_REF(zombie_died_somehow))
 	RegisterSignal(new_zombie, COMSIG_CARBON_POST_ATTACH_LIMB, PROC_REF(zombie_limb_gained))
 	RegisterSignal(new_zombie, COMSIG_CARBON_POST_REMOVE_LIMB, PROC_REF(zombie_limb_lost))
+	RegisterSignal(new_zombie, COMSIG_LIVING_HOMEOSTASIS, PROC_REF(handle_homeostasis))
 
 	return TRUE
 
@@ -205,6 +204,7 @@
 	UnregisterSignal(was_zombie, COMSIG_LIVING_DEATH)
 	UnregisterSignal(was_zombie, COMSIG_CARBON_POST_ATTACH_LIMB)
 	UnregisterSignal(was_zombie, COMSIG_CARBON_POST_REMOVE_LIMB)
+	UnregisterSignal(was_zombie, COMSIG_LIVING_HOMEOSTASIS)
 
 /datum/status_effect/zombie/proc/add_zombie_biotypes()
 	if(!(owner.mob_biotypes & MOB_UNDEAD))
@@ -221,13 +221,17 @@
 
 /datum/status_effect/zombie/proc/set_zombie_temperature()
 	var/mob/living/carbon/human/zombie = owner
-	zombie.dna.species.bodytemp_normal = T0C
-	zombie.dna.species.bodytemp_heat_damage_limit = FIRE_MINIMUM_TEMPERATURE_TO_EXIST
+	zombie.standard_body_temperature = T0C
+	zombie.bodytemp_heat_damage_limit = FIRE_MINIMUM_TEMPERATURE_TO_EXIST
 
 /datum/status_effect/zombie/proc/restore_zombie_temperature()
 	var/mob/living/carbon/human/zombie = owner
-	zombie.dna.species.bodytemp_normal = initial(zombie.dna.species.bodytemp_normal)
-	zombie.dna.species.bodytemp_heat_damage_limit = initial(zombie.dna.species.bodytemp_heat_damage_limit)
+	zombie.standard_body_temperature = zombie.dna.species.bodytemp_normal
+	zombie.bodytemp_heat_damage_limit = zombie.dna.species.bodytemp_heat_damage_limit
+
+/datum/status_effect/zombie/proc/handle_homeostasis(mob/living/carbon/human/zombie, natural_change, seconds_per_tick)
+	SIGNAL_HANDLER
+	return HOMEOSTASIS_HANDLED
 
 /datum/status_effect/zombie/proc/zombie_limb_gained(mob/living/carbon/human/zombie, obj/item/bodypart/head/limb)
 	SIGNAL_HANDLER

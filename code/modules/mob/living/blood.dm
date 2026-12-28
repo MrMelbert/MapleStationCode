@@ -192,9 +192,10 @@
 		for(var/obj/item/organ/organ_bit in part)
 			if(IS_ORGANIC_ORGAN(organ_bit) || isandroid(src))
 				organ_bit.blood_dna_info = get_blood_dna_list()
-		if(part.damage_color == blood_type.color)
+		if(part.damage_color == blood_type.color && part.damage_emissive == blood_type.emissive_alpha)
 			continue
 		part.damage_color = blood_type.color
+		part.damage_emissive = blood_type.emissive_alpha
 		// only these vars are affected by damage color so we can skip updates if none of them are set
 		if(part.brutestate || part.is_husked || part.cached_bleed_rate)
 			update_needed = TRUE

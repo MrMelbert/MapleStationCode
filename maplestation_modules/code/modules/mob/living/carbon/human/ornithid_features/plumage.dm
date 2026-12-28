@@ -13,7 +13,9 @@
 
 /datum/bodypart_overlay/mutant/plumage
 	feature_key = "ears_avian"
-	layers = EXTERNAL_FRONT
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+	)
 	color_source = ORGAN_COLOR_OVERRIDE
 
 /datum/bodypart_overlay/mutant/plumage/inherit_color(obj/item/bodypart/ownerlimb, force)
@@ -21,7 +23,7 @@
 	return TRUE
 
 /datum/bodypart_overlay/mutant/plumage/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
-	return !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
 
 /datum/sprite_accessory/plumage
 	icon = 'maplestation_modules/icons/mob/ornithidfeatures.dmi'

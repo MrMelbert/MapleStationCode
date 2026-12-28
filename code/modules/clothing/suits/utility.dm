@@ -40,7 +40,7 @@
 /obj/item/clothing/suit/utility/fire/Initialize(mapload)
 	. = ..()
 	AddComponent(/datum/component/adjust_fishing_difficulty, 7)
-	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_CHEST, /datum/bodypart_overlay/texture/mesh/firesuit)
+	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/firesuit)
 
 /datum/armor/utility_fire
 	melee = 15
@@ -99,7 +99,7 @@
 	flags_cover = HEADCOVERSEYES | HEADCOVERSMOUTH | PEPPERPROOF
 	resistance_flags = NONE
 
-	var/texture_type = /datum/bodypart_overlay/texture/mesh/bombsuit
+	var/texture_type = /datum/bodypart_texture/mesh/bombsuit
 
 /obj/item/clothing/head/utility/bomb_hood/Initialize(mapload)
 	. = ..()
@@ -134,7 +134,7 @@
 	equip_delay_other = 70
 	resistance_flags = NONE
 
-	var/texture_type = /datum/bodypart_overlay/texture/mesh/bombsuit
+	var/texture_type = /datum/bodypart_texture/mesh/bombsuit
 
 /obj/item/clothing/suit/utility/bomb_suit/Initialize(mapload)
 	. = ..()
@@ -153,23 +153,23 @@
 /obj/item/clothing/head/utility/bomb_hood/security
 	icon_state = "bombsuit_sec"
 	inhand_icon_state = null
-	texture_type = /datum/bodypart_overlay/texture/mesh/bombsuit_red
+	texture_type = /datum/bodypart_texture/mesh/bombsuit_red
 
 /obj/item/clothing/suit/utility/bomb_suit/security
 	icon_state = "bombsuit_sec"
 	inhand_icon_state = null
 	allowed = list(/obj/item/gun/energy, /obj/item/melee/baton, /obj/item/restraints/handcuffs)
-	texture_type = /datum/bodypart_overlay/texture/mesh/bombsuit_red
+	texture_type = /datum/bodypart_texture/mesh/bombsuit_red
 
 /obj/item/clothing/head/utility/bomb_hood/white
 	icon_state = "bombsuit_white"
 	inhand_icon_state = null
-	texture_type = /datum/bodypart_overlay/texture/mesh/bombsuit_white
+	texture_type = /datum/bodypart_texture/mesh/bombsuit_white
 
 /obj/item/clothing/suit/utility/bomb_suit/white
 	icon_state = "bombsuit_white"
 	inhand_icon_state = null
-	texture_type = /datum/bodypart_overlay/texture/mesh/bombsuit_white
+	texture_type = /datum/bodypart_texture/mesh/bombsuit_white
 
 /*
 * Radiation protection
@@ -195,7 +195,7 @@
 	AddComponent(/datum/component/hat_stabilizer, loose_hat = TRUE)
 	AddElement(/datum/element/radiation_protected_clothing)
 	AddComponent(/datum/component/clothing_dirt, "rad_dirt")
-	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_HEAD, /datum/bodypart_overlay/texture/mesh/black)
+	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_HEAD, /datum/bodypart_texture/mesh/black)
 
 /datum/armor/utility_radiation
 	bio = 60
@@ -227,4 +227,4 @@
 	. = ..()
 	AddElement(/datum/element/radiation_protected_clothing)
 	AddComponent(/datum/component/adjust_fishing_difficulty, 7)
-	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_CHEST, /datum/bodypart_overlay/texture/mesh/black)
+	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/black)

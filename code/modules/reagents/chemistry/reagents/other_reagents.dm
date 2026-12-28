@@ -18,7 +18,7 @@
 		"quirks" = null, // Quirk typepaths of the guy who the blood came from had
 	)
 	name = "Blood"
-	color = COLOR_BLOOD
+	color = BLOOD_COLOR_RED
 	metabolization_rate = 12.5 * REAGENTS_METABOLISM //fast rate so it disappears fast.
 	taste_description = "iron"
 	taste_mult = 1.3
@@ -87,7 +87,7 @@
 	. = ..()
 	if(istype(data))
 		SetViruses(src, data)
-		color = find_blood_type(data["blood_type"])?.color || COLOR_BLOOD
+		color = find_blood_type(data["blood_type"])?.color || BLOOD_COLOR_RED
 
 /datum/reagent/blood/on_merge(list/mix_data)
 	if(data && mix_data)

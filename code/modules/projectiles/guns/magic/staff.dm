@@ -234,16 +234,6 @@
 	recharge_rate = 8
 	school = SCHOOL_EVOCATION
 
-/obj/item/gun/magic/staff/honk/do_suicide(mob/living/user)
-	. = ..()
-	new /obj/effect/decal/cleanable/food/pie_smudge(user.drop_location())
-	user.AddComponent(\
-		/datum/component/face_decal/splat,\
-		icon_state = "creampie",\
-		layers = list(EXTERNAL_FRONT = BODY_FRONT_LAYER),\
-	)
-	return SHAME
-
 /// Dismembers people, and is a passable melee weapon
 /obj/item/gun/magic/staff/spellblade
 	name = "spellblade"

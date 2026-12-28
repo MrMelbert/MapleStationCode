@@ -123,10 +123,6 @@
 #undef SIZE_PREF_PRIORITY
 #undef HEIGHT_PREF_PRIORITY
 
-// Not necessary with above
-/mob/living/carbon/human/dummy/apply_height_offsets(image/appearance, upper_torso)
-	return
-
 /// Check if the passed preferences datum has a silicon role prioritized
 /datum/preference/proc/has_silicon_prioritized(datum/preferences/preferences)
 	var/datum/job/fav_job = preferences.get_highest_priority_job()

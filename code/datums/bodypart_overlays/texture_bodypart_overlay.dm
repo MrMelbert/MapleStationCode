@@ -55,7 +55,7 @@
 	texture_icon = 'icons/mob/human/textures.dmi'
 	overlay_priority = BODYPART_OVERLAY_FISH_INFUSION
 
-/datum/bodypart_overlay/texture/mesh
+/datum/bodypart_texture/mesh
 	texture_icon_state = "mesh_mask"
 	texture_icon = 'maplestation_modules/icons/mob/clothing/tail_suit_mask.dmi'
 	overlay_priority = BODYPART_OVERLAY_MESH
@@ -76,7 +76,7 @@
 	/// Color used for the outline filter
 	var/outline_color = "#080808"
 
-/datum/bodypart_overlay/texture/mesh/New()
+/datum/bodypart_texture/mesh/New()
 	. = ..()
 	cached_displacement_icon = icon(displacement_icon, displacement_icon_state)
 	cached_lighting_icon = icon(lighting_icon, lighting_icon_state)
@@ -100,46 +100,46 @@
 			// adds a bit of lighting to make the texture look less flat
 			appearance.add_filter("lighting_[i]/[j]", 4, layering_filter(cached_lighting_icon, x = i, y = j, blend_mode = BLEND_MULTIPLY))
 
-/datum/bodypart_overlay/texture/mesh/black
+/datum/bodypart_texture/mesh/black
 	texture_icon_state = "mesh_mask"
 	outline_color = "#080808"
 
-/datum/bodypart_overlay/texture/mesh/white
+/datum/bodypart_texture/mesh/white
 	texture_icon_state = "mesh_mask_white"
 	outline_color = "#B2B2B2"
 
-/datum/bodypart_overlay/texture/mesh/biosuit
+/datum/bodypart_texture/mesh/biosuit
 	texture_icon_state = "mesh_mask_biosuit"
 	outline_color = "#747182"
 
-/datum/bodypart_overlay/texture/mesh/biosuit_dark
+/datum/bodypart_texture/mesh/biosuit_dark
 	texture_icon_state = "mesh_mask_biosuit_dark"
 	outline_color = "#514F5B"
 
-/datum/bodypart_overlay/texture/mesh/bombsuit
+/datum/bodypart_texture/mesh/bombsuit
 	texture_icon_state = "mesh_mask_bombsuit"
 	outline_color = "#897B51"
 
-/datum/bodypart_overlay/texture/mesh/bombsuit_white
+/datum/bodypart_texture/mesh/bombsuit_white
 	texture_icon_state = "mesh_mask_bombsuit_white"
 	outline_color = "#A58975"
 
-/datum/bodypart_overlay/texture/mesh/bombsuit_red
+/datum/bodypart_texture/mesh/bombsuit_red
 	texture_icon_state = "mesh_mask_bombsuit_red"
 	outline_color = "#511D19"
 
-/datum/bodypart_overlay/texture/mesh/firesuit
+/datum/bodypart_texture/mesh/firesuit
 	texture_icon_state = "mesh_mask_firesuit"
 	outline_color = "#262A33"
 
-/datum/bodypart_overlay/texture/mesh/drake
+/datum/bodypart_texture/mesh/drake
 	texture_icon_state = "mesh_mask_drake"
 	outline_color = "#615C5A"
 
-/datum/bodypart_overlay/texture/mesh/heretic
+/datum/bodypart_texture/mesh/heretic
 	texture_icon_state = "mesh_mask_heretic"
 	outline_color = "#270B08"
 
-/datum/bodypart_overlay/texture/mesh/space
+/datum/bodypart_texture/mesh/space
 	texture_icon_state = "mesh_mask_space"
 	outline_color = "#1F1F1F"

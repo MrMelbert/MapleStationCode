@@ -109,7 +109,9 @@
 	///An "override" color that can be applied to ANY limb, greyscale or not.
 	var/variable_color = ""
 	/// Color of the damage overlay
-	var/damage_color = COLOR_BLOOD
+	var/damage_color = BLOOD_COLOR_RED
+	/// Alpha of emissives of damage overlays
+	var/damage_emissive = 0
 
 	var/px_x = 0
 	var/px_y = 0
@@ -982,7 +984,8 @@
 
 	item_flags |= ABSTRACT
 	ADD_TRAIT(src, TRAIT_NODROP, ORGAN_INSIDE_BODY_TRAIT)
-	damage_color ||= new_owner.blood_type?.color || COLOR_BLOOD
+	damage_color ||= new_owner.blood_type?.color || BLOOD_COLOR_RED
+	damage_emissive ||= new_owner.blood_type?.emissive_alpha || 0
 
 /// Called on removal of a bodypart.
 /obj/item/bodypart/proc/on_removal(mob/living/carbon/old_owner)
@@ -1194,9 +1197,6 @@
 		SEND_SIGNAL(src, COMSIG_BODYPART_GET_LIMB_ICON, ., dropped)
 		return .
 
-	var/image/limb = image(layer = -BODYPARTS_LAYER)
-	var/image/aux
-
 	var/image_dir = dropped ? SOUTH : null
 	// Handles invisibility (not alpha or actual invisibility but invisibility)
 	if(is_invisible)
@@ -1225,7 +1225,7 @@
 			// divided into two overlays: one that gets colored and one that doesn't.
 			var/image/brute_damage_overlay = mutable_appearance('icons/mob/effects/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_[brutestate]0_overlay", -DAMAGE_LAYER)
 			brute_damage_overlay.appearance_flags |= RESET_COLOR
-			var/image/brute_blood_overlay = mutable_appearance('icons/mob/effects/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_[brutestate]0", -DAMAGE_LAYER, dir = SOUTH)
+			var/image/brute_blood_overlay = image('icons/mob/effects/dam_mob.dmi', "[dmg_overlay_type]_[body_zone]_[brutestate]0", -DAMAGE_LAYER, dir = SOUTH)
 			brute_blood_overlay.color = damage_color
 			brute_blood_overlay.overlays += brute_damage_overlay
 			.[brute_blood_overlay] = NONE
@@ -1264,22 +1264,11 @@
 		if(aux)
 			for(var/image/husk_image as anything in huskify_image(aux))
 				.[husk_image] = LIMB_OVERLAY_TEXTURED|LIMB_OVERLAY_CORE
-		draw_color = /*is_husked == HUSKED_ZOMBIE ? zombie_color :*/ husk_color
-	else
-		update_draw_color()
-
-	if(draw_color)
-		limb.color = "[draw_color]"
-		if(aux_zone)
-			aux.color = "[draw_color]"
-
-	if(is_husked)
-		. += huskify_image(thing_to_husk = limb)
-		if(aux)
-			. += huskify_image(thing_to_husk = aux)
 		draw_color = is_husked == HUSKED_ZOMBIE ? zombie_color : husk_color
-	else
-		update_draw_color()
+	// else
+	// 	update_draw_color()
+	else if(should_draw_greyscale)
+		draw_color = species_color || (skin_tone ? skintone2hex(skin_tone) : null)
 
 	if(draw_color)
 		limb.color = "[draw_color]"
@@ -1360,25 +1349,12 @@
 	// so we cannot add this as an overlay to our limb to have it automatically mask
 	husk_blood.blend_mode = BLEND_INSET_OVERLAY
 	husk_blood.dir = thing_to_husk.dir
-
-	if(!LAZYLEN(blood_dna_info))
-		husk_blood.color = BLOOD_COLOR_RED
-		return .
-
 	husk_blood.color = damage_color
-
-	var/average_emissive_alpha = 0
-	for(var/dna, blood_type in blood_dna_info)
-		average_emissive_alpha += astype(blood_type, /datum/blood_type)?.get_emissive_alpha(src)
-
-	if(!average_emissive_alpha)
-		return .
-
-	average_emissive_alpha /= LAZYLEN(blood_dna_info)
-	var/mutable_appearance/husk_blood_em = emissive_appearance(husk_blood.icon, husk_blood.icon_state, loc || owner || src, husk_blood.layer, average_emissive_alpha)
-	husk_blood_em.blend_mode = BLEND_INSET_OVERLAY
-	husk_blood_em.dir = husk_blood.dir
-	. += husk_blood_em
+	if(damage_emissive > 0)
+		var/mutable_appearance/husk_blood_em = emissive_appearance(husk_blood.icon, husk_blood.icon_state, loc || owner || src, husk_blood.layer, damage_emissive)
+		husk_blood_em.blend_mode = BLEND_INSET_OVERLAY
+		husk_blood_em.dir = husk_blood.dir
+		. += husk_blood_em
 	return .
 
 /**
@@ -1424,7 +1400,7 @@
 		return
 	if(isnull(owner))
 		update_icon_dropped()
-	else if(!(owner.living_flags & STOP_OVERLAY_UPDATE_BODY_PARTS))
+	else
 		owner.update_body_parts()
 
 /**
@@ -1446,7 +1422,7 @@
 		return
 	if(isnull(owner))
 		update_icon_dropped()
-	else if(!(owner.living_flags & STOP_OVERLAY_UPDATE_BODY_PARTS))
+	else
 		owner.update_body_parts()
 
 /**

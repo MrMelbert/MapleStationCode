@@ -162,7 +162,7 @@
 /// Used to allow people to whisper across desks/tables since they otherwise are too distant
 #define TRAIT_TURF_PROJECTS_WHISPERS "projects_whispers"
 
-#define COLOR_BLOOD "#c90000"
+#define BLOOD_COLOR_RED "#c90000"
 
 /// Helper for picking between left or right when given a value
 /// Used primarily for hand or foot indexes

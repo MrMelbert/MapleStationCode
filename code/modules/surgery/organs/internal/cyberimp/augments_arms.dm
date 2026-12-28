@@ -19,7 +19,7 @@
 /obj/item/organ/cyberimp/arm/get_overlay_state()
 	return "[aug_overlay][zone == BODY_ZONE_L_ARM ? "_left" : "_right"]"
 
-/obj/item/organ/cyberimp/arm/toolkit
+/obj/item/organ/cyberimp/arm
 	name = "arm-mounted toolkit"
 	desc = "You shouldn't see this! Adminhelp and report this as an issue on github!"
 	icon_state = "toolkit_generic"
@@ -45,11 +45,11 @@
 		var/atom/new_item = new typepath(src)
 		items_list += WEAKREF(new_item)
 
-	if(hand_state)
+	if(aug_overlay)
 		// Overlay is done in two layers, "[state]" and "[state]_hand"
 		bodypart_aug?.add_layer("hand", BODYPARTS_HIGH_LAYER)
 
-/obj/item/organ/cyberimp/arm/toolkit/Destroy()
+/obj/item/organ/cyberimp/arm/Destroy()
 	active_item = null
 	for(var/datum/weakref/ref in items_list)
 		var/obj/item/to_del = ref.resolve()
@@ -208,6 +208,7 @@
 	name = "integrated toolset implant"
 	desc = "A stripped-down version of the engineering cyborg toolset, designed to be installed on subject's arm. Contain advanced versions of every tool."
 	icon_state = "toolkit_engineering"
+	aug_overlay = "toolkit_engi"
 	actions_types = list(/datum/action/item_action/organ_action/toggle/toolkit)
 	items_to_create = list(
 		/obj/item/screwdriver/cyborg,
@@ -241,6 +242,7 @@
 /obj/item/organ/cyberimp/arm/flash
 	name = "integrated high-intensity photon projector" //Why not
 	desc = "An integrated projector mounted onto a user's arm that is able to be used as a powerful flash."
+	aug_overlay = "toolkit"
 	items_to_create = list(/obj/item/assembly/flash/armimplant)
 
 /obj/item/organ/cyberimp/arm/flash/Initialize(mapload)
@@ -265,11 +267,13 @@
 /obj/item/organ/cyberimp/arm/baton
 	name = "arm electrification implant"
 	desc = "An illegal combat implant that allows the user to administer disabling shocks from their arm."
+	aug_overlay = "toolkit"
 	items_to_create = list(/obj/item/borg/stun)
 
 /obj/item/organ/cyberimp/arm/combat
 	name = "combat cybernetics implant"
 	desc = "A powerful cybernetic implant that contains combat modules built into the user's arm."
+	aug_overlay = "toolkit"
 	items_to_create = list(
 		/obj/item/melee/energy/blade/hardlight,
 		/obj/item/gun/medbeam,
@@ -290,6 +294,7 @@
 	name = "surgical toolset implant"
 	desc = "A set of surgical tools hidden behind a concealed panel on the user's arm."
 	icon_state = "toolkit_surgical"
+	aug_overlay = "toolkit_med"
 	actions_types = list(/datum/action/item_action/organ_action/toggle/toolkit)
 	items_to_create = list(
 		/obj/item/retractor/augment,
@@ -329,6 +334,7 @@
 		BODY_ZONE_L_ARM = ORGAN_SLOT_LEFT_ARM_AUG,
 	)
 
+	aug_overlay = "strongarm"
 	actions_types = list()
 
 	///The amount of damage the implant adds to our unarmed attacks.

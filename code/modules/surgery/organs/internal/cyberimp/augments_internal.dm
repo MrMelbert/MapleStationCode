@@ -341,6 +341,7 @@
 	slot = ORGAN_SLOT_BREATHING_TUBE
 	w_class = WEIGHT_CLASS_TINY
 	organ_traits = list(TRAIT_ASSISTED_BREATHING)
+	aug_overlay = "breathing_tube"
 
 /obj/item/organ/cyberimp/mouth/breathing_tube/emp_act(severity)
 	. = ..()

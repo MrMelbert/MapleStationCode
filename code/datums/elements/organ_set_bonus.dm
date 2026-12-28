@@ -138,12 +138,12 @@
 
 	// Not updating because enable/disable_bonus(obj/item/organ/removed_organ) call it down the line, and calls coming from comsigs update the owner's body themselves
 	limb.add_bodypart_texture(limb_texture, update = FALSE)
-	if(color_overlay_priority)
-		limb.add_color_override(COLOR_WHITE, color_overlay_priority)
+	// if(color_overlay_priority)
+	// 	limb.add_color_override(COLOR_WHITE, color_overlay_priority)
 
 /datum/status_effect/organ_set_bonus/proc/untexture_limb(atom/source, obj/item/bodypart/limb)
 	SIGNAL_HANDLER
 
 	limb.remove_bodypart_texture(limb_texture, update = FALSE)
-	if(color_overlay_priority)
-		limb.remove_color_override(color_overlay_priority)
+	// if(color_overlay_priority)
+	// 	limb.remove_color_override(color_overlay_priority)

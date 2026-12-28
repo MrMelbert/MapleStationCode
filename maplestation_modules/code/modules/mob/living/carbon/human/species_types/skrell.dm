@@ -85,12 +85,15 @@
 	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL | ORGAN_HAS_DNA
 
 /datum/bodypart_overlay/mutant/head_tentacles
-	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
 	feature_key = "head_tentacles"
 	dyable = TRUE
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_ADJACENT = BODY_ADJ_LAYER,
+	)
 
 /datum/bodypart_overlay/mutant/head_tentacles/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
-	return IS_ORGANIC_LIMB(bodypart_owner) && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
+	return ..() && IS_ORGANIC_LIMB(bodypart_owner) && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
 
 /obj/item/bodypart/arm/left/skrell
 	limb_id = SPECIES_SKRELL

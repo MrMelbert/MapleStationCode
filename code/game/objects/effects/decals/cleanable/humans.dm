@@ -9,7 +9,7 @@
 	clean_type = CLEAN_TYPE_BLOOD
 	decal_reagent = /datum/reagent/blood
 	bloodiness = BLOOD_AMOUNT_PER_DECAL
-	color = COLOR_BLOOD
+	color = BLOOD_COLOR_RED
 	flags_1 = UNPAINTABLE_1
 	gender = NEUTER
 	/// Can this blood dry out?
@@ -69,7 +69,7 @@
 /obj/effect/decal/cleanable/blood/update_atom_colour()
 	. = ..()
 	// get a default color based on DNA if it ends up unset somehow
-	color ||= (GET_ATOM_BLOOD_DNA_LENGTH(src) ? get_blood_dna_color() : COLOR_BLOOD)
+	color ||= (GET_ATOM_BLOOD_DNA_LENGTH(src) ? get_blood_dna_color() : BLOOD_COLOR_RED)
 	// stop existing drying animations
 	animate(src)
 	// ok let's make the dry color now

@@ -98,7 +98,7 @@
 	appearance.layer = -1 * new_layer
 	return appearance
 
-/datum/bodypart_overlay/mutant/horns/generate_icon_cache(obj/item/bodypart/limb)
+/datum/bodypart_overlay/mutant/horns/icon_render_key(obj/item/bodypart/limb)
 	. = ..()
 	. += limb.owner?.dna?.features["lizard_horn_layer"] || BODY_ADJ_LAYER
 
@@ -150,7 +150,7 @@
 	appearance.layer = -1 * new_layer
 	return appearance
 
-/datum/bodypart_overlay/mutant/frills/generate_icon_cache(obj/item/bodypart/limb)
+/datum/bodypart_overlay/mutant/frills/icon_render_key(obj/item/bodypart/limb)
 	. = ..()
 	. += limb.owner?.dna?.features["lizard_frill_layer"] || BODY_ADJ_LAYER
 

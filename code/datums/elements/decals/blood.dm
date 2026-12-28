@@ -43,7 +43,7 @@
 	return TRUE
 
 /datum/element/decal/blood/apply_overlay(obj/item/source, list/overlay_list)
-	pic.color = source.get_blood_dna_color() || COLOR_BLOOD // NON-MODULE CHANGE
+	pic.color = source.get_blood_dna_color() || BLOOD_COLOR_RED // NON-MODULE CHANGE
 	return ..()
 
 /datum/element/decal/blood/proc/get_examine_name(atom/source, mob/user, list/override)

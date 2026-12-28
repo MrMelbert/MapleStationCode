@@ -12,6 +12,8 @@
 	var/revive_time_max = 700
 	var/timer_id
 
+	var/datum/weakref/ghost_poll
+
 /obj/item/organ/zombie_infection/Initialize(mapload)
 	. = ..()
 	if(iscarbon(loc))
@@ -50,7 +52,7 @@
 	if(!(owner.mob_biotypes & MOB_ORGANIC) || HAS_TRAIT(owner, TRAIT_UNHUSKABLE)) // does not process in inorganic things
 		return
 	if (causes_damage && !owner.has_status_effect(/datum/status_effect/zombie) && owner.stat != DEAD)
-		owner.adjust_tox_loss(0.5 * seconds_per_tick)
+		owner.adjustToxLoss(0.5 * seconds_per_tick)
 		if (SPT_PROB(5, seconds_per_tick))
 			to_chat(owner, span_danger("You feel sick..."))
 	if(timer_id || HAS_TRAIT(owner, TRAIT_SUICIDED) || !owner.get_organ_by_type(/obj/item/organ/brain))
@@ -58,9 +60,9 @@
 	if(owner.stat != DEAD && !converts_living)
 		return
 	if(!owner.has_status_effect(/datum/status_effect/zombie))
-		to_chat(owner, span_cult_large("You can feel your heart stopping, but something isn't right... \
+		to_chat(owner, span_cultlarge("You can feel your heart stopping, but something isn't right... \
 		life has not abandoned your broken form. You can only feel a deep and immutable hunger that \
-		not even death can stop, you will rise again!</span>")
+		not even death can stop, you will rise again!"))
 	var/revive_time = rand(revive_time_min, revive_time_max)
 	var/flags = TIMER_STOPPABLE
 	timer_id = addtimer(CALLBACK(src, PROC_REF(zombify), owner), revive_time, flags)
@@ -89,14 +91,12 @@
 	ghost_poll = WEAKREF(target.AddComponent( \
 		/datum/component/ghost_direct_control, \
 		ban_type = NONE, \
-		poll_ignore_key = POLL_IGNORE_RECOVERED_CREW, \
 		poll_question = "Do you want to be a [span_green("[isnull(target.mind) ? "mindless zombie" : "zombie"]")]?", \
 		role_name = "zombie", \
 		extra_control_checks = CALLBACK(src, PROC_REF(check_ghost_control_eligibility)), \
 		after_assumed_control = CALLBACK(src, PROC_REF(after_ghost_control)), \
 		joinable_mobs_title = "Zombies", \
 	))
-	SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_TOMBSTONE] = TRUE
 
 /obj/item/organ/zombie_infection/proc/check_ghost_control_eligibility(mob/candidate)
 	if(QDELETED(src) || QDELETED(owner))
@@ -114,7 +114,7 @@
 	if(new_zombie.client)
 		to_chat(new_zombie, span_alien("You HUNGER!"))
 		to_chat(new_zombie, span_alertalien("You are now a zombie! Do not seek to be cured, do not help any non-zombies in any way, do not harm your zombie brethren and spread the disease by killing others. You are a creature of hunger and violence."))
-		playsound(new_zombie, 'sound/effects/hallucinations/far_noise.ogg', 50, 1)
+		playsound(new_zombie, 'sound/hallucinations/far_noise.ogg', 50, 1)
 
 	new_zombie.do_jitter_animation(living_transformation_time)
 	new_zombie.Stun(living_transformation_time)

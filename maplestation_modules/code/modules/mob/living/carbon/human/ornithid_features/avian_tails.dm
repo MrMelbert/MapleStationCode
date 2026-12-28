@@ -11,7 +11,10 @@
 
 /datum/bodypart_overlay/mutant/tail/avian
 	feature_key = "tail_avian"
-	layers = EXTERNAL_BEHIND | EXTERNAL_FRONT
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
 	color_source = ORGAN_COLOR_OVERRIDE
 	mesh_in_suits = TRUE
 

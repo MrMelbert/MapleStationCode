@@ -165,10 +165,9 @@ There are several things that need to be remembered:
 		var/atom/movable/screen/inventory/inv = hud_used.inv_slots[TOBITSHIFT(ITEM_SLOT_GLOVES) + 1]
 		inv.update_icon()
 
-	// NON-MODULE CHANGE
 	//Bloody hands begin
 	if(isnull(gloves))
-		if(!blood_in_hands || !num_hands || !GET_ATOM_BLOOD_DECAL_LENGTH(src))
+		if(!blood_in_hands || !num_hands || !GET_ATOM_BLOOD_DNA_LENGTH(src))
 			return
 		// When byond gives us filters that respect dirs we can just use an alpha mask for this but until then, two icons weeeee
 		var/mutable_appearance/hands_combined = mutable_appearance(layer = -GLOVES_LAYER, appearance_flags = KEEP_TOGETHER)
@@ -513,7 +512,6 @@ There are several things that need to be remembered:
 				else
 					LAZYREMOVE(observers, observe)
 
-		var/t_state = worn_item.inhand_icon_state || worn_item.icon_state
 		var/icon_file = IS_RIGHT_INDEX(held_index) ? worn_item.righthand_file : worn_item.lefthand_file
 		var/mutable_appearance/hand_overlay = worn_item.build_worn_icon(default_layer = HANDS_LAYER, default_icon_file = icon_file, isinhands = TRUE/*, bodyshape = bodyshape*/)
 		apply_height(hand_overlay, LOWER_BODY)
@@ -841,7 +839,6 @@ generate/load female uniform sprites matching all previously decided variables
 			return list("x" = 0, "y" = 0)//Handle held offsets
 
 /mob/living/carbon/human/proc/update_observer_view(obj/item/worn_item, inventory)
-	if(observers?.len)
 	for(var/mob/dead/observe as anything in observers)
 		if(observe.client?.eye == src)
 			if(observe.hud_used)

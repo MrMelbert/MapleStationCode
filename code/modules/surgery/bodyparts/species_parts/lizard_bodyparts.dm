@@ -25,8 +25,8 @@
 	unarmed_attack_verbs = list("slash", "scratch", "claw")
 	grappled_attack_verb = "lacerate"
 	unarmed_attack_effect = ATTACK_EFFECT_CLAW
-	unarmed_attack_sound = 'sound/items/weapons/slash.ogg'
-	unarmed_miss_sound = 'sound/items/weapons/slashmiss.ogg'
+	unarmed_attack_sound = 'sound/weapons/slash.ogg'
+	unarmed_miss_sound = 'sound/weapons/slashmiss.ogg'
 	zombie_color = LIZARD_ZOMBIE_COLOR
 
 /obj/item/bodypart/arm/right/lizard
@@ -35,8 +35,8 @@
 	unarmed_attack_verbs = list("slash", "scratch", "claw")
 	grappled_attack_verb = "lacerate"
 	unarmed_attack_effect = ATTACK_EFFECT_CLAW
-	unarmed_attack_sound = 'sound/items/weapons/slash.ogg'
-	unarmed_miss_sound = 'sound/items/weapons/slashmiss.ogg'
+	unarmed_attack_sound = 'sound/weapons/slash.ogg'
+	unarmed_miss_sound = 'sound/weapons/slashmiss.ogg'
 	zombie_color = LIZARD_ZOMBIE_COLOR
 
 /obj/item/bodypart/arm/left/lizard/ashwalker

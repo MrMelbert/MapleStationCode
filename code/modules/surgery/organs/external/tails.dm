@@ -163,7 +163,7 @@
 		return ..()
 	if(!mesh_in_suits)
 		return FALSE
-	if(locate(/datum/bodypart_overlay/texture/mesh) in bodypart_owner.bodypart_overlays)
+	if(locate(/datum/bodypart_texture/mesh) in bodypart_owner.bodypart_overlays)
 		return ..()
 	return FALSE
 

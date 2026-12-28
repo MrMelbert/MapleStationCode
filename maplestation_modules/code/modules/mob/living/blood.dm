@@ -69,7 +69,11 @@ PROCESSING_SUBSYSTEM_DEF(blood_drying)
 	/// (No name = abstract, won't be instantiated)
 	var/name
 	/// What color is blood decals spawned of this type
-	var/color = COLOR_BLOOD
+	var/color = BLOOD_COLOR_RED
+	/// Alpha of the blood's emissives
+	var/emissive_alpha = 0
+	/// When combining this blood with another blood, this multiplier is applied to emissive alpha, to modify the strength of the resulting visual effect
+	var/emissive_multi_multiplier = 1
 	/// What blood types can this type receive from?
 	/// Itself is always included in this list
 	var/list/compatible_types = list()
@@ -307,10 +311,11 @@ PROCESSING_SUBSYSTEM_DEF(blood_drying)
 	reagent_type = /datum/reagent/silver
 	restoration_chem = /datum/reagent/silver
 	scent_text = null
+	emissive_alpha = 125
+	emissive_multi_multiplier = 0.5
 
 /datum/blood_type/silver/set_up_blood(obj/effect/decal/cleanable/blood/blood, new_splat, only_type)
 	blood.can_dry = FALSE
-	blood.emissive_alpha = max(blood.emissive_alpha, new_splat ? 125 : 63)
 
 /datum/blood_type/silver/lizard
 	name = "sL"
@@ -329,9 +334,10 @@ PROCESSING_SUBSYSTEM_DEF(blood_drying)
 	reagent_type = /datum/reagent/consumable/liquidelectricity
 	salgu_compatible = TRUE
 	scent_text = null
+	emissive_alpha = 188
+	emissive_multi_multiplier = 0.66
 
 /datum/blood_type/crew/ethereal/set_up_blood(obj/effect/decal/cleanable/blood/blood, new_splat, only_type)
-	blood.emissive_alpha = max(blood.emissive_alpha, new_splat ? 188 : 125)
 	if(!new_splat)
 		return
 	blood.can_dry = FALSE

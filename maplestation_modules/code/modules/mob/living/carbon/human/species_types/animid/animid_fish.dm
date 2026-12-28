@@ -133,15 +133,6 @@
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE
 	mesh_in_suits = TRUE
 
-/datum/bodypart_overlay/mutant/tail/fish/get_image(image_layer, obj/item/bodypart/limb)
-	var/mutable_appearance/appearance = ..()
-	// We add all appearances the parent bodypart has to the tail to inherit scales and fancy effects
-	// but most other organs don't want to inherit those so we do it here and not on parent
-	for (var/datum/bodypart_overlay/texture/texture in limb.bodypart_overlays)
-		if(texture.can_draw_on_bodypart(limb))
-			texture.modify_bodypart_appearance(appearance)
-	return appearance
-
 /datum/preference/choiced/species_feature/fish_tail
 	savefile_key = "feature_fish_tail"
 	savefile_identifier = PREFERENCE_CHARACTER
@@ -164,41 +155,41 @@
 
 // Scaled bodyparts
 /obj/item/bodypart/leg/left/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	unarmed_damage_low = 4
 	unarmed_damage_high = 8
 
 /obj/item/bodypart/leg/right/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	unarmed_damage_low = 4
 	unarmed_damage_high = 8
 
 /obj/item/bodypart/arm/left/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	unarmed_damage_low = 3
 	unarmed_damage_high = 6
 
 /obj/item/bodypart/arm/right/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	unarmed_damage_low = 3
 	unarmed_damage_high = 6
 
 /obj/item/bodypart/chest/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	wing_types = list(/obj/item/organ/wings/functional/angel, /obj/item/organ/wings/functional/dragon)
 
 /obj/item/bodypart/head/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 

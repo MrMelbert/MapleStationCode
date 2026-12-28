@@ -62,8 +62,11 @@
 // Deer ear bodypart overlay
 /datum/bodypart_overlay/mutant/ears/deer
 	feature_key = "deer_ears"
-	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
 	color_source = ORGAN_COLOR_HAIR
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_ADJACENT = BODY_ADJ_LAYER,
+	)
 
 // Deer ear sprite accessory - sprites ported from Effigy
 /datum/sprite_accessory/ears_deer
