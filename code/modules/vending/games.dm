@@ -56,6 +56,7 @@
 				/obj/item/book/manual/fish_catalog = 5,
 				/obj/item/fish_feed = 4,
 				/obj/item/fish_analyzer = 2,
+				/obj/item/storage/bag/fishing = 2,
 				/obj/item/fishing_rod/telescopic = 1,
 			),
 		),
