@@ -1,7 +1,7 @@
 /obj/item/storage/bag/fishing
 	name = "fishing bag"
 	desc = "A vibrant bag for storing caught fish."
-	icon = 'icons/obj/fishing.dmi'
+	icon = 'maplestation_modules/icons/obj/storage/fishbag.dmi'
 	icon_state = "fishing_bag"
 	worn_icon_state = "fishing_bag"
 	resistance_flags = FLAMMABLE
