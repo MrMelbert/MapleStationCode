@@ -37,3 +37,9 @@
 		/obj/item/fish_analyzer,
 		/obj/item/bait_can,
 	))
+
+/obj/item/fishing_line/reinforced
+	line_color = "#2aae34"
+
+/obj/item/fishing_line/bouncy
+	line_color = "#af221f"
