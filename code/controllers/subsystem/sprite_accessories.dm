@@ -86,6 +86,8 @@ SUBSYSTEM_DEF(accessories) // just 'accessories' for brevity
 	// not directly tied to an organ
 	feature_list[FEATURE_LIZARD_MARKINGS] = init_sprite_accessory_subtypes(/datum/sprite_accessory/lizard_markings, add_blank = TRUE)[DEFAULT_SPRITE_LIST]
 	feature_list[FEATURE_MOTH_MARKINGS] = init_sprite_accessory_subtypes(/datum/sprite_accessory/moth_markings, add_blank = TRUE)[DEFAULT_SPRITE_LIST]
+	// snowflake, figure it out later
+	feature_list[/datum/bodypart_overlay/mutant/tail_spines::feature_key] = init_sprite_accessory_subtypes(/datum/sprite_accessory/tail_spines, add_blank = TRUE)[DEFAULT_SPRITE_LIST]
 
 /// This proc just initializes all /datum/sprite_accessory/hair_gradient into an list indexed by gradient-style name
 /datum/controller/subsystem/accessories/proc/init_hair_gradients()

@@ -2207,19 +2207,11 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	icon = 'icons/mob/human/species/lizard/lizard_spines.dmi'
 	em_block = TRUE
 
-/datum/sprite_accessory/spines_animated
-	icon = 'icons/mob/human/species/lizard/lizard_spines.dmi'
-	em_block = TRUE
-
 /datum/sprite_accessory/tail_spines
 	icon = 'icons/mob/human/species/lizard/lizard_spines.dmi'
 	em_block = TRUE
 
 /datum/sprite_accessory/spines/short
-	name = "Short"
-	icon_state = "short"
-
-/datum/sprite_accessory/spines_animated/short
 	name = "Short"
 	icon_state = "short"
 
@@ -2231,19 +2223,11 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = "Short + Membrane"
 	icon_state = "shortmeme"
 
-/datum/sprite_accessory/spines_animated/shortmeme
-	name = "Short + Membrane"
-	icon_state = "shortmeme"
-
 /datum/sprite_accessory/tail_spines/shortmeme
 	name = "Short + Membrane"
 	icon_state = "shortmeme"
 
 /datum/sprite_accessory/spines/long
-	name = "Long"
-	icon_state = "long"
-
-/datum/sprite_accessory/spines_animated/long
 	name = "Long"
 	icon_state = "long"
 
@@ -2255,19 +2239,11 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = "Long + Membrane"
 	icon_state = "longmeme"
 
-/datum/sprite_accessory/spines_animated/longmeme
-	name = "Long + Membrane"
-	icon_state = "longmeme"
-
 /datum/sprite_accessory/tail_spines/longmeme
 	name = "Long + Membrane"
 	icon_state = "longmeme"
 
 /datum/sprite_accessory/spines/aquatic
-	name = "Aquatic"
-	icon_state = "aqua"
-
-/datum/sprite_accessory/spines_animated/aquatic
 	name = "Aquatic"
 	icon_state = "aqua"
 
