@@ -2927,6 +2927,7 @@
 #include "code\modules\admin\smites\phobia_ocky_icky.dm"
 #include "code\modules\admin\smites\puzzgrid.dm"
 #include "code\modules\admin\smites\puzzle.dm"
+#include "code\modules\admin\smites\retcon.dm"
 #include "code\modules\admin\smites\rod.dm"
 #include "code\modules\admin\smites\scarify.dm"
 #include "code\modules\admin\smites\supply_pod.dm"
