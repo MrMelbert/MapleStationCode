@@ -531,7 +531,9 @@
 		if(!overlay.can_draw_on_bodypart(src))
 			continue
 		. += overlay.generate_icon_cache(src)
-	if(ishuman(owner))
+	if(isdummy(owner)) // dummies always cache as default height because they have optimizations
+		. += "[/mob/living/carbon/human::mob_height]"
+	else if(ishuman(owner)) // otherwise cache height because we apply height filters to bodypart images
 		var/mob/living/carbon/human/human_owner = owner
 		. += "[human_owner.mob_height]"
 	return .
@@ -559,7 +561,9 @@
 	// 	if(!overlay.can_draw_on_bodypart(src, owner, TRUE))
 	// 		continue
 	// 	. += overlay.generate_icon_cache()
-	if(ishuman(owner))
+	if(isdummy(owner)) // dummies always cache as default height because they have optimizations
+		. += "[/mob/living/carbon/human::mob_height]"
+	else if(ishuman(owner)) // otherwise cache height because we apply height filters to bodypart images
 		var/mob/living/carbon/human/human_owner = owner
 		. += "[human_owner.mob_height]"
 	return .
