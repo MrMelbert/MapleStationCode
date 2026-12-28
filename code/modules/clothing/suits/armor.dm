@@ -293,7 +293,6 @@
 	strip_delay = 80
 	equip_delay_other = 60
 	clothing_traits = list(TRAIT_BRAWLING_KNOCKDOWN_BLOCKED)
-	bodyshapes_with_variations = parent_type::bodyshapes_with_variations | BODYSHAPE_DIGITIGRADE
 	supports_variations_flags = CLOTHING_DIGITIGRADE_MASK
 
 /obj/item/clothing/suit/armor/riot/Initialize(mapload)

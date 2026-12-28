@@ -45,8 +45,8 @@
 
 	if(!(slot & equipped_item.slot_flags))
 		return
-	if(!check_ignored_bodyshapes(equipper, equipped_item))
-		return
+	// if(!check_ignored_bodyshapes(equipper, equipped_item))
+	// 	return
 
 	var/obj/item/bodypart/affected_bodypart = equipper.get_bodypart(body_zone)
 	if(!isnull(affected_bodypart))
@@ -83,8 +83,8 @@
 		else
 			added_limb.add_bodypart_texture(bodypart_overlay_type)
 
-/datum/element/equipment_bodypart_texture/proc/check_ignored_bodyshapes(mob/living/carbon/human/equipper, obj/item/item_to_check)
-	if(equipper.bodyshape & BODYSHAPE_CERULEAN)
-		if((item_to_check.supports_variations_flags & CERULEAN_MASKING) || (item_to_check.bodyshapes_with_variations & BODYSHAPE_CERULEAN))
-			return FALSE
-	return TRUE
+// /datum/element/equipment_bodypart_texture/proc/check_ignored_bodyshapes(mob/living/carbon/human/equipper, obj/item/item_to_check)
+// 	if(equipper.bodyshape & BODYSHAPE_CERULEAN)
+// 		if((item_to_check.supports_variations_flags & CERULEAN_MASKING) || (item_to_check.bodyshapes_with_variations & BODYSHAPE_CERULEAN))
+// 			return FALSE
+// 	return TRUE

@@ -89,14 +89,8 @@
 
 // -- Lizard Horn Layer selection --
 // Makes it actually work
-/datum/bodypart_overlay/mutant/horns/get_image(image_layer, obj/item/bodypart/limb)
-	var/new_layer = limb.owner?.dna?.features["lizard_horn_layer"] || BODY_ADJ_LAYER
-	if(new_layer == BODY_ADJ_LAYER)
-		return ..()
-
-	var/mutable_appearance/appearance = ..()
-	appearance.layer = -1 * new_layer
-	return appearance
+/datum/bodypart_overlay/mutant/horns/get_image(obj/item/bodypart/limb, layer_index, layer_real)
+	return ..(limb, layer_index, limb.owner?.dna?.features["lizard_horn_layer"] || BODY_ADJ_LAYER)
 
 /datum/bodypart_overlay/mutant/horns/icon_render_key(obj/item/bodypart/limb)
 	. = ..()
@@ -141,14 +135,8 @@
 
 // -- Lets you change layer of lizard frills --
 // Makes the bodypart update correctly
-/datum/bodypart_overlay/mutant/frills/get_image(image_layer, obj/item/bodypart/limb)
-	var/new_layer = limb.owner?.dna?.features["lizard_frill_layer"] || BODY_ADJ_LAYER
-	if(new_layer == BODY_ADJ_LAYER)
-		return ..()
-
-	var/mutable_appearance/appearance = ..()
-	appearance.layer = -1 * new_layer
-	return appearance
+/datum/bodypart_overlay/mutant/frills/get_image(obj/item/bodypart/limb, layer_index, layer_real)
+	return ..(limb, layer_index, limb.owner?.dna?.features["lizard_frill_layer"] || BODY_ADJ_LAYER)
 
 /datum/bodypart_overlay/mutant/frills/icon_render_key(obj/item/bodypart/limb)
 	. = ..()
