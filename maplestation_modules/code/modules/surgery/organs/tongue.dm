@@ -81,3 +81,7 @@
 	speech_sound_list = list('maplestation_modules/sound/voice/shad1.ogg' = 55, 'maplestation_modules/sound/voice/shad2.ogg' = 55)
 	speech_sound_list_question = null // same as regular speech sounds
 	speech_sound_list_exclamation = list('maplestation_modules/sound/voice/shad_exclaim.ogg' = 55)
+
+/obj/item/organ/tongue/carp
+	liked_foodtypes = GORE | MEAT | SEAFOOD | BUGS | RAW | EGG
+	disliked_foodtypes = GRAIN | DAIRY | CLOTH | GROSS
