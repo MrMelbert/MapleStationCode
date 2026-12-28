@@ -160,33 +160,43 @@
 	visual = TRUE
 	damage_multiplier = 2
 
-	preference = "feature_human_ears"
-
-	dna_block = DNA_EARS_BLOCK
-
 	bodypart_overlay = /datum/bodypart_overlay/mutant/cat_ears
+	organ_flags = parent_type::organ_flags | ORGAN_HAS_DNA
 
 	eavesdrop_bonus = 2
 
 /// Bodypart overlay for the horrible cat ears
 /datum/bodypart_overlay/mutant/cat_ears
-	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER
+	)
 	color_source = ORGAN_COLOR_HAIR
 	feature_key = "ears"
+	dyable = TRUE
+	offset_location = UPPER_BODY
 
-	/// We dont color the inner part, which is the front layer
-	var/colorless_layer = EXTERNAL_FRONT
+	/// Layer upon which we add the inner ears overlay
+	var/inner_layer = EXTERNAL_FRONT
 
-/datum/bodypart_overlay/mutant/cat_ears/get_global_feature_list()
-	return SSaccessories.ears_list
+/datum/bodypart_overlay/mutant/cat_ears/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
 
-/datum/bodypart_overlay/mutant/cat_ears/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
-	return !(bodypart_owner.owner?.obscured_slots & HIDEHAIR)
+/datum/bodypart_overlay/mutant/cat_ears/get_image(obj/item/bodypart/limb, layer_index, layer_real)
+	var/mutable_appearance/base_ears = ..()
 
-/datum/bodypart_overlay/mutant/cat_ears/color_image(image/overlay, draw_layer, obj/item/bodypart/limb)
-	if(draw_layer != bitflag_to_layer(colorless_layer))
-		return ..()
-	return overlay
+	// Only add inner ears on the inner layer
+	if(layer_index != inner_layer)
+		return base_ears
+
+	// Construct image of inner ears, apply to base ears as an overlay
+	feature_key += "inner"
+	var/mutable_appearance/inner_ears = ..()
+	inner_ears.appearance_flags = RESET_COLOR
+	feature_key = initial(feature_key)
+
+	base_ears.overlays += inner_ears
+	return base_ears
 
 /obj/item/organ/ears/penguin
 	name = "penguin ears"

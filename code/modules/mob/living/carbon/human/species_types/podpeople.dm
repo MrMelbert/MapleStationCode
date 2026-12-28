@@ -61,8 +61,10 @@
 		affected.adjustToxLoss(3 * REM * seconds_per_tick)
 
 /datum/species/pod/prepare_human_for_preview(mob/living/carbon/human/human)
-	human.dna.features["mcolor"] = "#886600"
-	human.dna.features["pod_hair"] = "Rose"
+	human.dna.set_species_features(list(
+		FEATURE_MUTANT_COLOR = "#886600",
+		/obj/item/organ/pod_hair = /datum/sprite_accessory/pod_hair/rose,
+	))
 	human.update_body(is_creating = TRUE)
 
 /datum/species/pod/get_physical_attributes()

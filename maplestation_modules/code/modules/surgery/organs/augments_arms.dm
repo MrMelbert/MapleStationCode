@@ -11,10 +11,7 @@
 		return
 	if(isnull(owner))
 		return
-	var/obj/item/bodypart/real_hand = hand
-	if(!istype(real_hand))
-		return
-	owner.apply_damage(10 / severity, BURN, real_hand, attacking_item = src)
+	owner.apply_damage(10 / severity, BURN, bodypart_owner, attacking_item = src)
 	to_chat(owner, span_warning("You feel your [parse_zone(zone)] begin to burn up!"))
 
 /obj/item/organ/cyberimp/arm/lighter/on_mob_insert(mob/living/carbon/arm_owner)
@@ -42,7 +39,7 @@
 
 /obj/item/organ/cyberimp/arm/lighter/proc/on_snap(mob/living/source)
 	SIGNAL_HANDLER
-	if(source.get_active_hand() != hand)
+	if(source.get_active_hand() != bodypart_owner)
 		return
 	if(organ_flags & ORGAN_FAILING)
 		return
@@ -176,23 +173,3 @@
 
 	to_chat(holder, span_warning("The flame burns out in your mouth."))
 	clear_up(holder, do_message = FALSE)
-
-// + Resprites + //
-/obj/item/organ/cyberimp/arm
-	icon = 'maplestation_modules/icons/obj/organs.dmi'
-	icon_state = "toolkit_generic"
-
-/obj/item/organ/cyberimp/arm/toolset
-	icon_state = "toolkit_engineering"
-
-/obj/item/organ/cyberimp/arm/surgery
-	icon_state = "toolkit_surgical"
-
-/obj/item/organ/cyberimp/arm/strongarm
-	icon_state = "muscle_implant"
-
-/obj/item/organ/cyberimp/arm/gun/taser
-	icon = 'icons/obj/medical/organs/organs.dmi'
-
-/obj/item/organ/cyberimp/arm/gun/laser
-	icon = 'icons/obj/medical/organs/organs.dmi'

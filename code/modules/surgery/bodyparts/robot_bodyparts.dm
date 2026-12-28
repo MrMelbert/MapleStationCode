@@ -50,6 +50,11 @@
 	if(limb_id == BODYPART_ID_ROBOTIC)
 		. += should_draw_greyscale ? icon_greyscale : icon_static
 
+/obj/item/bodypart/arm/left/robot/generate_icon_key()
+	. = ..()
+	if(limb_id == BODYPART_ID_ROBOTIC)
+		. += should_draw_greyscale ? icon_greyscale : icon_static
+
 /obj/item/bodypart/arm/right/robot
 	name = "cyborg right arm"
 	desc = "A skeletal limb wrapped in pseudomuscles, with a low-conductivity case."
@@ -84,6 +89,11 @@
 
 	damage_examines = list(BRUTE = ROBOTIC_BRUTE_EXAMINE_TEXT, BURN = ROBOTIC_BURN_EXAMINE_TEXT)
 	bodypart_flags = BODYPART_UNHUSKABLE
+
+/obj/item/bodypart/arm/right/robot/generate_icon_key()
+	. = ..()
+	if(limb_id == BODYPART_ID_ROBOTIC)
+		. += should_draw_greyscale ? icon_greyscale : icon_static
 
 /obj/item/bodypart/arm/right/robot/generate_icon_key()
 	. = ..()
@@ -129,6 +139,11 @@
 /obj/item/bodypart/leg/left/robot/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/bodypart_sprint_buff, 5)
+
+/obj/item/bodypart/leg/left/robot/generate_icon_key()
+	. = ..()
+	if(limb_id == BODYPART_ID_ROBOTIC)
+		. += should_draw_greyscale ? icon_greyscale : icon_static
 
 /obj/item/bodypart/leg/left/robot/emp_act(severity)
 	. = ..()
@@ -188,6 +203,11 @@
 	. = ..()
 	AddElement(/datum/element/bodypart_sprint_buff, 5)
 
+/obj/item/bodypart/leg/right/robot/generate_icon_key()
+	. = ..()
+	if(limb_id == BODYPART_ID_ROBOTIC)
+		. += should_draw_greyscale ? icon_greyscale : icon_static
+
 /obj/item/bodypart/leg/right/robot/emp_act(severity)
 	. = ..()
 	if(!. || isnull(owner))
@@ -245,6 +265,13 @@
 
 	var/wired = FALSE
 	var/obj/item/stock_parts/power_store/cell = null
+
+/obj/item/bodypart/chest/robot/generate_icon_key()
+	. = ..()
+	// When we reskin cybernetic limbs, we solely change their icon, nothing else
+	// So we need to include the relevant icon in the cache key
+	if(limb_id == BODYPART_ID_ROBOTIC)
+		. += should_draw_greyscale ? icon_greyscale : icon_static
 
 /obj/item/bodypart/chest/robot/emp_act(severity)
 	. = ..()
@@ -425,6 +452,11 @@
 
 	var/obj/item/assembly/flash/handheld/flash1 = null
 	var/obj/item/assembly/flash/handheld/flash2 = null
+
+/obj/item/bodypart/head/robot/generate_icon_key()
+	. = ..()
+	if(limb_id == BODYPART_ID_ROBOTIC)
+		. += should_draw_greyscale ? icon_greyscale : icon_static
 
 #define EMP_GLITCH "EMP_GLITCH"
 

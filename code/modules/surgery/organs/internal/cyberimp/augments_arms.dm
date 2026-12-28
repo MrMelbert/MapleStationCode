@@ -11,8 +11,19 @@
 		BODY_ZONE_R_ARM = ORGAN_SLOT_RIGHT_ARM_AUG,
 		BODY_ZONE_L_ARM = ORGAN_SLOT_LEFT_ARM_AUG,
 	)
-	///A ref for the arm we're taking up. Mostly for the unregister signal upon removal
-	var/obj/hand
+
+/obj/item/organ/cyberimp/arm/swap_zone(target_zone)
+	. = ..()
+	update_overlay_state()
+
+/obj/item/organ/cyberimp/arm/get_overlay_state()
+	return "[aug_overlay][zone == BODY_ZONE_L_ARM ? "_left" : "_right"]"
+
+/obj/item/organ/cyberimp/arm
+	name = "arm-mounted toolkit"
+	desc = "You shouldn't see this! Adminhelp and report this as an issue on github!"
+	icon_state = "toolkit_generic"
+	actions_types = list(/datum/action/item_action/organ_action/toggle)
 	//A list of typepaths to create and insert into ourself on init
 	var/list/items_to_create = list()
 	/// Used to store a list of all items inside, for multi-item implants.
@@ -34,8 +45,11 @@
 		var/atom/new_item = new typepath(src)
 		items_list += WEAKREF(new_item)
 
+	if(aug_overlay)
+		// Overlay is done in two layers, "[state]" and "[state]_hand"
+		bodypart_aug?.add_layer("hand", BODYPARTS_HIGH_LAYER)
+
 /obj/item/organ/cyberimp/arm/Destroy()
-	hand = null
 	active_item = null
 	for(var/datum/weakref/ref in items_list)
 		var/obj/item/to_del = ref.resolve()
@@ -47,22 +61,6 @@
 
 /datum/action/item_action/organ_action/toggle/toolkit
 	desc = "You can also activate your empty hand or the tool in your hand to open the tools radial menu."
-
-/obj/item/organ/cyberimp/arm/on_mob_insert(mob/living/carbon/arm_owner)
-	. = ..()
-	var/side = zone == BODY_ZONE_R_ARM? RIGHT_HANDS : LEFT_HANDS
-	hand = arm_owner.hand_bodyparts[side]
-	if(hand)
-		RegisterSignal(hand, COMSIG_ITEM_ATTACK_SELF, PROC_REF(on_item_attack_self)) //If the limb gets an attack-self, open the menu. Only happens when hand is empty
-		RegisterSignal(arm_owner, COMSIG_KB_MOB_DROPITEM_DOWN, PROC_REF(dropkey)) //We're nodrop, but we'll watch for the drop hotkey anyway and then stow if possible.
-
-/obj/item/organ/cyberimp/arm/on_mob_remove(mob/living/carbon/arm_owner)
-	. = ..()
-	Retract()
-	if(hand)
-		UnregisterSignal(hand, COMSIG_ITEM_ATTACK_SELF)
-		UnregisterSignal(arm_owner, COMSIG_KB_MOB_DROPITEM_DOWN)
-		hand = null
 
 /obj/item/organ/cyberimp/arm/proc/on_item_attack_self()
 	SIGNAL_HANDLER
@@ -88,7 +86,7 @@
 	SIGNAL_HANDLER
 	if(!host)
 		return //How did we even get here
-	if(hand != host.hand_bodyparts[host.active_hand_index])
+	if(bodypart_owner != host.hand_bodyparts[host.active_hand_index])
 		return //wrong hand
 	if(Retract())
 		return COMSIG_KB_ACTIVATED
@@ -126,7 +124,7 @@
 	var/side = zone == BODY_ZONE_R_ARM ? RIGHT_HANDS : LEFT_HANDS
 	var/hand = owner.get_empty_held_index_for_side(side)
 	if(hand)
-		owner.put_in_hand(active_item, hand)
+		owner.put_in_hand(active_item, bodypart_owner)
 	else
 		var/list/hand_items = owner.get_held_items_for_side(side, all = TRUE)
 		var/success = FALSE
@@ -210,6 +208,7 @@
 	name = "integrated toolset implant"
 	desc = "A stripped-down version of the engineering cyborg toolset, designed to be installed on subject's arm. Contain advanced versions of every tool."
 	icon_state = "toolkit_engineering"
+	aug_overlay = "toolkit_engi"
 	actions_types = list(/datum/action/item_action/organ_action/toggle/toolkit)
 	items_to_create = list(
 		/obj/item/screwdriver/cyborg,
@@ -243,6 +242,7 @@
 /obj/item/organ/cyberimp/arm/flash
 	name = "integrated high-intensity photon projector" //Why not
 	desc = "An integrated projector mounted onto a user's arm that is able to be used as a powerful flash."
+	aug_overlay = "toolkit"
 	items_to_create = list(/obj/item/assembly/flash/armimplant)
 
 /obj/item/organ/cyberimp/arm/flash/Initialize(mapload)
@@ -267,11 +267,13 @@
 /obj/item/organ/cyberimp/arm/baton
 	name = "arm electrification implant"
 	desc = "An illegal combat implant that allows the user to administer disabling shocks from their arm."
+	aug_overlay = "toolkit"
 	items_to_create = list(/obj/item/borg/stun)
 
 /obj/item/organ/cyberimp/arm/combat
 	name = "combat cybernetics implant"
 	desc = "A powerful cybernetic implant that contains combat modules built into the user's arm."
+	aug_overlay = "toolkit"
 	items_to_create = list(
 		/obj/item/melee/energy/blade/hardlight,
 		/obj/item/gun/medbeam,
@@ -292,6 +294,7 @@
 	name = "surgical toolset implant"
 	desc = "A set of surgical tools hidden behind a concealed panel on the user's arm."
 	icon_state = "toolkit_surgical"
+	aug_overlay = "toolkit_med"
 	actions_types = list(/datum/action/item_action/organ_action/toggle/toolkit)
 	items_to_create = list(
 		/obj/item/retractor/augment,
@@ -331,6 +334,7 @@
 		BODY_ZONE_L_ARM = ORGAN_SLOT_LEFT_ARM_AUG,
 	)
 
+	aug_overlay = "strongarm"
 	actions_types = list()
 
 	///The amount of damage the implant adds to our unarmed attacks.
@@ -378,7 +382,7 @@
 /obj/item/organ/cyberimp/arm/strongarm/proc/on_attack_hand(mob/living/carbon/human/source, atom/target, proximity, modifiers)
 	SIGNAL_HANDLER
 
-	if(source.get_active_hand() != hand || !proximity)
+	if(source.get_active_hand() != bodypart_owner || !proximity)
 		return NONE
 	if(!source.combat_mode || LAZYACCESS(modifiers, RIGHT_CLICK))
 		return NONE
@@ -413,15 +417,14 @@
 			return COMPONENT_CANCEL_ATTACK_CHAIN
 
 	var/potential_damage = punch_damage
-	var/obj/item/bodypart/attacking_bodypart = hand
-	potential_damage += rand(attacking_bodypart.unarmed_damage_low, attacking_bodypart.unarmed_damage_high)
+	potential_damage += rand(bodypart_owner.unarmed_damage_low, bodypart_owner.unarmed_damage_high)
 
 	source.do_attack_animation(target, ATTACK_EFFECT_SMASH)
 	playsound(living_target.loc, 'sound/weapons/punch1.ogg', 25, TRUE, -1)
 
 	var/target_zone = living_target.get_random_valid_zone(source.zone_selected)
-	var/armor_block = living_target.run_armor_check(target_zone, MELEE, armour_penetration = attacking_bodypart.unarmed_effectiveness)
-	living_target.apply_damage(potential_damage, attacking_bodypart.attack_type, target_zone, armor_block)
+	var/armor_block = living_target.run_armor_check(target_zone, MELEE, armour_penetration = bodypart_owner.unarmed_effectiveness)
+	living_target.apply_damage(potential_damage, bodypart_owner.attack_type, target_zone, armor_block)
 	// living_target.apply_damage(potential_damage*1.5, STAMINA, target_zone, armor_block)
 
 	if(source.body_position != LYING_DOWN) //Throw them if we are standing

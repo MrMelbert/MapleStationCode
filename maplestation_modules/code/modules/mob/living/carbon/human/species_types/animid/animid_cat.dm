@@ -50,22 +50,22 @@
 	LAZYOR(species.family_heirlooms, /obj/item/toy/cattoy)
 
 // Felinid extra customization
-/datum/sprite_accessory/tails/human/cat/big
+/datum/sprite_accessory/tails/cat/cat/big
 	name = "Big"
 	icon_state = "big"
 	icon = 'maplestation_modules/icons/mob/tails/cat.dmi'
 
 // Felinid prefs tweak
-/datum/preference/choiced/ears
+/datum/preference/choiced/species_feature/felinid_ears
 	category = PREFERENCE_CATEGORY_FEATURES
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/ears/icon_for(value)
-	return GENERATE_HEAD_ICON(value, SSaccessories.ears_list)
+/datum/preference/choiced/species_feature/felinid_ears/icon_for(value)
+	return GENERATE_HEAD_ICON(value)
 
-/datum/preference/choiced/tail_human
+/datum/preference/choiced/species_feature/felinid_tail
 	category = PREFERENCE_CATEGORY_FEATURES
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/tail_human/icon_for(value)
-	return GENERATE_TAIL_ICON(value, SSaccessories.tails_list_human)
+/datum/preference/choiced/species_feature/felinid_tail/icon_for(value)
+	return GENERATE_TAIL_ICON(value)

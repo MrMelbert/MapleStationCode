@@ -10,7 +10,7 @@
 
 /obj/item/clothing/head/utility/beekeeper_head/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_HEAD, /datum/bodypart_overlay/texture/mesh/white)
+	AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_HEAD, /datum/bodypart_texture/mesh/white)
 
 /obj/item/clothing/suit/utility/beekeeper_suit
 	name = "beekeeper suit"
@@ -23,4 +23,4 @@
 
 /obj/item/clothing/suit/utility/beekeeper_suit/Initialize(mapload)
 	. = ..()
-	AddElement(/datum/element/equipment_bodypart_overlay, BODY_ZONE_CHEST, /datum/bodypart_overlay/texture/mesh/white)
+	AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/white)

@@ -6,6 +6,7 @@
 	visual = TRUE
 	damage_multiplier = 2
 
-	dna_block = DNA_EARS_BLOCK
 	bodypart_overlay = /datum/bodypart_overlay/mutant/cat_ears
+	associated_sprite_accessory = /datum/sprite_accessory/ears
 	sprite_accessory_override = /datum/sprite_accessory/ears/fox
+	organ_flags = parent_type::organ_flags | ORGAN_HAS_DNA | ORGAN_OPTIONAL

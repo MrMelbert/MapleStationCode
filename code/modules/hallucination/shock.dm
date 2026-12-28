@@ -32,7 +32,7 @@
 	electrocution_skeleton_anim.appearance_flags |= RESET_COLOR|KEEP_APART
 	if(ishuman(hallucinator))
 		var/mob/living/carbon/human/human_hallucinator = hallucinator
-		human_hallucinator.apply_height_filters(electrocution_skeleton_anim)
+		human_hallucinator.apply_height(electrocution_skeleton_anim, ENTIRE_BODY)
 
 	to_chat(hallucinator, span_userdanger("You feel a powerful shock course through your body!"))
 	hallucinator.visible_message(span_warning("[hallucinator] falls to the ground, shaking!"), ignored_mobs = hallucinator)

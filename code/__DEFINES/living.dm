@@ -162,7 +162,7 @@
 /// Used to allow people to whisper across desks/tables since they otherwise are too distant
 #define TRAIT_TURF_PROJECTS_WHISPERS "projects_whispers"
 
-#define COLOR_BLOOD "#c90000"
+#define BLOOD_COLOR_RED "#c90000"
 
 /// Helper for picking between left or right when given a value
 /// Used primarily for hand or foot indexes
@@ -279,3 +279,6 @@
 
 /// Applies to weapons or mobs if it relies on positioning/facing in some way, so we should be careful with combat locks
 #define TRAIT_DIRECTION_IS_IMPORTANT "position_based_weapon"
+
+/// Species ID to typepath helper
+#define ID_TO_TYPEPATH(id) GLOB.species_list[id]

@@ -8,13 +8,13 @@
 	zone = BODY_ZONE_PRECISE_GROIN
 	slot = ORGAN_SLOT_EXTERNAL_TAIL
 
-	dna_block = DNA_TAIL_BLOCK
+	associated_sprite_accessory = /datum/sprite_accessory/tails/cat
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
 
 	// defaults to cat, but the parent type shouldn't be created regardless
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/cat
 
-	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL
+	organ_flags = parent_type::organ_flags | ORGAN_EXTERNAL | ORGAN_HAS_DNA | ORGAN_OPTIONAL
 
 	///Does this tail have a wagging sprite, and is it currently wagging?
 	var/wag_flags = NONE
@@ -66,7 +66,7 @@
 
 	tail_spines_overlay = new
 	tail_spines_overlay.tail_spine_key = tail_spine_key
-	var/feature_name = bodypart.owner.dna.features["spines"] //tail spines don't live in DNA, but share feature names with regular spines
+	var/feature_name = bodypart.owner.dna.features[/datum/bodypart_overlay/mutant/spines::feature_key] //tail spines don't live in DNA, but share feature names with regular spines
 	tail_spines_overlay.set_appearance_from_name(feature_name)
 	bodypart.add_bodypart_overlay(tail_spines_overlay)
 
@@ -144,8 +144,12 @@
 
 ///Tail parent type, with wagging functionality
 /datum/bodypart_overlay/mutant/tail
-	layers = EXTERNAL_FRONT|EXTERNAL_BEHIND
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
 	dyable = TRUE
+	offset_location = ENTIRE_BODY
 	/// Tracks if it's currently wagging or not
 	var/wagging = FALSE
 	/// If TRUE the tail is shown when over supported suits like space suits
@@ -154,28 +158,24 @@
 /datum/bodypart_overlay/mutant/tail/get_base_icon_state()
 	return "[wagging ? "wagging_" : ""][sprite_datum.icon_state]" //add the wagging tag if we be wagging
 
-/datum/bodypart_overlay/mutant/tail/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
-	if(!(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT))
-		return TRUE
+/datum/bodypart_overlay/mutant/tail/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!(bodypart_owner.owner?.obscured_slots & HIDETAIL))
+		return ..()
 	if(!mesh_in_suits)
 		return FALSE
-	if(locate(/datum/bodypart_overlay/texture/mesh) in bodypart_owner.bodypart_overlays)
-		return TRUE
+	if(locate(/datum/bodypart_texture/mesh) in bodypart_owner.bodypart_overlays)
+		return ..()
 	return FALSE
 
 /obj/item/organ/tail/cat
 	name = "cat tail"
-	preference = "feature_human_tail"
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/cat
-
+	associated_sprite_accessory = /datum/sprite_accessory/tails/cat
 	wag_flags = WAG_ABLE
 
 /obj/item/organ/tail/cat/get_butt_sprite()
 	return BUTT_SPRITE_CAT
-
-/datum/bodypart_overlay/mutant/tail/get_global_feature_list()
-	return SSaccessories.tails_list_human
 
 ///Cat tail bodypart overlay
 /datum/bodypart_overlay/mutant/tail/cat
@@ -184,39 +184,32 @@
 
 /obj/item/organ/tail/monkey
 	name = "monkey tail"
-	preference = "feature_monkey_tail"
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/monkey
-
-	dna_block = null
+	associated_sprite_accessory = /datum/sprite_accessory/tails/monkey
+	organ_flags = (parent_type::organ_flags | ORGAN_EXTERNAL) & ~ORGAN_HAS_DNA
 
 ///Monkey tail bodypart overlay
 /datum/bodypart_overlay/mutant/tail/monkey
 	color_source = NONE
 	feature_key = "tail_monkey"
 
-/datum/bodypart_overlay/mutant/tail/monkey/get_global_feature_list()
-	return SSaccessories.tails_list_monkey
-
 /obj/item/organ/tail/lizard
 	name = "lizard tail"
 	desc = "A severed lizard tail. Somewhere, no doubt, a lizard hater is very pleased with themselves."
-	preference = "feature_lizard_tail"
 	w_class = WEIGHT_CLASS_BULKY
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/lizard
+	associated_sprite_accessory = /datum/sprite_accessory/tails/lizard
 
 	wag_flags = WAG_ABLE
-	dna_block = DNA_LIZARD_TAIL_BLOCK
 
 ///Lizard tail bodypart overlay datum
 /datum/bodypart_overlay/mutant/tail/lizard
 	feature_key = "tail_lizard"
 	mesh_in_suits = TRUE
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
-
-/datum/bodypart_overlay/mutant/tail/lizard/get_global_feature_list()
-	return SSaccessories.tails_list_lizard
+	draw_on_husks = HUSK_OVERLAY_GRAYSCALE
 
 /obj/item/organ/tail/lizard/fake
 	name = "fabricated lizard tail"
@@ -224,22 +217,24 @@
 
 ///Bodypart overlay for tail spines. Handled by the tail - has no actual organ associated.
 /datum/bodypart_overlay/mutant/tail_spines
-	layers = EXTERNAL_ADJACENT|EXTERNAL_BEHIND
+	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
+	layers = list(
+		EXTERNAL_ADJACENT = BODY_ADJ_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER
+	)
 	feature_key = "tailspines"
+	draw_on_husks = HUSK_OVERLAY_GRAYSCALE
+	offset_location = ENTIRE_BODY
 	///Spines wag when the tail does
 	var/wagging = FALSE
 	/// Key for tail spine states, depends on the shape of the tail. Defined in the tail sprite datum.
 	var/tail_spine_key = NONE
-	color_source = ORGAN_COLOR_MUTANT_OVERRIDE // NON-MODULE CHANGE
-
-/datum/bodypart_overlay/mutant/tail_spines/get_global_feature_list()
-	return SSaccessories.tail_spines_list
 
 /datum/bodypart_overlay/mutant/tail_spines/get_base_icon_state()
 	return (!isnull(tail_spine_key) ? "[tail_spine_key]_" : "") + (wagging ? "wagging_" : "") + sprite_datum.icon_state // Select the wagging state if appropriate
 
-/datum/bodypart_overlay/mutant/tail_spines/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
-	return !(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT)
+/datum/bodypart_overlay/mutant/tail_spines/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEJUMPSUIT)
 
 /datum/bodypart_overlay/mutant/tail_spines/set_dye_color(new_color, obj/item/organ/organ)
 	dye_color = new_color //no update_body_parts() call, tail/set_dye_color will do it.

@@ -1,16 +1,13 @@
-/datum/preference/choiced/skrell_hair
+/datum/preference/choiced/species_feature/skrell_hair
 	savefile_key = "feature_head_tentacles"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_HAIR
 	main_feature_name = "Head Tentacles"
 	should_generate_icons = TRUE
-	relevant_external_organ = /obj/item/organ/head_tentacles
+	relevant_organ = /obj/item/organ/head_tentacles
 
-/datum/preference/choiced/skrell_hair/init_possible_values()
-	return assoc_to_keys(SSaccessories.head_tentacles_list)
-
-/datum/preference/choiced/skrell_hair/icon_for(value)
-	var/datum/sprite_accessory/sprite_accessory = SSaccessories.head_tentacles_list[value]
+/datum/preference/choiced/species_feature/skrell_hair/icon_for(value)
+	var/datum/sprite_accessory/sprite_accessory = get_accessory_for_value(value)
 	var/datum/universal_icon/skrell = uni_icon('maplestation_modules/icons/mob/skrell_parts_greyscale.dmi', "skrell_head_m", EAST)
 	var/datum/universal_icon/eyes = uni_icon('maplestation_modules/icons/mob/skrell_eyes.dmi', "eyes", EAST)
 
@@ -28,6 +25,3 @@
 	final_icon.blend_color(COLOR_BLUE_GRAY, ICON_MULTIPLY)
 
 	return final_icon
-
-/datum/preference/choiced/skrell_hair/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["head_tentacles"] = value

@@ -16,14 +16,12 @@
 	damage_multiplier = 2
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/ears/fox_animid
+	associated_sprite_accessory = /datum/sprite_accessory/ears_fox
 
 	eavesdrop_bonus = 2
 
 /datum/bodypart_overlay/mutant/ears/fox_animid
 	feature_key = "fox_ears"
-
-/datum/bodypart_overlay/mutant/ears/fox_animid/get_global_feature_list()
-	return SSaccessories.fox_ears_list
 
 // Fox ears sprite accessory - sprites ported from Effigy
 /datum/sprite_accessory/ears_fox
@@ -51,24 +49,15 @@
 	name = "Fennec"
 	icon_state = "fennec"
 
-/datum/preference/choiced/fox_ears
+/datum/preference/choiced/species_feature/fox_ears
 	savefile_key = "feature_fox_ears"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/ears/fox_animid
+	relevant_organ = /obj/item/organ/ears/fox_animid
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/fox_ears/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["fox_ears"] = value
-
-/datum/preference/choiced/fox_ears/create_default_value()
-	return /datum/sprite_accessory/ears_fox/standard::name
-
-/datum/preference/choiced/fox_ears/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.fox_ears_list)
-
-/datum/preference/choiced/fox_ears/icon_for(value)
-	return GENERATE_HEAD_ICON(value, SSaccessories.fox_ears_list)
+/datum/preference/choiced/species_feature/fox_ears/icon_for(value)
+	return GENERATE_HEAD_ICON(value)
 
 // Fox tail organ
 /obj/item/organ/tail/fox_animid
@@ -78,13 +67,11 @@
 	wag_flags = WAG_ABLE
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/fox_animid
+	associated_sprite_accessory = /datum/sprite_accessory/fox_tail
 
 /datum/bodypart_overlay/mutant/tail/fox_animid
 	feature_key = "fox_tail"
 	color_source = ORGAN_COLOR_HAIR
-
-/datum/bodypart_overlay/mutant/tail/fox_animid/get_global_feature_list()
-	return SSaccessories.fox_tail_list
 
 // Fox tail sprite accessory
 /datum/sprite_accessory/fox_tail
@@ -120,24 +107,15 @@
 	name = "Long (Alt)"
 	icon_state = "long_alt"
 
-/datum/preference/choiced/fox_tail
+/datum/preference/choiced/species_feature/fox_tail
 	savefile_key = "feature_fox_tail"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/tail/fox_animid
+	relevant_organ = /obj/item/organ/tail/fox_animid
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/fox_tail/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["fox_tail"] = value
-
-/datum/preference/choiced/fox_tail/create_default_value()
-	return /datum/sprite_accessory/fox_tail/standard::name
-
-/datum/preference/choiced/fox_tail/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.fox_tail_list)
-
-/datum/preference/choiced/fox_tail/icon_for(value)
-	return GENERATE_TAIL_ICON(value, SSaccessories.fox_tail_list)
+/datum/preference/choiced/species_feature/fox_tail/icon_for(value)
+	return GENERATE_TAIL_ICON(value)
 
 /obj/item/organ/tongue/fox_animid
 	name = "fox tongue"

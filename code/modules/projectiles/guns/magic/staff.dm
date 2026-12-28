@@ -234,6 +234,7 @@
 	recharge_rate = 8
 	school = SCHOOL_EVOCATION
 
+/// Dismembers people, and is a passable melee weapon
 /obj/item/gun/magic/staff/spellblade
 	name = "spellblade"
 	desc = "A deadly combination of laziness and bloodlust, this blade allows the user to dismember their enemies without all the hard work of actually swinging the sword."

@@ -5,7 +5,7 @@
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
 
 /datum/preference/choiced/animid_type/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["animid_type"] = value
+	target.dna.features[FEATURE_ANIMID_TYPE] = value
 
 /datum/preference/choiced/animid_type/init_possible_values()
 	return assoc_to_keys(GLOB.animid_singletons)

@@ -226,7 +226,11 @@
 		else
 				return 0
 
-/mob/living/proc/set_combat_mode(new_mode, silent = TRUE)
+/mob/living/proc/set_combat_mode(new_mode, silent = TRUE, force = FALSE)
+
+	if(HAS_TRAIT(src, TRAIT_COMBAT_MODE_LOCK) && !force)
+		return
+
 	if(combat_mode == new_mode)
 		return
 	. = combat_mode

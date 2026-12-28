@@ -55,15 +55,13 @@
 	damage_multiplier = 2
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/ears/bat
+	associated_sprite_accessory = /datum/sprite_accessory/ears_bat
 
 	eavesdrop_bonus = 3
 
 // Bat ear bodypart overlay
 /datum/bodypart_overlay/mutant/ears/bat
 	feature_key = "bat_ears"
-
-/datum/bodypart_overlay/mutant/ears/bat/get_global_feature_list()
-	return SSaccessories.bat_ears_list
 
 // Bat ear sprite accessory - sprites ported from https://github.com/Skyrat-SS13/Skyrat13/commit/25e426ddd0aa69b80df6a764f76370781c66d2bc
 /datum/sprite_accessory/ears_bat
@@ -75,24 +73,15 @@
 	icon_state = "simple"
 
 // Bat ear preference
-/datum/preference/choiced/bat_ears
+/datum/preference/choiced/species_feature/bat_ears
 	savefile_key = "feature_bat_ears"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/ears/bat
+	relevant_organ = /obj/item/organ/ears/bat
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/bat_ears/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["bat_ears"] = value
-
-/datum/preference/choiced/bat_ears/create_default_value()
-	return /datum/sprite_accessory/ears_bat/simple::name
-
-/datum/preference/choiced/bat_ears/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.bat_ears_list)
-
-/datum/preference/choiced/bat_ears/icon_for(value)
-	return GENERATE_HEAD_ICON(value, SSaccessories.bat_ears_list)
+/datum/preference/choiced/species_feature/bat_ears/icon_for(value)
+	return GENERATE_HEAD_ICON(value)
 
 // Bat wing organ
 /obj/item/organ/wings/bat_wings
@@ -100,18 +89,19 @@
 	desc = "Wings from a bat, not particularly strong enough to lift a human though."
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/wings/bat
+	associated_sprite_accessory = /datum/sprite_accessory/wings_bat
 
 // Bat wing bodypart overlay
 /datum/bodypart_overlay/mutant/wings/bat
 	feature_key = "bat_wings"
-	layers = EXTERNAL_BEHIND | EXTERNAL_FRONT
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
 	color_source = ORGAN_COLOR_HAIR
 
-/datum/bodypart_overlay/mutant/wings/bat/get_global_feature_list()
-	return SSaccessories.bat_wings_list
-
-/datum/bodypart_overlay/mutant/wings/bat/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
-	return !(bodypart_owner.owner?.obscured_slots & HIDEMUTWINGS)
+/datum/bodypart_overlay/mutant/wings/bat/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	return ..() && !(bodypart_owner.owner?.obscured_slots & HIDEMUTWINGS)
 
 // Bat wing sprite accessory - sprites ported from Effigy, https://github.com/Skyrat-SS13/Skyrat13/commit/25e426ddd0aa69b80df6a764f76370781c66d2bc
 /datum/sprite_accessory/wings_bat
@@ -131,24 +121,15 @@
 	icon_state = "tiny"
 
 // Bat wing preference
-/datum/preference/choiced/bat_wings
+/datum/preference/choiced/species_feature/bat_wings
 	savefile_key = "feature_bat_wings"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/wings/bat_wings
+	relevant_organ = /obj/item/organ/wings/bat_wings
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/bat_wings/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["bat_wings"] = value
-
-/datum/preference/choiced/bat_wings/create_default_value()
-	return /datum/sprite_accessory/wings_bat/normal::name
-
-/datum/preference/choiced/bat_wings/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.bat_wings_list)
-
-/datum/preference/choiced/bat_wings/icon_for(value)
-	var/datum/sprite_accessory/the_accessory = SSaccessories.bat_wings_list[value]
+/datum/preference/choiced/species_feature/bat_wings/icon_for(value)
+	var/datum/sprite_accessory/the_accessory = get_accessory_for_value(value)
 	var/datum/universal_icon/body_icon = generate_body_icon(
 		bodyparts = list(/obj/item/bodypart/chest, /obj/item/bodypart/arm/left, /obj/item/bodypart/arm/right),
 	)

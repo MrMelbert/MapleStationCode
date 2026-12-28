@@ -94,7 +94,7 @@
 	return final_color
 
 /obj/effect/decal/cleanable/blood/get_blood_dna_color()
-	return ..() || COLOR_BLOOD
+	return ..() || BLOOD_COLOR_RED
 
 /obj/effect/decal/cleanable/blood/drip/get_blood_dna_color()
 	var/list/all_dna = GET_ATOM_BLOOD_DNA(src)
@@ -103,7 +103,7 @@
 
 /obj/item/organ/get_blood_dna_color()
 	if(isnull(blood_dna_info))
-		return COLOR_BLOOD
+		return BLOOD_COLOR_RED
 	var/blood_type_to_use = blood_dna_info[blood_dna_info[1]]
 	return find_blood_type(blood_type_to_use).color
 
@@ -136,6 +136,7 @@
 			continue
 		var/datum/blood_type/blood = find_blood_type(blood_type)
 		blood.set_up_blood(src, first_dna == 0, only_type = length(blood_DNA_to_add) == 1)
+		emissive_alpha = blood.emissive_alpha * (first_dna == 0 ? 1 : blood.emissive_multi_multiplier)
 		unique_blood[blood_type] = TRUE
 	// handle smells
 	refresh_smells()

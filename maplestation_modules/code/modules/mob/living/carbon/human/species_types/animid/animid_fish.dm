@@ -20,7 +20,7 @@
 
 /datum/animid_type/fish/pre_species_gain(datum/species/human/animid/species, mob/living/carbon/human/new_animid)
 	// ensures we get mutant color rather than a random forced color
-	new_animid.dna?.features["forced_mut_color"] = new_animid.dna?.features["mcolor"]
+	new_animid.dna?.features["forced_mut_color"] = new_animid.dna?.features[FEATURE_MUTANT_COLOR]
 
 /datum/animid_type/fish/extra_feature_keys()
 	return list(/datum/preference/color/mutant_color::savefile_key)
@@ -68,7 +68,7 @@
 	w_class = WEIGHT_CLASS_BULKY
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/fish
-	// dna_block = /datum/dna_block/feature/tail_fish
+	associated_sprite_accessory = /datum/sprite_accessory/tails/fish
 	wag_flags = NONE
 	//  organ_traits = list(TRAIT_FLOPPING, TRAIT_SWIMMER)
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
@@ -129,40 +129,19 @@
 	multiplicative_slowdown = -/turf/open/water::slowdown
 
 /datum/bodypart_overlay/mutant/tail/fish
-	feature_key = "fish_tail"
+	feature_key = "tail_fish"
 	color_source = ORGAN_COLOR_MUTANT_OVERRIDE
 	mesh_in_suits = TRUE
 
-/datum/bodypart_overlay/mutant/tail/fish/get_global_feature_list()
-	return SSaccessories.tails_list_fish
-
-/datum/bodypart_overlay/mutant/tail/fish/get_image(image_layer, obj/item/bodypart/limb)
-	var/mutable_appearance/appearance = ..()
-	// We add all appearances the parent bodypart has to the tail to inherit scales and fancy effects
-	// but most other organs don't want to inherit those so we do it here and not on parent
-	for (var/datum/bodypart_overlay/texture/texture in limb.bodypart_overlays)
-		if(texture.can_draw_on_bodypart(limb))
-			texture.modify_bodypart_appearance(appearance)
-	return appearance
-
-/datum/preference/choiced/fish_tail
+/datum/preference/choiced/species_feature/fish_tail
 	savefile_key = "feature_fish_tail"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/tail/fish
+	relevant_organ = /obj/item/organ/tail/fish
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/fish_tail/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["fish_tail"] = value
-
-/datum/preference/choiced/fish_tail/create_default_value()
-	return /datum/sprite_accessory/tails/fish/simple::name
-
-/datum/preference/choiced/fish_tail/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.tails_list_fish)
-
-/datum/preference/choiced/fish_tail/icon_for(value)
-	return GENERATE_COLORED_TAIL_ICON(value, SSaccessories.tails_list_fish, "#B4B8DD")
+/datum/preference/choiced/species_feature/fish_tail/icon_for(value)
+	return GENERATE_COLORED_TAIL_ICON(value, "#B4B8DD")
 
 // Fish tongue
 /obj/item/organ/tongue/fish
@@ -176,41 +155,41 @@
 
 // Scaled bodyparts
 /obj/item/bodypart/leg/left/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	unarmed_damage_low = 4
 	unarmed_damage_high = 8
 
 /obj/item/bodypart/leg/right/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	unarmed_damage_low = 4
 	unarmed_damage_high = 8
 
 /obj/item/bodypart/arm/left/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	unarmed_damage_low = 3
 	unarmed_damage_high = 6
 
 /obj/item/bodypart/arm/right/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	unarmed_damage_low = 3
 	unarmed_damage_high = 6
 
 /obj/item/bodypart/chest/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 	wing_types = list(/obj/item/organ/wings/functional/angel, /obj/item/organ/wings/functional/dragon)
 
 /obj/item/bodypart/head/scaled
-	texture_bodypart_overlay = /datum/bodypart_overlay/texture/fishscale
+	texture_bodypart_overlay = /datum/bodypart_texture/fishscale
 	brute_modifier = 0.9
 	burn_modifier = 0.9
 

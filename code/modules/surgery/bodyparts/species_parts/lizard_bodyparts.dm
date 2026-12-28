@@ -1,9 +1,12 @@
+#define LIZARD_ZOMBIE_COLOR "#508556" // slightly greyer than normal because lizard blood is green
+
 /obj/item/bodypart/head/lizard
 	icon_greyscale = 'icons/mob/human/species/lizard/bodyparts.dmi'
 	limb_id = SPECIES_LIZARD
 	is_dimorphic = FALSE
 	head_flags = HEAD_LIPS|HEAD_EYESPRITES|HEAD_EYECOLOR|HEAD_EYEHOLES|HEAD_DEBRAIN
 	teeth_count = 72
+	zombie_color = LIZARD_ZOMBIE_COLOR
 
 /obj/item/bodypart/chest/lizard
 	icon_greyscale = 'icons/mob/human/species/lizard/bodyparts.dmi'
@@ -11,6 +14,7 @@
 	is_dimorphic = TRUE
 	wing_types = list(/obj/item/organ/wings/functional/dragon)
 	acceptable_bodyshape = parent_type::acceptable_bodyshape | BODYSHAPE_DIGITIGRADE
+	zombie_color = LIZARD_ZOMBIE_COLOR
 
 /obj/item/bodypart/chest/lizard/get_butt_sprite()
 	return BUTT_SPRITE_LIZARD
@@ -23,6 +27,7 @@
 	unarmed_attack_effect = ATTACK_EFFECT_CLAW
 	unarmed_attack_sound = 'sound/weapons/slash.ogg'
 	unarmed_miss_sound = 'sound/weapons/slashmiss.ogg'
+	zombie_color = LIZARD_ZOMBIE_COLOR
 
 /obj/item/bodypart/arm/right/lizard
 	icon_greyscale = 'icons/mob/human/species/lizard/bodyparts.dmi'
@@ -32,6 +37,7 @@
 	unarmed_attack_effect = ATTACK_EFFECT_CLAW
 	unarmed_attack_sound = 'sound/weapons/slash.ogg'
 	unarmed_miss_sound = 'sound/weapons/slashmiss.ogg'
+	zombie_color = LIZARD_ZOMBIE_COLOR
 
 /obj/item/bodypart/arm/left/lizard/ashwalker
 	bodypart_traits = list(TRAIT_CHUNKYFINGERS)
@@ -42,10 +48,12 @@
 /obj/item/bodypart/leg/left/lizard
 	icon_greyscale = 'icons/mob/human/species/lizard/bodyparts.dmi'
 	limb_id = SPECIES_LIZARD
+	zombie_color = LIZARD_ZOMBIE_COLOR
 
 /obj/item/bodypart/leg/right/lizard
 	icon_greyscale = 'icons/mob/human/species/lizard/bodyparts.dmi'
 	limb_id = SPECIES_LIZARD
+	zombie_color = LIZARD_ZOMBIE_COLOR
 
 /// Checks if this mob is wearing anything that does not have a valid sprite set for digitigrade legs
 /mob/living/carbon/proc/is_digitigrade_squished()
@@ -78,6 +86,7 @@
 	unarmed_damage_low = 10
 	unarmed_damage_high = 15
 	unarmed_effectiveness = 20
+	zombie_color = LIZARD_ZOMBIE_COLOR
 	var/alt_id = SPECIES_LIZARD
 
 /obj/item/bodypart/leg/left/digitigrade/Initialize(mapload)
@@ -93,9 +102,12 @@
 	unarmed_damage_low = 10
 	unarmed_damage_high = 15
 	unarmed_effectiveness = 20
+	zombie_color = LIZARD_ZOMBIE_COLOR
 	var/alt_id = SPECIES_LIZARD
 
 /obj/item/bodypart/leg/right/digitigrade/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/bodypart_sprint_buff, 5)
 	AddElement(/datum/element/digitigrade_limb, alt_id, initial(limb_id))
+
+#undef LIZARD_ZOMBIE_COLOR

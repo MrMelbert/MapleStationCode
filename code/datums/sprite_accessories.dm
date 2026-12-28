@@ -1972,7 +1972,7 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	icon_state = "short"
 	spine_key = NONE
 
-/datum/sprite_accessory/tails/human/cat
+/datum/sprite_accessory/tails/cat
 	name = "Cat"
 	icon = 'icons/mob/human/cat_features.dmi'
 	icon_state = "default"
@@ -2112,10 +2112,6 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	icon = 'icons/mob/human/species/wings.dmi'
 	em_block = TRUE
 
-/datum/sprite_accessory/wings_open
-	icon = 'icons/mob/human/species/wings.dmi'
-	em_block = TRUE
-
 /datum/sprite_accessory/wings/angel
 	name = "Angel"
 	icon_state = "angel"
@@ -2125,14 +2121,6 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	dimension_y = 34
 	locked = TRUE
 
-/datum/sprite_accessory/wings_open/angel
-	name = "Angel"
-	icon_state = "angel"
-	color_src = FALSE
-	dimension_x = 46
-	center = TRUE
-	dimension_y = 34
-
 /datum/sprite_accessory/wings/dragon
 	name = "Dragon"
 	icon_state = "dragon"
@@ -2140,13 +2128,6 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	center = TRUE
 	dimension_y = 32
 	locked = TRUE
-
-/datum/sprite_accessory/wings_open/dragon
-	name = "Dragon"
-	icon_state = "dragon"
-	dimension_x = 96
-	center = TRUE
-	dimension_y = 32
 
 /datum/sprite_accessory/wings/megamoth
 	name = "Megamoth"
@@ -2157,14 +2138,6 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	dimension_y = 32
 	locked = TRUE
 
-/datum/sprite_accessory/wings_open/megamoth
-	name = "Megamoth"
-	icon_state = "megamoth"
-	color_src = FALSE
-	dimension_x = 96
-	center = TRUE
-	dimension_y = 32
-
 /datum/sprite_accessory/wings/mothra
 	name = "Mothra"
 	icon_state = "mothra"
@@ -2173,14 +2146,6 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	center = TRUE
 	dimension_y = 32
 	locked = TRUE
-
-/datum/sprite_accessory/wings_open/mothra
-	name = "Mothra"
-	icon_state = "mothra"
-	color_src = FALSE
-	dimension_x = 96
-	center = TRUE
-	dimension_y = 32
 
 /datum/sprite_accessory/wings/skeleton
 	name = "Skeleton"
@@ -2191,14 +2156,6 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	dimension_y = 32
 	locked = TRUE
 
-/datum/sprite_accessory/wings_open/skeleton
-	name = "Skeleton"
-	icon_state = "skele"
-	color_src = FALSE
-	dimension_x = 96
-	center = TRUE
-	dimension_y = 32
-
 /datum/sprite_accessory/wings/robotic
 	name = "Robotic"
 	icon_state = "robotic"
@@ -2207,14 +2164,6 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	center = TRUE
 	dimension_y = 32
 	locked = TRUE
-
-/datum/sprite_accessory/wings_open/robotic
-	name = "Robotic"
-	icon_state = "robotic"
-	color_src = FALSE
-	dimension_x = 96
-	center = TRUE
-	dimension_y = 32
 
 /datum/sprite_accessory/wings/fly
 	name = "Fly"
@@ -2225,14 +2174,6 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	dimension_y = 32
 	locked = TRUE
 
-/datum/sprite_accessory/wings_open/fly
-	name = "Fly"
-	icon_state = "fly"
-	color_src = FALSE
-	dimension_x = 96
-	center = TRUE
-	dimension_y = 32
-
 /datum/sprite_accessory/wings/slime
 	name = "Slime"
 	icon_state = "slime"
@@ -2240,13 +2181,6 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	center = TRUE
 	dimension_y = 32
 	locked = TRUE
-
-/datum/sprite_accessory/wings_open/slime
-	name = "Slime"
-	icon_state = "slime"
-	dimension_x = 96
-	center = TRUE
-	dimension_y = 32
 
 /datum/sprite_accessory/frills
 	icon = 'icons/mob/human/species/lizard/lizard_misc.dmi'
@@ -2273,19 +2207,11 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	icon = 'icons/mob/human/species/lizard/lizard_spines.dmi'
 	em_block = TRUE
 
-/datum/sprite_accessory/spines_animated
-	icon = 'icons/mob/human/species/lizard/lizard_spines.dmi'
-	em_block = TRUE
-
 /datum/sprite_accessory/tail_spines
 	icon = 'icons/mob/human/species/lizard/lizard_spines.dmi'
 	em_block = TRUE
 
 /datum/sprite_accessory/spines/short
-	name = "Short"
-	icon_state = "short"
-
-/datum/sprite_accessory/spines_animated/short
 	name = "Short"
 	icon_state = "short"
 
@@ -2297,19 +2223,11 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = "Short + Membrane"
 	icon_state = "shortmeme"
 
-/datum/sprite_accessory/spines_animated/shortmeme
-	name = "Short + Membrane"
-	icon_state = "shortmeme"
-
 /datum/sprite_accessory/tail_spines/shortmeme
 	name = "Short + Membrane"
 	icon_state = "shortmeme"
 
 /datum/sprite_accessory/spines/long
-	name = "Long"
-	icon_state = "long"
-
-/datum/sprite_accessory/spines_animated/long
 	name = "Long"
 	icon_state = "long"
 
@@ -2321,19 +2239,11 @@ GLOBAL_LIST_EMPTY(blended_hair_icons_cache)
 	name = "Long + Membrane"
 	icon_state = "longmeme"
 
-/datum/sprite_accessory/spines_animated/longmeme
-	name = "Long + Membrane"
-	icon_state = "longmeme"
-
 /datum/sprite_accessory/tail_spines/longmeme
 	name = "Long + Membrane"
 	icon_state = "longmeme"
 
 /datum/sprite_accessory/spines/aquatic
-	name = "Aquatic"
-	icon_state = "aqua"
-
-/datum/sprite_accessory/spines_animated/aquatic
 	name = "Aquatic"
 	icon_state = "aqua"
 

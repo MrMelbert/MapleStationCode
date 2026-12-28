@@ -55,17 +55,18 @@
 	damage_multiplier = 1.5
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/ears/deer
+	associated_sprite_accessory = /datum/sprite_accessory/ears_deer
 
 	eavesdrop_bonus = 2
 
 // Deer ear bodypart overlay
 /datum/bodypart_overlay/mutant/ears/deer
 	feature_key = "deer_ears"
-	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
 	color_source = ORGAN_COLOR_HAIR
-
-/datum/bodypart_overlay/mutant/ears/deer/get_global_feature_list()
-	return SSaccessories.deer_ears_list
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_ADJACENT = BODY_ADJ_LAYER,
+	)
 
 // Deer ear sprite accessory - sprites ported from Effigy
 /datum/sprite_accessory/ears_deer
@@ -85,24 +86,15 @@
 	icon_state = "horn"
 
 // Deer ear preference
-/datum/preference/choiced/deer_ears
+/datum/preference/choiced/species_feature/deer_ears
 	savefile_key = "feature_deer_ears"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/ears/deer
+	relevant_organ = /obj/item/organ/ears/deer
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/deer_ears/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["deer_ears"] = value
-
-/datum/preference/choiced/deer_ears/create_default_value()
-	return /datum/sprite_accessory/ears_deer/tall::name
-
-/datum/preference/choiced/deer_ears/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.deer_ears_list)
-
-/datum/preference/choiced/deer_ears/icon_for(value)
-	return GENERATE_HEAD_ICON(value, SSaccessories.deer_ears_list)
+/datum/preference/choiced/species_feature/deer_ears/icon_for(value)
+	return GENERATE_HEAD_ICON(value)
 
 // Deer tail organ
 /obj/item/organ/tail/deer
@@ -111,14 +103,12 @@
 	visual = TRUE
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/deer
+	associated_sprite_accessory = /datum/sprite_accessory/tail_deer
 
 // Deer tail bodypart overlay
 /datum/bodypart_overlay/mutant/tail/deer
 	feature_key = "deer_tail"
 	color_source = ORGAN_COLOR_HAIR
-
-/datum/bodypart_overlay/mutant/tail/deer/get_global_feature_list()
-	return SSaccessories.deer_tail_list
 
 // Deer tail sprite accessory - sprites ported from Effigy
 /datum/sprite_accessory/tail_deer
@@ -134,24 +124,15 @@
 	icon_state = "dark"
 
 // Deer tail preference
-/datum/preference/choiced/deer_tail
+/datum/preference/choiced/species_feature/deer_tail
 	savefile_key = "feature_deer_tail"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/tail/deer
+	relevant_organ = /obj/item/organ/tail/deer
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/deer_tail/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["deer_tail"] = value
-
-/datum/preference/choiced/deer_tail/create_default_value()
-	return /datum/sprite_accessory/tail_deer/light::name
-
-/datum/preference/choiced/deer_tail/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.deer_tail_list)
-
-/datum/preference/choiced/deer_tail/icon_for(value)
-	return GENERATE_TAIL_ICON(value, SSaccessories.deer_tail_list)
+/datum/preference/choiced/species_feature/deer_tail/icon_for(value)
+	return GENERATE_TAIL_ICON(value)
 
 // Deer tongue organ
 /obj/item/organ/tongue/deer

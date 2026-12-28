@@ -20,7 +20,7 @@
 
 /datum/animid_type/lizard/pre_species_gain(datum/species/human/animid/species, mob/living/carbon/human/new_animid)
 	// ensures we get mutant color rather than a random forced color
-	new_animid.dna?.features["forced_mut_color"] = new_animid.dna?.features["mcolor"]
+	new_animid.dna?.features["forced_mut_color"] = new_animid.dna?.features[FEATURE_MUTANT_COLOR]
 	species.mutanttongue = new_animid.dna?.features["hissing"] ? /obj/item/organ/tongue/lizard : /obj/item/organ/tongue/lizard/no_hiss
 
 /datum/animid_type/lizard/extra_feature_keys()

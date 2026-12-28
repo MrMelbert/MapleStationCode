@@ -17,16 +17,6 @@
 	payday_modifier = 1.0
 	family_heirlooms = list(/obj/item/toy/cattoy)
 
-/datum/species/human/felinid/on_species_gain(mob/living/carbon/carbon_being, datum/species/old_species, pref_load)
-	if(carbon_being.dna.features["ears"] == "None")
-		mutantears = /obj/item/organ/ears
-	return ..()
-
-/datum/species/human/felinid/randomize_features(mob/living/carbon/human/human_mob)
-	var/list/features = ..()
-	features["ears"] = pick("None", "Cat")
-	return features
-
 /datum/species/human/felinid/prepare_human_for_preview(mob/living/carbon/human/human_for_preview)
 	human_for_preview.set_haircolor("#ffcccc", update = FALSE)
 	human_for_preview.set_hairstyle("Hime Cut", update = TRUE)

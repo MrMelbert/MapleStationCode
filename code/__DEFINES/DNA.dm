@@ -26,47 +26,20 @@
 
 //DNA - Because fuck you and your magic numbers being all over the codebase.
 #define DNA_BLOCK_SIZE 3
-
 #define DNA_BLOCK_SIZE_COLOR DEFAULT_HEX_COLOR_LEN
-
-#define DNA_GENDER_BLOCK 1
-#define DNA_SKIN_TONE_BLOCK 2
-#define DNA_EYE_COLOR_LEFT_BLOCK 3
-#define DNA_EYE_COLOR_RIGHT_BLOCK 4
-#define DNA_HAIRSTYLE_BLOCK 5
-#define DNA_HAIR_COLOR_BLOCK 6
-#define DNA_FACIAL_HAIRSTYLE_BLOCK 7
-#define DNA_FACIAL_HAIR_COLOR_BLOCK 8
-
-#define DNA_UNI_IDENTITY_BLOCKS 8
-
-/// This number needs to equal the total number of DNA blocks
-#define DNA_MUTANT_COLOR_BLOCK 1
-#define DNA_ETHEREAL_COLOR_BLOCK 2
-#define DNA_LIZARD_MARKINGS_BLOCK 3
-#define DNA_TAIL_BLOCK 4
-#define DNA_LIZARD_TAIL_BLOCK 5
-#define DNA_SNOUT_BLOCK 6
-#define DNA_HORNS_BLOCK 7
-#define DNA_FRILLS_BLOCK 8
-#define DNA_SPINES_BLOCK 9
-#define DNA_EARS_BLOCK 10
-#define DNA_MOTH_WINGS_BLOCK 11
-#define DNA_MOTH_ANTENNAE_BLOCK 12
-#define DNA_MOTH_MARKINGS_BLOCK 13
-#define DNA_MUSHROOM_CAPS_BLOCK 14
-#define DNA_POD_HAIR_BLOCK 15
-#define DNA_HEAD_TENTACLES_BLOCK 16 // NON-MODULE CHANGE
-#define DNA_ARM_WINGS_BLOCK 17 // NON-MODULE CHANGE
-#define DNA_AVIAN_EARS_BLOCK 18 // NON-MODULE CHANGE
-#define DNA_AVIAN_TAIL_BLOCK 19 // NON-MODULE CHANGE
-#define DNA_FEATHER_COLOR_BLOCK 20 // NON-MODULE CHANGE
-
-#define DNA_FEATURE_BLOCKS 20 // NON-MODULE CHANGE
 
 #define DNA_SEQUENCE_LENGTH 4
 #define DNA_MUTATION_BLOCKS 8
 #define DNA_UNIQUE_ENZYMES_LEN 32
+
+//Features which are not directly tied to an organ
+#define FEATURE_MUTANT_COLOR "mcolor"
+#define FEATURE_ETHEREAL_COLOR "ethcolor"
+#define FEATURE_LIZARD_MARKINGS "marking_lizard"
+#define FEATURE_MOTH_MARKINGS "moth_markings"
+#define FEATURE_FEATHER_COLOR "feather_color" // NON-MODULE CHANGE
+#define FEATURE_ANIMID_TYPE "animid_type"
+#define FEATURE_LEGS "legs"
 
 //organ slots
 #define ORGAN_SLOT_ADAMANTINE_RESONATOR "adamantine_resonator"

@@ -77,7 +77,7 @@
 	savefile_key = "feature_lizard_horn_color"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_SUPPLEMENTAL_FEATURES
-	relevant_external_organ = /obj/item/organ/horns
+	relevant_organ = /obj/item/organ/horns
 	can_randomize = FALSE
 	nullable = TRUE
 
@@ -89,16 +89,10 @@
 
 // -- Lizard Horn Layer selection --
 // Makes it actually work
-/datum/bodypart_overlay/mutant/horns/get_image(image_layer, obj/item/bodypart/limb)
-	var/new_layer = limb.owner?.dna?.features["lizard_horn_layer"] || BODY_ADJ_LAYER
-	if(new_layer == BODY_ADJ_LAYER)
-		return ..()
+/datum/bodypart_overlay/mutant/horns/get_image(obj/item/bodypart/limb, layer_index, layer_real)
+	return ..(limb, layer_index, -1 * (limb.owner?.dna?.features["lizard_horn_layer"] || BODY_ADJ_LAYER))
 
-	var/mutable_appearance/appearance = ..()
-	appearance.layer = -1 * new_layer
-	return appearance
-
-/datum/bodypart_overlay/mutant/horns/generate_icon_cache(obj/item/bodypart/limb)
+/datum/bodypart_overlay/mutant/horns/icon_render_key(obj/item/bodypart/limb)
 	. = ..()
 	. += limb.owner?.dna?.features["lizard_horn_layer"] || BODY_ADJ_LAYER
 
@@ -108,7 +102,7 @@
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
 	can_randomize = FALSE
-	relevant_external_organ = /obj/item/organ/horns
+	relevant_organ = /obj/item/organ/horns
 	/// Map of player-readable-text to layer value
 	var/list/layer_to_layer = list(
 		"Default" = BODY_ADJ_LAYER,
@@ -129,7 +123,7 @@
 	savefile_key = "feature_lizard_frill_color"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_SUPPLEMENTAL_FEATURES
-	relevant_external_organ = /obj/item/organ/frills
+	relevant_organ = /obj/item/organ/frills
 	can_randomize = FALSE
 	nullable = TRUE
 
@@ -141,16 +135,10 @@
 
 // -- Lets you change layer of lizard frills --
 // Makes the bodypart update correctly
-/datum/bodypart_overlay/mutant/frills/get_image(image_layer, obj/item/bodypart/limb)
-	var/new_layer = limb.owner?.dna?.features["lizard_frill_layer"] || BODY_ADJ_LAYER
-	if(new_layer == BODY_ADJ_LAYER)
-		return ..()
+/datum/bodypart_overlay/mutant/frills/get_image(obj/item/bodypart/limb, layer_index, layer_real)
+	return ..(limb, layer_index, -1 * (limb.owner?.dna?.features["lizard_frill_layer"] || BODY_ADJ_LAYER))
 
-	var/mutable_appearance/appearance = ..()
-	appearance.layer = -1 * new_layer
-	return appearance
-
-/datum/bodypart_overlay/mutant/frills/generate_icon_cache(obj/item/bodypart/limb)
+/datum/bodypart_overlay/mutant/frills/icon_render_key(obj/item/bodypart/limb)
 	. = ..()
 	. += limb.owner?.dna?.features["lizard_frill_layer"] || BODY_ADJ_LAYER
 
@@ -159,7 +147,7 @@
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_SECONDARY_FEATURES
 	can_randomize = FALSE
-	relevant_external_organ = /obj/item/organ/frills
+	relevant_organ = /obj/item/organ/frills
 	/// Map of player-readable-text to layer value
 	var/list/layer_to_layer = list(
 		"Default" = BODY_ADJ_LAYER,

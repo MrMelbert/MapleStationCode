@@ -1,5 +1,5 @@
 /// Bodypart overlays focused on texturing limbs
-/datum/bodypart_overlay/texture
+/datum/bodypart_texture
 	/// icon file for the texture
 	var/texture_icon
 	/// icon state for the texture
@@ -10,45 +10,65 @@
 	/// Priority of this texture - all textures with a lower priority will outright not be rendered
 	var/overlay_priority = 0
 
-/datum/bodypart_overlay/texture/New()
+/datum/bodypart_texture/New()
 	. = ..()
 	cached_texture_icon = icon(texture_icon, texture_icon_state)
 
-/datum/bodypart_overlay/texture/modify_bodypart_appearance(image/appearance)
-	appearance.add_filter("bodypart_texture_[texture_icon_state]", 1, layering_filter(icon = cached_texture_icon, blend_mode = BLEND_INSET_OVERLAY))
+/datum/bodypart_texture/proc/modify_bodypart_appearance(image/appearance, overlay_flags)
+	// filter icons are centered on the overlay, so wide/tall overlays get one more tile on each side
+	var/filter_width = (overlay_flags & LIMB_OVERLAY_WIDE_ICON) ? ICON_SIZE_X : 0
+	var/filter_height = (overlay_flags & LIMB_OVERLAY_TALL_ICON) ? ICON_SIZE_Y : 0
 
-/datum/bodypart_overlay/texture/generate_icon_cache(obj/item/bodypart/limb)
-	. = ..()
-	. += type
+	for(var/i in -filter_width to filter_width step ICON_SIZE_X)
+		for(var/j in -filter_height to filter_height step ICON_SIZE_Y)
+			apply_filters(appearance, i, j)
 
-/datum/bodypart_overlay/texture/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
-	for (var/datum/bodypart_overlay/texture/other_texture in bodypart_owner.bodypart_overlays)
+/// Applies the texture's filters to one tile of the appearance, offset from its center
+/datum/bodypart_texture/proc/apply_filters(image/appearance, x_offset = 0, y_offset = 0)
+	appearance.add_filter("bodypart_texture_[texture_icon_state]_[x_offset]/[y_offset]", 1, layering_filter(cached_texture_icon, x = x_offset, y = y_offset, blend_mode = BLEND_INSET_OVERLAY))
+
+/datum/bodypart_texture/proc/icon_render_key()
+	return type
+
+/datum/bodypart_texture/proc/can_texture_bodypart(obj/item/bodypart/bodypart_owner)
+	for (var/datum/bodypart_texture/other_texture as anything in bodypart_owner.bodypart_textures)
 		if (other_texture.overlay_priority > overlay_priority)
 			return FALSE
 	return TRUE
 
-/datum/bodypart_overlay/texture/spacey
-	blocks_emissive = EMISSIVE_BLOCK_NONE
+/datum/bodypart_texture/spacey
 	texture_icon_state = "spacey"
 	texture_icon = 'icons/mob/human/textures.dmi'
 	overlay_priority = BODYPART_OVERLAY_VOIDWALKER_CURSE
 
-/datum/bodypart_overlay/texture/carpskin
+/datum/bodypart_texture/spacey/modify_bodypart_appearance(image/appearance, overlay_flags)
+	. = ..()
+	appearance.color = COLOR_WHITE
+
+/datum/bodypart_texture/carpskin
 	texture_icon_state = "carpskin"
 	texture_icon = 'icons/mob/human/textures.dmi'
 	overlay_priority = BODYPART_OVERLAY_CARP_INFUSION
 
-/datum/bodypart_overlay/texture/checkered
+/datum/bodypart_texture/carpskin/modify_bodypart_appearance(image/appearance, overlay_flags)
+	. = ..()
+	appearance.color = COLOR_WHITE
+
+/datum/bodypart_texture/checkered
 	texture_icon_state = "checkered"
 	texture_icon = 'icons/mob/human/textures.dmi'
 	overlay_priority = BODYPART_OVERLAY_CSS_SUICIDE
 
-/datum/bodypart_overlay/texture/fishscale
+/datum/bodypart_texture/checkered/modify_bodypart_appearance(image/appearance, overlay_flags)
+	. = ..()
+	appearance.color = COLOR_WHITE
+
+/datum/bodypart_texture/fishscale
 	texture_icon_state = "fishscale"
 	texture_icon = 'icons/mob/human/textures.dmi'
 	overlay_priority = BODYPART_OVERLAY_FISH_INFUSION
 
-/datum/bodypart_overlay/texture/mesh
+/datum/bodypart_texture/mesh
 	texture_icon_state = "mesh_mask"
 	texture_icon = 'maplestation_modules/icons/mob/clothing/tail_suit_mask.dmi'
 	overlay_priority = BODYPART_OVERLAY_MESH
@@ -68,77 +88,82 @@
 
 	/// Color used for the outline filter
 	var/outline_color = "#080808"
+	/// These overlay flags will not be meshed (in addition to core parts)
+	var/skip_over_flags = NONE
 
-/datum/bodypart_overlay/texture/mesh/New()
+/datum/bodypart_texture/mesh/New(skip_over_flags = NONE)
 	. = ..()
 	cached_displacement_icon = icon(displacement_icon, displacement_icon_state)
 	cached_lighting_icon = icon(lighting_icon, lighting_icon_state)
+	// If you add more arguments, make sure to include it in the key
+	src.skip_over_flags = skip_over_flags
 
-/datum/bodypart_overlay/texture/mesh/modify_bodypart_appearance(image/appearance)
-	if(!should_modify(appearance))
-		return
+/datum/bodypart_texture/mesh/icon_render_key()
+	return "[..()]-[skip_over_flags]"
+
+/datum/bodypart_texture/mesh/modify_bodypart_appearance(image/appearance, overlay_flags)
+	if(overlay_flags & (LIMB_OVERLAY_CORE|skip_over_flags))
+		return // the bodypart itself doesn't need mesh
 
 	. = ..()
-	// adds a displacement map so the outline lines up with the bottom of the sprite
-	appearance.add_filter("displacement", 2, displacement_map_filter(cached_displacement_icon, size = 1))
 	// adds an outline so the texture doesn't end abruptly
 	appearance.add_filter("outline", 3, outline_filter(1, outline_color, OUTLINE_SHARP))
-	// adds a bit of lighting to make the texture look less flat
-	appearance.add_filter("lighting", 4, layering_filter(cached_lighting_icon, blend_mode = BLEND_MULTIPLY))
 	// forces white (blends better with the texture)
 	appearance.color = COLOR_WHITE
 
-/datum/bodypart_overlay/texture/mesh/proc/should_modify(image/appearance)
-	// only apply to "real planes", ie not emissive or lighting or whatever
-	var/appearance_plane = PLANE_TO_TRUE(appearance.plane)
-	if(appearance_plane != FLOAT_PLANE && appearance_plane != GAME_PLANE)
-		return FALSE
-	// only apply to other mutant bodyparts. we filter by layer which is absolutely not ideal
-	var/appearance_layer = abs(appearance.layer)
-	if(appearance_layer != BODY_ADJ_LAYER && appearance_layer != BODY_FRONT_LAYER && appearance_layer != BODY_BEHIND_LAYER)
-		return FALSE
-	return TRUE
+/datum/bodypart_texture/mesh/apply_filters(image/appearance, x_offset = 0, y_offset = 0)
+	. = ..()
+	// adds a displacement map so the outline lines up with the bottom of the sprite
+	appearance.add_filter("displacement_[x_offset]/[y_offset]", 2, displacement_map_filter(cached_displacement_icon, x = x_offset, y = y_offset, size = 1))
+	// adds a bit of lighting to make the texture look less flat
+	appearance.add_filter("lighting_[x_offset]/[y_offset]", 4, layering_filter(cached_lighting_icon, x = x_offset, y = y_offset, blend_mode = BLEND_MULTIPLY))
 
-/datum/bodypart_overlay/texture/mesh/black
+/datum/bodypart_texture/mesh/black
 	texture_icon_state = "mesh_mask"
 	outline_color = "#080808"
 
-/datum/bodypart_overlay/texture/mesh/white
+/datum/bodypart_texture/mesh/black/pure
+	texture_icon_state = "mesh_mask_pure"
+
+/datum/bodypart_texture/mesh/white
 	texture_icon_state = "mesh_mask_white"
 	outline_color = "#B2B2B2"
 
-/datum/bodypart_overlay/texture/mesh/biosuit
+/datum/bodypart_texture/mesh/white/pure
+	texture_icon_state = "mesh_mask_purewhite"
+
+/datum/bodypart_texture/mesh/biosuit
 	texture_icon_state = "mesh_mask_biosuit"
 	outline_color = "#747182"
 
-/datum/bodypart_overlay/texture/mesh/biosuit_dark
+/datum/bodypart_texture/mesh/biosuit_dark
 	texture_icon_state = "mesh_mask_biosuit_dark"
 	outline_color = "#514F5B"
 
-/datum/bodypart_overlay/texture/mesh/bombsuit
+/datum/bodypart_texture/mesh/bombsuit
 	texture_icon_state = "mesh_mask_bombsuit"
 	outline_color = "#897B51"
 
-/datum/bodypart_overlay/texture/mesh/bombsuit_white
+/datum/bodypart_texture/mesh/bombsuit_white
 	texture_icon_state = "mesh_mask_bombsuit_white"
 	outline_color = "#A58975"
 
-/datum/bodypart_overlay/texture/mesh/bombsuit_red
+/datum/bodypart_texture/mesh/bombsuit_red
 	texture_icon_state = "mesh_mask_bombsuit_red"
 	outline_color = "#511D19"
 
-/datum/bodypart_overlay/texture/mesh/firesuit
+/datum/bodypart_texture/mesh/firesuit
 	texture_icon_state = "mesh_mask_firesuit"
 	outline_color = "#262A33"
 
-/datum/bodypart_overlay/texture/mesh/drake
+/datum/bodypart_texture/mesh/drake
 	texture_icon_state = "mesh_mask_drake"
 	outline_color = "#615C5A"
 
-/datum/bodypart_overlay/texture/mesh/heretic
+/datum/bodypart_texture/mesh/heretic
 	texture_icon_state = "mesh_mask_heretic"
 	outline_color = "#270B08"
 
-/datum/bodypart_overlay/texture/mesh/space
+/datum/bodypart_texture/mesh/space
 	texture_icon_state = "mesh_mask_space"
 	outline_color = "#1F1F1F"

@@ -42,14 +42,12 @@
 // #define LIMB_COLOR_FISH_INFUSION 15
 // /// Carp infusion color priority
 // #define LIMB_COLOR_CARP_INFUSION 20
-// /// Untextured fish suicide color priority
-// #define LIMB_COLOR_CS_SOURCE_SUICIDE 30
 // /// Base priority for atom colors, gets atom priorities added to it
 // #define LIMB_COLOR_ATOM_COLOR 40
 // /// Voidwalker effect color priority
 // #define LIMB_COLOR_VOIDWALKER_CURSE 50
 
-// // Overlay priorities
+// Overlay priorities
 #define BODYPART_OVERLAY_FISH_INFUSION 1
 #define BODYPART_OVERLAY_CARP_INFUSION 2
 #define BODYPART_OVERLAY_CSS_SUICIDE 3
@@ -169,8 +167,30 @@ DEFINE_BITFIELD(surgery_state, list(
 /// How much blood is lost from clamped vessels or cut organs?
 #define CLAMPED_VESSELS_BLEEDING 0.2
 
+/// Do not draw this bodypart overlay on husks
+#define HUSK_OVERLAY_NONE 0
+/// Draw this overlay on husks but grayscale it
+#define HUSK_OVERLAY_GRAYSCALE 1
+/// Draw this overlay on husks as normal
+#define HUSK_OVERLAY_NORMAL 2
+
 // Limb item categories
 /// Gauze slot, asserted to be wrap items
 #define LIMB_ITEM_GAUZE "gauze"
 /// Tourniquet slot
 #define LIMB_ITEM_TOURNIQUET "tourniquet"
+
+// Flag associatd with specific overlays on bodyparts
+// Used to determine how the overlay is handled in rendering
+/// Apply bodypart textures to this
+#define LIMB_OVERLAY_TEXTURED (1<<0)
+/// Contains meta-info used for rendering (i.e. emissives)
+#define LIMB_OVERLAY_META (1<<1)
+/// Overlay is chonky, at least 48 pixels wide
+#define LIMB_OVERLAY_WIDE_ICON (1<<2)
+/// Overlay is toll, at least 48 pixels tall
+#define LIMB_OVERLAY_TALL_ICON (1<<3)
+/// Core part of the bodypart, like the actual bodypart icon
+#define LIMB_OVERLAY_CORE (1<<4)
+/// Something draped over the body, like wings
+#define LIMB_OVERLAY_DRAPED (1<<5)

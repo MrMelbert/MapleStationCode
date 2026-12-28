@@ -191,3 +191,47 @@ GLOBAL_LIST_INIT(construct_radial_images, list(
 		if(mind)
 			minds += mind
 	return minds
+
+/// A keyed list of identity block singletons, in a key:value group of typepath:block
+GLOBAL_LIST_INIT(dna_identity_blocks, init_identity_block_types())
+
+/proc/init_identity_block_types()
+	. = list()
+	for(var/datum/dna_block/identity/block_path as anything in valid_subtypesof(/datum/dna_block/identity))
+		var/datum/dna_block/identity/new_block = new block_path()
+		if(.[new_block.key])
+			stack_trace("Duplicate identity block key: [new_block.key]")
+			continue
+		.[new_block.key] = new_block
+
+/// A keyed list of feature block singletons, in a key:value group of typepath:block
+GLOBAL_LIST_INIT(dna_feature_blocks, init_feature_block_types())
+
+/proc/init_feature_block_types()
+	. = list()
+	for(var/datum/dna_block/feature/block_path as anything in valid_subtypesof(/datum/dna_block/feature))
+		var/datum/dna_block/feature/new_block = new block_path()
+		if(.[new_block.key])
+			stack_trace("Duplicate feature block key: [new_block.key]")
+			continue
+		.[new_block.key] = new_block
+
+	var/list/found_sprite_accessories = list()
+	for(var/obj/item/organ/some_organ as anything in valid_subtypesof(/obj/item/organ))
+		if(!(some_organ::organ_flags & ORGAN_HAS_DNA))
+			continue
+		if(!some_organ::associated_sprite_accessory || (some_organ::associated_sprite_accessory in found_sprite_accessories))
+			continue
+		if(!some_organ::bodypart_overlay)
+			stack_trace("Missing bodypart overlay for organ: [some_organ]")
+			continue
+
+		var/datum/dna_block/feature/accessory/new_block = new some_organ.dna_block_type()
+		new_block.feature_key = some_organ::bodypart_overlay::feature_key
+		new_block.key = some_organ::bodypart_overlay
+		if(.[new_block.key])
+			stack_trace("Duplicate accessory feature block key: [new_block.key]")
+			qdel(new_block)
+			continue
+		.[new_block.key] = new_block
+		found_sprite_accessories += some_organ::associated_sprite_accessory

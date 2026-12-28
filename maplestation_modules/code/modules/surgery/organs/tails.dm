@@ -6,15 +6,13 @@
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/fox
 	wag_flags = WAG_ABLE
-	preference = "feature_human_tail"
-
 
 /datum/bodypart_overlay/mutant/tail/fox // also redundant, used exclusively for above, the ones accesible through character creator are just different sprite_accessories on cat_tail
 	feature_key = "tail_cat"
 	color_source = ORGAN_COLOR_HAIR
-	sprite_datum = /datum/sprite_accessory/tails/human/fox
+	sprite_datum = /datum/sprite_accessory/tails/cat/fox
 
-/datum/sprite_accessory/tails/human/fox
+/datum/sprite_accessory/tails/cat/fox
 	name = "Fox"
 	icon_state = "fox"
 	icon = 'maplestation_modules/icons/mob/mutant_bodyparts.dmi'
@@ -38,14 +36,13 @@
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/cat/fivefox
 	wag_flags = WAG_ABLE
-	preference = "feature_human_tail"
 
 /datum/bodypart_overlay/mutant/tail/cat/fivefox // ditto.
 	feature_key = "tail_cat"
 	color_source = ORGAN_COLOR_HAIR
-	sprite_datum = /datum/sprite_accessory/tails/human/fivefox
+	sprite_datum = /datum/sprite_accessory/tails/cat/fivefox
 
-/datum/sprite_accessory/tails/human/fivefox
+/datum/sprite_accessory/tails/cat/fivefox
 	name = "Five Fox"
 	icon_state = "fivefox"
 	icon = 'maplestation_modules/icons/mob/mutant_bodyparts.dmi'

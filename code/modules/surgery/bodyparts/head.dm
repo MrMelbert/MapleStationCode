@@ -79,7 +79,7 @@
 	var/datum/worn_feature_offset/worn_face_offset
 
 	/// Can this head be dismembered normally?
-	VAR_PROTECTED/can_dismember = FALSE
+	var/can_dismember = FALSE
 
 	var/missing_eye_file = 'icons/mob/human/human_face.dmi'
 
@@ -90,6 +90,13 @@
 	QDEL_NULL(worn_head_offset)
 	QDEL_NULL(worn_face_offset)
 	return ..()
+
+/obj/item/bodypart/head/animate_atom_living(mob/living/owner)
+	var/mob/living/basic/animated = ..()
+	animated.attack_vis_effect = ATTACK_EFFECT_BITE
+	animated.attack_verb_continuous = "bites"
+	animated.attack_verb_simple = "bite"
+	return animated
 
 /obj/item/bodypart/head/examine(mob/user)
 	. = ..()
@@ -144,6 +151,10 @@
 	. = ..()
 	if(isnull(owner))
 		return
+	// if(is_husked && is_husked != HUSKED_ZOMBIE)
+	// 	ADD_TRAIT(src, TRAIT_DISFIGURED, HUSK_TRAIT)
+	// else
+	// 	REMOVE_TRAIT(src, TRAIT_DISFIGURED, HUSK_TRAIT)
 	if(is_creating)
 		real_name = owner.real_name
 		copy_appearance_from(owner)

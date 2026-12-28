@@ -32,15 +32,13 @@
 	damage_multiplier = 2
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/ears/rat
+	associated_sprite_accessory = /datum/sprite_accessory/ears_rat
 
 	eavesdrop_bonus = 2
 
 // Rat ear bodypart overlay
 /datum/bodypart_overlay/mutant/ears/rat
 	feature_key = "mouse_ears"
-
-/datum/bodypart_overlay/mutant/ears/rat/get_global_feature_list()
-	return SSaccessories.rat_ears_list
 
 // Rat ear sprite accessory - sprites ported from Effigy, https://github.com/Skyrat-SS13/Skyrat-tg/pull/15797
 /datum/sprite_accessory/ears_rat
@@ -60,24 +58,15 @@
 	icon_state = "small"
 
 // Rat ear preference
-/datum/preference/choiced/rat_ears
+/datum/preference/choiced/species_feature/rat_ears
 	savefile_key = "feature_rat_ears"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/ears/rat
+	relevant_organ = /obj/item/organ/ears/rat
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/rat_ears/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["mouse_ears"] = value
-
-/datum/preference/choiced/rat_ears/create_default_value()
-	return /datum/sprite_accessory/ears_rat/simple::name
-
-/datum/preference/choiced/rat_ears/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.rat_ears_list)
-
-/datum/preference/choiced/rat_ears/icon_for(value)
-	return GENERATE_HEAD_ICON(value, SSaccessories.rat_ears_list)
+/datum/preference/choiced/species_feature/rat_ears/icon_for(value)
+	return GENERATE_HEAD_ICON(value)
 
 // Rat tail organ
 /obj/item/organ/tail/rat
@@ -86,14 +75,12 @@
 	visual = TRUE
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/rat
+	associated_sprite_accessory = /datum/sprite_accessory/tail_rat
 
 // Rat tail bodypart overlay
 /datum/bodypart_overlay/mutant/tail/rat
 	feature_key = "mouse_tail"
 	color_source = ORGAN_COLOR_INHERIT
-
-/datum/bodypart_overlay/mutant/tail/rat/get_global_feature_list()
-	return SSaccessories.tails_list_rat
 
 // Rat tail sprite accessory - sprites ported Effigy, https://github.com/Skyrat-SS13/Skyrat-tg/pull/15797
 /datum/sprite_accessory/tail_rat
@@ -109,21 +96,12 @@
 	icon_state = "curled"
 
 // Rat tail preference
-/datum/preference/choiced/rat_tail
+/datum/preference/choiced/species_feature/rat_tail
 	savefile_key = "feature_rat_tail"
 	savefile_identifier = PREFERENCE_CHARACTER
 	category = PREFERENCE_CATEGORY_FEATURES
-	relevant_external_organ = /obj/item/organ/tail/rat
+	relevant_organ = /obj/item/organ/tail/rat
 	should_generate_icons = TRUE
 
-/datum/preference/choiced/rat_tail/apply_to_human(mob/living/carbon/human/target, value)
-	target.dna.features["mouse_tail"] = value
-
-/datum/preference/choiced/rat_tail/create_default_value()
-	return /datum/sprite_accessory/tail_rat/straight::name
-
-/datum/preference/choiced/rat_tail/init_possible_values()
-	return assoc_to_keys_features(SSaccessories.tails_list_rat)
-
-/datum/preference/choiced/rat_tail/icon_for(value)
-	return GENERATE_COLORED_TAIL_ICON(value, SSaccessories.tails_list_rat, skintone2hex("caucasian1"))
+/datum/preference/choiced/species_feature/rat_tail/icon_for(value)
+	return GENERATE_COLORED_TAIL_ICON(value, skintone2hex("caucasian1"))

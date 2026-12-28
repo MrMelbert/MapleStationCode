@@ -3,23 +3,23 @@
 /obj/item/organ/tail/avian
 	name = "avian tail"
 	desc = "This tail belongs to an ornithid. Used to."
-	preference = "feature_avian_tail"
-	dna_block = DNA_AVIAN_TAIL_BLOCK
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/avian
+	associated_sprite_accessory = /datum/sprite_accessory/tails/avian
+	organ_flags = parent_type::organ_flags | ORGAN_HAS_DNA
 	// I will NOT be adding wagging. for a variety of reasons, chief of which being I am NOT animating all of the sprites
 	// and because with how bird tails work, this would basically just be twerking. Fuck you.
 
 /datum/bodypart_overlay/mutant/tail/avian
 	feature_key = "tail_avian"
-	layers = EXTERNAL_BEHIND | EXTERNAL_FRONT
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
 	color_source = ORGAN_COLOR_OVERRIDE
 	mesh_in_suits = TRUE
 
-/datum/bodypart_overlay/mutant/tail/avian/get_global_feature_list()
-	return SSaccessories.tails_list_avian
-
 /datum/bodypart_overlay/mutant/tail/avian/inherit_color(obj/item/bodypart/ownerlimb, force)
-	draw_color = ownerlimb?.owner?.dna?.features["feathers"] || "#FFFFFF"
+	draw_color = ownerlimb?.owner?.dna?.features[FEATURE_FEATHER_COLOR] || "#FFFFFF"
 	return TRUE
 
 /datum/sprite_accessory/tails/avian

@@ -56,7 +56,7 @@
 		return
 
 	cultist.RemoveElement(/datum/element/cult_eyes)
-	cultist.RemoveElement(/datum/element/cult_halo)
+	cultist.remove_status_effect(/datum/status_effect/cult_halo)
 
 /datum/cult_theme/narsie/on_cultist_team_made(datum/team/advanced_cult/cult_team, datum/mind/lead_cultist)
 	. = ..()

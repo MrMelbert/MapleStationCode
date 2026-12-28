@@ -270,7 +270,7 @@
 	body_parts_covered = CHEST|GROIN|LEGS|FEET|ARMS|HANDS
 	clothing_flags = THICKMATERIAL|HEADINTERNALS
 	resistance_flags = FIRE_PROOF|LAVA_PROOF|ACID_PROOF
-	transparent_protection = HIDESUITSTORAGE|HIDEJUMPSUIT
+	transparent_protection = HIDESUITSTORAGE|HIDEJUMPSUIT|HIDETAIL
 	allowed = null
 	greyscale_colors = "#4d4d4d#808080"
 	greyscale_config = /datum/greyscale_config/heck_suit
@@ -744,19 +744,16 @@
 	switch(random)
 		if(1)
 			to_chat(user, span_danger("Your appearance morphs to that of a very small humanoid ash dragon! You get to look like a freak without the cool abilities."))
-			consumer.dna.features = list(
-				"mcolor" = "#A02720",
-				"tail_lizard" = "Dark Tiger",
-				"tail_human" = "None",
-				"snout" = "Sharp",
-				"horns" = "Curled",
-				"ears" = "None",
-				"wings" = "None",
-				"frills" = "None",
-				"spines" = "Long",
-				"lizard_markings" = "Dark Tiger Body",
-				"legs" = DIGITIGRADE_LEGS,
-			)
+			consumer.dna.set_species_features(list(
+				/obj/item/organ/frills = /datum/sprite_accessory/blank,
+				/obj/item/organ/horns = /datum/sprite_accessory/horns/curled,
+				/obj/item/organ/snout = /datum/sprite_accessory/snouts/sharp,
+				/obj/item/organ/spines = /datum/sprite_accessory/spines/long,
+				/obj/item/organ/tail/lizard = /datum/sprite_accessory/tails/lizard/dtiger,
+				FEATURE_LEGS = DIGITIGRADE_LEGS,
+				FEATURE_LIZARD_MARKINGS = "Dark Tiger Body",
+				FEATURE_MUTANT_COLOR = "#A02720",
+			))
 			consumer.eye_color_left = "#FEE5A3"
 			consumer.eye_color_right = "#FEE5A3"
 			consumer.set_species(/datum/species/lizard)

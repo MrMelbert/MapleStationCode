@@ -113,25 +113,25 @@
 	var/mob/living/carbon/human/dummy/consistent/brother1 = new
 	var/mob/living/carbon/human/dummy/consistent/brother2 = new
 
-	brother1.dna.features["ethcolor"] = GLOB.color_list_ethereal["Faint Red"]
+	brother1.dna.features[FEATURE_ETHEREAL_COLOR] = GLOB.color_list_ethereal["Faint Red"]
 	brother1.set_species(/datum/species/ethereal)
 
-	brother2.dna.features["moth_antennae"] = "Plain"
-	brother2.dna.features["moth_markings"] = "None"
-	brother2.dna.features["moth_wings"] = "Plain"
+	brother2.dna.set_species_features(list(
+		/obj/item/organ/antennae = /datum/sprite_accessory/moth_antennae/plain,
+		/obj/item/organ/wings/moth = /datum/sprite_accessory/moth_wings/plain,
+		FEATURE_MOTH_MARKINGS = /datum/sprite_accessory/blank,
+	))
 	brother2.set_species(/datum/species/moth)
 
-	// NON-MODULE CHANGE for blood
 	var/icon/brother1_icon = render_preview_outfit(/datum/outfit/job/quartermaster, brother1)
 	var/icon/blood1_icon = icon('icons/effects/blood.dmi', "maskblood")
-	blood1_icon.Blend(COLOR_BLOOD, ICON_MULTIPLY)
+	blood1_icon.Blend(BLOOD_COLOR_RED, ICON_MULTIPLY)
 	brother1_icon.Blend(blood1_icon, ICON_OVERLAY)
 	brother1_icon.Shift(WEST, 8)
 
-	// NON-MODULE CHANGE for blood
 	var/icon/brother2_icon = render_preview_outfit(/datum/outfit/job/scientist/consistent, brother2)
 	var/icon/blood2_icon = icon('icons/effects/blood.dmi', "uniformblood")
-	blood2_icon.Blend(COLOR_BLOOD, ICON_MULTIPLY)
+	blood2_icon.Blend(BLOOD_COLOR_RED, ICON_MULTIPLY)
 	brother2_icon.Blend(blood2_icon, ICON_OVERLAY)
 	brother2_icon.Shift(EAST, 8)
 
