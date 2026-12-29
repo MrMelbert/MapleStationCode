@@ -6391,6 +6391,7 @@
 #include "maplestation_modules\code\game\machinery\towel_rack.dm"
 #include "maplestation_modules\code\game\machinery\computer\dna_console.dm"
 #include "maplestation_modules\code\game\machinery\computer\slots.dm"
+#include "maplestation_modules\code\game\machinery\dna_infuser\organ_sets\carp_organs.dm"
 #include "maplestation_modules\code\game\objects\unique_examine_items.dm"
 #include "maplestation_modules\code\game\objects\effects\landmarks.dm"
 #include "maplestation_modules\code\game\objects\effects\posters.dm"
